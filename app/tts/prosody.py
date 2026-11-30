@@ -27,6 +27,7 @@ import io
 import os
 import tempfile
 import threading
+import time
 from pathlib import Path
 
 import numpy as np
@@ -123,6 +124,43 @@ def norm_emotion(emotion: str | None) -> str:
 
 
 # ───────────────────────── edge-tts ─────────────────────────
+class TTSNetworkError(RuntimeError):
+    """edge-tts(Microsoft 온라인 서비스) 통신 실패. ``auth``가 참이면 인증 실패(403)라 재시도해도 소용없다."""
+
+    def __init__(self, msg: str, auth: bool = False):
+        super().__init__(msg)
+        self.auth = auth
+
+
+RETRY_DELAYS = (0.3, 0.6)   # 지수 백오프(초): 1차 재시도 전 0.3, 2차 재시도 전 0.6
+
+
+def is_auth_error(e: BaseException) -> bool:
+    """403(인증 실패)·시계 보정 실패: edge-tts 버전이 낡았거나 토큰 규칙이 바뀐 경우로, 재시도하지 않는다."""
+    if getattr(e, "status", None) == 403 or type(e).__name__ == "SkewAdjustmentError":
+        return True
+    return bool(getattr(e, "auth", False))
+
+
+def is_network_error(e: BaseException) -> bool:
+    """edge-tts 쪽 실패(네트워크·서비스 응답)인지. 프로그래밍 오류(TypeError, ValueError 등)는 아니다."""
+    if isinstance(e, (TTSNetworkError, OSError, TimeoutError, asyncio.TimeoutError)):
+        return True
+    try:
+        import aiohttp
+        if isinstance(e, aiohttp.ClientError):
+            return True
+    except Exception:
+        pass
+    try:
+        from edge_tts.exceptions import EdgeTTSException
+        if isinstance(e, EdgeTTSException):
+            return True
+    except Exception:
+        pass
+    return False
+
+
 async def _edge_async(text: str, rate: str, pitch: str, volume: str, voice: str) -> bytes:
     import edge_tts
     comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, volume=volume)
@@ -131,7 +169,7 @@ async def _edge_async(text: str, rate: str, pitch: str, volume: str, voice: str)
         if chunk["type"] == "audio":
             buf.extend(chunk["data"])
     if not buf:
-        raise RuntimeError("edge-tts returned no audio")
+        raise TTSNetworkError("edge-tts returned no audio")
     return bytes(buf)
 
 
@@ -152,14 +190,23 @@ def _run(coro):
 
 
 def edge_tts_mp3(text: str, rate="+0%", pitch="+0Hz", volume="+0%", voice=VOICE,
-                 retries: int = 3) -> bytes:
+                 retries: int = 2) -> bytes:
+    """edge-tts MP3 bytes. 네트워크·서비스 오류는 지수 백오프(0.3, 0.6초)로 ``retries``번 재시도하고,
+    그래도 실패하면 ``TTSNetworkError``. 403 인증 실패는 재시도하지 않는다. 그 밖의 예외는 그대로 올린다."""
     last = None
-    for _ in range(retries):
+    for attempt in range(retries + 1):
         try:
             return _run(_edge_async(text, rate, pitch, volume, voice))
-        except Exception as e:  # 네트워크 일시 오류 재시도
+        except Exception as e:
+            if not is_network_error(e):
+                raise
             last = e
-    raise last
+            if is_auth_error(e):
+                raise TTSNetworkError(f"edge-tts 인증 실패(403, {type(e).__name__}): edge-tts 버전을 확인하세요",
+                                      auth=True) from e
+            if attempt < retries:
+                time.sleep(RETRY_DELAYS[min(attempt, len(RETRY_DELAYS) - 1)])
+    raise TTSNetworkError(f"edge-tts 실패({type(last).__name__}): {last}") from last
 
 
 def mp3_to_array(mp3: bytes, sr: int = SR) -> np.ndarray:

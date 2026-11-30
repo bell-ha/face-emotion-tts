@@ -7,34 +7,41 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   :root{
-    --bg:#f5f6f8; --card:#ffffff; --ink:#1d2433; --ink2:#5b6475; --ink3:#8a93a3;
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1d2433; --ink2:#535c6e; --ink3:#767f8f;
     --line:#e3e6ec; --accent:#3b5bdb; --accent-ink:#ffffff; --soft:#eef1f6;
-    --happy:#e8a400; --happy-bg:#fff4d6;
-    --sad:#2f6fd6;   --sad-bg:#e3edfc;
-    --angry:#d6453d; --angry-bg:#fde6e4;
-    --surprise:#8b4fd8; --surprise-bg:#f0e6fc;
-    --fear:#138a72;  --fear-bg:#dcf3ec;
-    --neutral:#6b7280; --neutral-bg:#eceef1;
+    /* 색 막대·타임라인용(밝은 색) */
+    --happy:#e8a400; --sad:#2f6fd6; --angry:#d6453d; --surprise:#8b4fd8; --fear:#138a72; --neutral:#6b7280;
+    /* 칩 글자용(배경 대비 4.5:1 이상) */
+    --happy-ink:#7a5100; --sad-ink:#1c4d9e; --angry-ink:#a3241d; --surprise-ink:#5e2ba3; --fear-ink:#0a5e4e; --neutral-ink:#414857;
+    --happy-bg:#fff4d6; --sad-bg:#e3edfc; --angry-bg:#fde6e4; --surprise-bg:#f0e6fc; --fear-bg:#dcf3ec; --neutral-bg:#eceef1;
+    --warn:#9a5b00; --warn-bg:#fff6e0; --err:#b42318; --err-bg:#fef0ef;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
     font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   header{background:var(--card);border-bottom:1px solid var(--line)}
   .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
-  .top{display:flex;align-items:center;gap:14px;height:64px}
-  .logo{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center}
+  .top{display:flex;align-items:center;gap:10px 14px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .logo{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center;flex:none}
   .logo svg{width:20px;height:20px}
   .brand{font-weight:700;font-size:19px;letter-spacing:-.2px}
   .brand small{display:block;font-weight:500;font-size:12.5px;color:var(--ink2);letter-spacing:0}
   .top .sp{flex:1}
   .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);
     background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--ink3)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ink3);flex:none}
   .dot.on{background:#2fb344;box-shadow:0 0 0 3px #2fb34433}
+  .dot.warn{background:#e8a400;box-shadow:0 0 0 3px #e8a40033}
+  .dot.off{background:#d6453d}
+  .banner{display:none;background:var(--err-bg);color:var(--err);border-bottom:1px solid #f6c9c5;font-size:14px;font-weight:600}
+  .banner.show{display:block}
+  .banner .wrap{padding-top:9px;padding-bottom:9px}
   main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;padding-top:20px;padding-bottom:28px}
   @media (max-width:980px){main.wrap{grid-template-columns:1fr}}
-  main.wrap > aside, main.wrap > section{align-self:start}
+  @media (max-width:520px){.wrap{padding:0 14px}}
+  main.wrap > aside, main.wrap > section{align-self:start;min-width:0}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
   .card + .card{margin-top:16px}
   .card h2{margin:0 0 4px;font-size:15.5px;font-weight:700;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
@@ -45,45 +52,72 @@
     padding:12px 14px;font:inherit;font-size:16px;line-height:1.8;color:var(--ink);background:#fbfcfd;outline:none}
   textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #3b5bdb22;background:#fff}
   button,select{font:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 14px;
     font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
   .btn:hover{background:var(--soft)}
+  .btn.sm{padding:5px 10px;font-size:13px}
   .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);padding:10px 20px;font-size:15px}
   .btn.primary:hover{filter:brightness(1.07)}
   .btn:disabled{opacity:.55;cursor:default}
   .btn svg{width:16px;height:16px}
+  .btn[hidden]{display:none}
   select{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#fff;color:var(--ink);font-size:14px}
-  label.switch{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer;user-select:none}
-  label.switch input{display:none}
-  label.switch .tr{width:36px;height:20px;border-radius:999px;background:#cfd4dc;position:relative;transition:.15s}
+  label.switch{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer;user-select:none;position:relative}
+  label.switch .tr{width:36px;height:20px;border-radius:999px;background:#9aa1ad;position:relative;transition:.15s;flex:none}
   label.switch .tr::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 2px #0003}
   label.switch input:checked + .tr{background:var(--accent)}
   label.switch input:checked + .tr::after{left:18px}
+  label.switch input:focus-visible + .tr{outline:2px solid var(--accent);outline-offset:2px}
   .status{font-size:13px;color:var(--ink2)}
   .status b{color:var(--ink)}
   .preview{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;min-height:56px;font-size:15.5px;line-height:2.05;background:#fcfcfd}
   .preview .empty{color:var(--ink3)}
   .chip{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;border-radius:6px;
-    padding:1px 8px;margin:0 4px 0 3px;vertical-align:1px;line-height:1.6}
+    padding:1px 8px;margin:0 4px 0 3px;vertical-align:1px;line-height:1.6;border:0;font-family:inherit}
   .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-  .c-행복{color:var(--happy);background:var(--happy-bg)}
-  .c-슬픔{color:var(--sad);background:var(--sad-bg)}
-  .c-분노{color:var(--angry);background:var(--angry-bg)}
-  .c-놀람{color:var(--surprise);background:var(--surprise-bg)}
-  .c-두려움{color:var(--fear);background:var(--fear-bg)}
-  .c-중립{color:var(--neutral);background:var(--neutral-bg)}
+  button.chip{cursor:pointer}
+  button.chip:hover{filter:brightness(.96);box-shadow:0 0 0 1px currentColor inset}
+  .chip.low{opacity:.6;box-shadow:0 0 0 1px currentColor inset;background-image:repeating-linear-gradient(45deg,transparent 0 4px,#ffffff88 4px 7px)}
+  .chip-note{font-size:11.5px;color:var(--ink2);margin-right:4px;white-space:nowrap}
+  .chip-note.warn{color:var(--warn)}
+  .c-행복{color:var(--happy-ink);background:var(--happy-bg)}
+  .c-슬픔{color:var(--sad-ink);background:var(--sad-bg)}
+  .c-분노{color:var(--angry-ink);background:var(--angry-bg)}
+  .c-놀람{color:var(--surprise-ink);background:var(--surprise-bg)}
+  .c-두려움{color:var(--fear-ink);background:var(--fear-bg)}
+  .c-중립{color:var(--neutral-ink);background:var(--neutral-bg)}
+  .c-none{color:var(--ink3);background:var(--soft)}
   .typing{background:linear-gradient(transparent 62%,#ffe58f 62%)}
   .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
   .actions .sp{flex:1}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .seg button{border:0;background:#fff;color:var(--ink);padding:7px 12px;font-size:13.5px;font-weight:600;cursor:pointer;border-right:1px solid var(--line)}
+  .seg button:last-child{border-right:0}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  input[type=range]{accent-color:var(--accent)}
+  .note{font-size:12.5px;color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:6px 10px;margin-top:10px}
+  .note[hidden]{display:none}
   audio{width:100%;margin-top:12px;height:40px}
-  .result{display:none;margin-top:12px;font-size:13px;color:var(--ink2)}
+  .result{margin-top:12px;font-size:13.5px;color:var(--ink2)}
+  .result:empty{display:none}
+  .result .msg{border-radius:9px;padding:9px 12px;background:var(--soft)}
+  .result .msg.warn{background:var(--warn-bg);color:var(--warn)}
+  .result .msg.err{background:var(--err-bg);color:var(--err)}
+  .result .msg b{color:inherit}
+  .result a,.result button.link{color:var(--accent);font-weight:600}
+  button.link{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;font:inherit}
+  .expect{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+  .expect .mbar{width:70px;height:6px;border-radius:999px;background:var(--soft);overflow:hidden;display:inline-block}
+  .expect .mbar i{display:block;height:100%;background:var(--accent)}
   table{width:100%;border-collapse:collapse;font-size:14px}
   th{font-size:12px;color:var(--ink3);font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
   td{padding:9px 8px;border-bottom:1px solid #f0f2f5;vertical-align:top}
   td.num{color:var(--ink3);width:28px}
+  tr.failed td{background:var(--err-bg)}
   td.mono,.mono{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink2)}
   .face-now{display:flex;align-items:center;gap:16px;margin:6px 0 10px}
-  .face-badge{width:76px;height:76px;border-radius:18px;display:grid;place-items:center;font-size:22px;font-weight:800;letter-spacing:-.5px}
+  .face-badge{width:76px;height:76px;border-radius:18px;display:grid;place-items:center;font-size:22px;font-weight:800;letter-spacing:-.5px;flex:none}
   .face-meta{flex:1;min-width:0}
   .face-meta .lab{font-size:22px;font-weight:800;letter-spacing:-.4px}
   .face-meta .sub{font-size:12.5px;color:var(--ink2)}
@@ -96,53 +130,66 @@
   .legend{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:10px;font-size:12px;color:var(--ink2)}
   .legend span{display:inline-flex;align-items:center;gap:5px}
   .legend span i{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .privacy{font-size:12px;color:var(--ink2);margin:10px 0 0;line-height:1.5}
   .log{max-height:620px;overflow:auto;font-size:12.8px;margin:0;padding:0;list-style:none}
   .log li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid #f0f2f5;align-items:center}
   .log li > span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .log li:last-child{border-bottom:none}
   .log .t{font-family:"SF Mono",Menlo,monospace;font-size:11.5px;color:var(--ink3);padding-top:1px}
   .log .k{font-weight:700;margin-right:5px}
-  .k-face{color:#138a72}.k-tag{color:#3b5bdb}.k-tts{color:#b35c00}.k-err{color:#d6453d}.k-sys{color:#6b7280}
+  .k-face{color:#0a5e4e}.k-tag{color:#2f4ac0}.k-tts{color:#8f4a00}.k-err{color:#b42318}.k-sys{color:#535c6e}
   .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}
   .kv dt{color:var(--ink3)} .kv dd{margin:0;font-weight:600}
   .spinner{width:14px;height:14px;border:2px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:sp 0.8s linear infinite;display:none}
   .busy .spinner{display:inline-block}
   @keyframes sp{to{transform:rotate(360deg)}}
+  .menu{position:absolute;z-index:20;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #1d243322;padding:6px;display:none;min-width:150px}
+  .menu.open{display:block}
+  .menu .mh{font-size:11.5px;color:var(--ink3);padding:2px 6px 4px}
+  .menu button{display:flex;width:100%;align-items:center;gap:8px;border:0;background:none;padding:5px 6px;border-radius:7px;cursor:pointer;text-align:left;font-size:13.5px}
+  .menu button:hover,.menu button:focus-visible{background:var(--soft)}
+  .menu button .chip{margin:0;pointer-events:none}
+  .menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap top">
-    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></div>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></div>
     <div class="brand"><span data-i18n="brand">STAGE — 표정으로 연출하는 감정 내레이션</span><small data-i18n="brandSub">대본을 쓰는 동안 내 표정이 문장마다 감정 연출로 기록됩니다 · 오디오북 · 1인 방송 · 내레이션 제작</small></div>
     <div class="sp"></div>
-    <span class="pill"><span class="dot" id="srvDot"></span><span id="srvText" data-i18n="srvChecking">서버 확인 중…</span></span>
+    <span class="pill" role="status"><span class="dot" id="srvDot"></span><span id="srvText">서버 확인 중…</span></span>
+    <span class="pill" role="status"><span class="dot" id="faceDot"></span><span id="faceStateText">표정 인식: –</span></span>
     <span class="pill" id="backendPill">TTS: –</span>
+    <button class="btn sm" id="btnLang" type="button" lang="en">English</button>
   </div>
 </header>
+<div class="banner" id="banner" role="alert"><div class="wrap" id="bannerText"></div></div>
 
 <main class="wrap">
   <!-- ───────── 왼쪽: 작성 / 합성 ───────── -->
   <section>
     <div class="card">
       <h2><span class="n">1</span><span data-i18n="h1">대본 쓰기 · 표정으로 연출</span></h2>
-      <p class="hint" data-i18n="hint1">카메라 앞에서 장면의 감정을 표정으로 지으며 대본을 쓰세요. 문장 끝에 <b>.</b> <b>!</b> <b>?</b> 를 입력하면, 그 문장을 쓰는 동안 가장 뚜렷하게 나타난 표정이 연출 태그(<span class="chip c-행복">행복</span> 등)로 붙습니다. 표정이 뚜렷하지 않으면 기본 감정이 들어가고, 태그는 직접 고칠 수도 있습니다.</p>
+      <p class="hint" data-i18n="hint1">카메라 앞에서 장면의 감정을 표정으로 지으며 대본을 쓰세요. 문장 끝에 <b>.</b> <b>!</b> <b>?</b> 를 입력하고 띄어쓰기·줄바꿈을 하거나 잠시 멈추면, 그 문장을 쓰는 동안 가장 뚜렷하게 나타난 표정이 연출 태그(<span class="chip c-행복">행복</span> 등)로 붙습니다. 표정이 뚜렷하지 않으면 기본 감정이 들어가고, 태그는 미리보기에서 눌러 고칠 수 있습니다(Ctrl+Z로 되돌리기 가능).</p>
       <div class="row" style="margin-bottom:12px">
-        <label class="switch"><input type="checkbox" id="useFace" checked><span class="tr"></span><span data-i18n="useFace">얼굴 감정 사용</span></label>
-        <button class="btn" id="btnStart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Start</button>
-        <button class="btn" id="btnReset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
-        <span class="status" id="collectStatus">대기 중</span>
+        <label class="switch"><input type="checkbox" id="useFace" class="vh" checked><span class="tr" aria-hidden="true"></span><span data-i18n="useFace">얼굴 감정 사용</span></label>
+        <button class="btn" id="btnStart" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Start</button>
+        <button class="btn" id="btnReset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+        <span class="status" id="collectStatus" role="status">대기 중</span>
       </div>
-      <textarea id="text" spellcheck="false" placeholder="오디오북·방송 대본을 입력하세요. 예) 오늘 들려드릴 이야기는 숲속 작은 토끼의 첫 모험이에요!"></textarea>
+      <label for="text" class="vh" data-i18n="taLabel">대본</label>
+      <textarea id="text" spellcheck="false" data-i18n-attr="placeholder:taPh" placeholder="오디오북·방송 대본을 입력하세요. 예) 오늘 들려드릴 이야기는 숲속 작은 토끼의 첫 모험이에요!"></textarea>
       <div class="row" style="margin-top:8px;justify-content:space-between">
         <span class="status" id="sentenceStatus">현재 문장: –</span>
+        <span class="expect" id="expect" aria-live="off"></span>
         <span class="status" id="charCount"></span>
       </div>
     </div>
 
     <div class="card">
       <h2><span class="n">2</span><span data-i18n="h2">연출 미리보기</span></h2>
-      <p class="hint" data-i18n="hint2">문장별로 적용될 감정을 색으로 표시합니다. 태그가 없는 마지막 문장은 기본 감정으로 합성됩니다.</p>
+      <p class="hint" data-i18n="hint2">문장별로 적용될 감정을 색으로 표시합니다. 태그를 누르면 감정을 바꿀 수 있습니다. 흐린 태그는 표정이 뚜렷하지 않았던 문장입니다. 태그가 없는 마지막 문장은 기본 감정으로 합성됩니다.</p>
       <div class="preview" id="preview"><span class="empty">입력한 대본이 여기에 표시됩니다.</span></div>
       <div class="actions">
         <label class="status" for="defEmo" data-i18n="defEmo">기본 감정</label>
@@ -150,15 +197,33 @@
           <option value="중립">중립</option><option value="행복">행복</option><option value="슬픔">슬픔</option>
           <option value="분노">분노</option><option value="놀람">놀람</option><option value="두려움">두려움</option>
         </select>
-        <label class="status" for="intensity" data-i18n="intensity" style="margin-left:6px">감정 강도</label>
-        <input type="range" id="intensity" min="0" max="1.5" step="0.1" value="1.0" style="width:110px;accent-color:var(--accent)">
-        <span class="status" id="intensityVal" style="min-width:28px;font-weight:600;color:var(--ink)">1.0</span>
+        <span class="status" id="presetLabel" data-i18n="presetLabel" style="margin-left:6px">감정 표현</span>
+        <div class="seg" role="group" aria-labelledby="presetLabel">
+          <button type="button" data-preset="voice" aria-pressed="false" data-i18n="pVoice">목소리 보존</button>
+          <button type="button" data-preset="balanced" aria-pressed="false" data-i18n="pBalanced">균형</button>
+          <button type="button" data-preset="strong" aria-pressed="true" data-i18n="pStrong">감정 강하게</button>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:10px">
+        <label class="status" for="intensity" data-i18n="intensity">감정 강도 k</label>
+        <input type="range" id="intensity" min="0" max="1.5" step="0.1" value="1.0" style="width:110px">
+        <span class="status" id="intensityVal" style="min-width:92px;font-weight:600;color:var(--ink)">1.0</span>
+        <label class="status" for="wn" data-i18n="wnLabel" style="margin-left:6px">표정 민감도</label>
+        <span class="status" aria-hidden="true" data-i18n="wnLow">둔감</span>
+        <input type="range" id="wn" min="0.1" max="1.0" step="0.05" value="0.85" style="width:110px" aria-describedby="wnVal">
+        <span class="status" aria-hidden="true" data-i18n="wnHigh">민감</span>
+        <span class="status" id="wnVal" style="font-weight:600;color:var(--ink)"></span>
+        <button class="btn sm" id="wnReset" type="button" data-i18n="wnReset">서버 기본값</button>
+      </div>
+      <p class="note" id="backendNote" hidden></p>
+      <div class="actions">
         <div class="sp"></div>
-        <button class="btn" id="btnPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-i18n="btnPlan">연출 계획 보기</span></button>
-        <button class="btn primary" id="btnTts"><span class="spinner"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i18n="btnTts">음성 만들기</span></button>
+        <button class="btn" id="btnPlan" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-i18n="btnPlan">연출 계획 보기</span></button>
+        <button class="btn" id="btnCancel" type="button" hidden data-i18n="btnCancel">취소</button>
+        <button class="btn primary" id="btnTts" type="button"><span class="spinner" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i18n="btnTts">음성 만들기</span></button>
       </div>
       <audio id="player" controls></audio>
-      <div class="result" id="result"></div>
+      <div class="result" id="result" role="status" aria-live="polite"></div>
     </div>
 
     <div class="card">
@@ -175,16 +240,21 @@
     <div class="card">
       <h2 data-i18n="hFace">지금 내 표정</h2>
       <div class="face-now">
-        <div class="face-badge c-중립" id="faceBadge">–</div>
+        <div class="face-badge c-none" id="faceBadge">–</div>
         <div class="face-meta">
           <div class="lab" id="faceLabel" data-i18n="noSignal">신호 없음</div>
           <div class="sub" id="faceSub" data-i18n="waitFace">face_emotion.py 실행 대기</div>
           <div class="bar"><i id="confBar"></i></div>
         </div>
       </div>
-      <div class="timeline" id="timeline"></div>
-      <div class="tl-axis"><span data-i18n="tl20">−20초</span><span data-i18n="tl10">−10초</span><span data-i18n="tlNow">지금</span></div>
+      <div class="timeline" id="timeline" aria-hidden="true"></div>
+      <div class="tl-axis" aria-hidden="true"><span data-i18n="tl20">−20초</span><span data-i18n="tl10">−10초</span><span data-i18n="tlNow">지금</span></div>
       <div class="legend" id="legend"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn sm" id="btnCam" type="button" aria-pressed="false">카메라 일시정지</button>
+        <button class="btn sm" id="btnClear" type="button" data-i18n="btnClear">표정 기록 지우기</button>
+      </div>
+      <p class="privacy" data-i18n="privacy">카메라 영상은 저장·전송하지 않고, 0.2초마다 감정 확률만 이 컴퓨터의 서버로 보냅니다. 음성 합성을 위해 대본 텍스트는 외부 TTS 서비스(Microsoft 또는 OpenAI)로 전송됩니다.</p>
     </div>
 
     <div class="card">
@@ -199,35 +269,62 @@
 
     <div class="card">
       <h2 data-i18n="hLog">이벤트 로그</h2>
-      <ul class="log" id="log"></ul>
+      <ul class="log" id="log" role="log" aria-live="polite" aria-relevant="additions"></ul>
     </div>
   </aside>
 </main>
 
+<div class="menu" id="tagMenu" role="menu" aria-label="감정 태그 바꾸기"></div>
+
 <script>
+"use strict";
 const EMOS = ["행복","슬픔","분노","놀람","두려움","중립"];
+const EMO_SET = new Set(EMOS);
 const EMO_COLOR = {"행복":"var(--happy)","슬픔":"var(--sad)","분노":"var(--angry)","놀람":"var(--surprise)","두려움":"var(--fear)","중립":"var(--neutral)"};
 const LABEL_EN = {"행복":"Happy","슬픔":"Sad","분노":"Angry","놀람":"Surprise","두려움":"Fear","중립":"Neutral"};
 const TAG_RE = /<\s*(행복|슬픔|분노|놀람|두려움|중립)\s*>/g;
+const TAG_AT_START = /^\s*<\s*(행복|슬픔|분노|놀람|두려움|중립)\s*>/;
+const TAG_EXACT = /^<\s*(행복|슬픔|분노|놀람|두려움|중립)\s*>$/;
+const PUNCT = ".!?…";                       // 문장 끝 구두점(연속되면 하나의 문장 끝)
+const CLOSERS = "\"'”’)]」』";               // 구두점 뒤 닫는 따옴표·괄호는 문장 끝에 포함
+const BODY_CHAR = /[^\s.!?…"'”’)\]」』]/;    // 문장에 실제 글자가 있는지
+const isPunct = (c) => !!c && PUNCT.includes(c);
+const isPC = (c) => !!c && (PUNCT.includes(c) || CLOSERS.includes(c));
+const IDLE_MS = 400, IDLE_NUM_MS = 1200;    // 구두점 뒤 입력이 멈추면 문장 끝(숫자 뒤 '.'은 더 기다림)
+const TTS_TIMEOUT_MS = 120000;
+const LOW_SHARE = 0.4, LOW_FACE = 0.5;
+const PRESETS = {voice:{mode:"DP", k:0.5}, balanced:{mode:"DP", k:1.0}, strong:{mode:"D", k:1.0}};
 const $ = (id) => document.getElementById(id);
 const ta = $("text");
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-// ───────── 언어: 기본 한국어, ?lang=en 이면 화면 문구를 영어로(대본과 태그 텍스트는 한국어 유지) ─────────
-const EN = new URLSearchParams(location.search).get("lang") === "en";
+// ───────── 언어: 기본 한국어. 상단 버튼으로 전환(localStorage), ?lang=en|ko 가 있으면 그 값 ─────────
+const LS_LANG = "facevox.lang";
+function initialLang(){
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "en" || q === "ko") return q;
+  try { return localStorage.getItem(LS_LANG) === "en" ? "en" : "ko"; } catch(e){ return "ko"; }
+}
+let EN = initialLang() === "en";
 const L = (ko, en) => EN ? en : ko;
 const I18N_EN = {
   brand: "STAGE — Directing Emotional Narration with Your Face",
   brandSub: "Your facial expression while writing becomes per-sentence emotion direction · audiobooks · streaming · narration",
-  srvChecking: "Checking server…",
   h1: "Write the script · direct with your face",
-  hint1: 'Write your script while acting out each scene\'s emotion in front of the camera. When you type <b>.</b> <b>!</b> <b>?</b> at the end of a sentence, the most prominent expression while writing it is attached as an emotion tag (e.g. <span class="chip c-행복">Happy</span>). If no clear expression is found, the default emotion is used; tags can also be edited by hand.',
+  hint1: 'Write your script while acting out each scene\'s emotion in front of the camera. When you end a sentence with <b>.</b> <b>!</b> <b>?</b> and then type a space or line break (or pause briefly), the most prominent expression while writing it is attached as an emotion tag (e.g. <span class="chip c-행복">Happy</span>). If no clear expression is found, the default emotion is used; click a tag in the preview to change it (Ctrl+Z also undoes a tag).',
   useFace: "Use facial emotion",
+  taLabel: "Script",
+  taPh: "Type an audiobook or streaming script (Korean TTS).",
   h2: "Direction preview",
-  hint2: "Each sentence is colored by the emotion it will be spoken with. A last sentence without a tag uses the default emotion.",
+  hint2: "Each sentence is colored by the emotion it will be spoken with. Click a tag to change it; faded tags mark sentences without a clear expression. A last sentence without a tag uses the default emotion.",
   defEmo: "Default emotion",
+  presetLabel: "Expression",
+  pVoice: "Keep voice", pBalanced: "Balanced", pStrong: "Strong emotion",
   intensity: "Intensity k",
+  wnLabel: "Face sensitivity", wnLow: "low", wnHigh: "high", wnReset: "Server default",
   btnPlan: "Show plan",
   btnTts: "Generate speech",
+  btnCancel: "Cancel",
   h3: "Per-sentence direction plan",
   thSent: "Sentence", thEmo: "Emotion", thParams: "Prosody parameters",
   planEmpty: "Press “Show plan” or “Generate speech” to fill this table.",
@@ -235,54 +332,209 @@ const I18N_EN = {
   noSignal: "No signal",
   waitFace: "Waiting for face_emotion.py",
   tl20: "−20 s", tl10: "−10 s", tlNow: "now",
+  btnClear: "Clear expression history",
+  privacy: "Camera video is never stored or transmitted; only emotion probabilities are sent every 0.2 s to the server on this computer. To synthesize speech, the script text is sent to an external TTS service (Microsoft or OpenAI).",
   hSpan: "Current sentence span",
   kvSince: "Started", kvElapsed: "Elapsed", kvLastTag: "Last tag", kvResolve: "Resolve latency",
   hLog: "Event log",
 };
-function applyI18n(){
-  if (!EN) return;
-  document.documentElement.lang = "en";
-  document.title = "STAGE — Directing Emotional Narration with Your Face";
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const v = I18N_EN[el.dataset.i18n]; if (v !== undefined) el.innerHTML = v;
+const I18N_KO = {};
+function captureKo(){
+  document.querySelectorAll("[data-i18n]").forEach(el => { I18N_KO[el.dataset.i18n] = el.innerHTML; });
+  document.querySelectorAll("[data-i18n-attr]").forEach(el => {
+    for (const pair of el.dataset.i18nAttr.split(";")){
+      const [attr, key] = pair.split(":"); I18N_KO[key] = el.getAttribute(attr) || "";
+    }
   });
-  document.querySelectorAll("#defEmo option").forEach(o => { o.textContent = LABEL_EN[o.value]; });
-  ta.placeholder = "Type an audiobook or streaming script (Korean TTS).";
+  I18N_KO.__title = document.title;
+}
+function applyI18n(){
+  document.documentElement.lang = EN ? "en" : "ko";
+  document.title = EN ? "STAGE — Directing Emotional Narration with Your Face" : I18N_KO.__title;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n; const v = EN ? (I18N_EN[k] ?? I18N_KO[k]) : I18N_KO[k];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.querySelectorAll("[data-i18n-attr]").forEach(el => {
+    for (const pair of el.dataset.i18nAttr.split(";")){
+      const [attr, key] = pair.split(":"); el.setAttribute(attr, EN ? (I18N_EN[key] ?? I18N_KO[key]) : I18N_KO[key]);
+    }
+  });
+  document.querySelectorAll("#defEmo option").forEach(o => { o.textContent = emoName(o.value); });
+  $("btnLang").textContent = EN ? "한국어" : "English";
+  $("btnLang").lang = EN ? "ko" : "en";
+  $("btnLang").setAttribute("aria-label", EN ? "한국어로 보기" : "Switch to English");
+  $("tagMenu").setAttribute("aria-label", L("감정 태그 바꾸기", "Change emotion tag"));
+  $("intensity").setAttribute("aria-label", L("감정 강도 k", "Intensity k"));
+  $("wn").setAttribute("aria-label", L("표정 민감도", "Face sensitivity"));
 }
 const emoName = (e) => EN ? (LABEL_EN[e] || e) : e;
+$("btnLang").onclick = () => {
+  EN = !EN;
+  try { localStorage.setItem(LS_LANG, EN ? "en" : "ko"); } catch(e){}
+  applyI18n(); renderAll();
+};
 
+// ───────── 상태 ─────────
 let collecting = false;
-let sentenceSince = null;      // 현재 문장 첫 입력 시각(ms)
+let gen = 0;                    // Reset마다 증가 → 대기 중인 태그 삽입·미리 합성 무효화
+let sentenceSince = null;       // 현재 문장 첫 입력 시각(ms)
 let sentenceCount = 0;
+let lastPunctT = 0;             // 마지막으로 구두점을 입력한 시각(문장 구간의 끝)
 let lastEventT = 0;
 let events = [];
-let busyTts = false;
+let prevValue = ta.value;       // 직전 textarea 값(변경 추적용)
+let tagMeta = [];               // textarea 안 태그 순서대로 {auto, user, since, until, share, ...}
+const anchors = new Set();      // 텍스트 편집을 따라 움직이는 위치 {pos, dead, pending}
+let programmatic = false, programmaticMeta = null;
+let composing = false, imeWaiters = [];
+let idle = null;                // {timer, anchor}
+let wNeutral = null;            // null = 서버 기본
+let serverWn = null;            // 서버가 알려 준 기본 w_neutral(/debug/backend)
+let wnRun = 0, wnTimer = null;
+let preset = "strong", mode = "D";
+let serverOk = null, backend = null, backendMode = "", outFormat = "";
+let faceState = {state: "unknown"};
+let cameraPaused = false;
+let ttsAbort = null;
+let lastAudioUrl = null, lastTtsBody = null;
+let previewBusy = false, expectInfo = null;
 
 // ───────── 로그 ─────────
 function fmtClock(ms){ const d = new Date(ms); return d.toTimeString().slice(0,8); }
-function log(kind, msg){
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function log(kind, msgHtml){   // msgHtml: 이미 이스케이프된 HTML
   const li = document.createElement("li");
   const label = (EN ? {face:"Face",tag:"Tag",tts:"TTS",err:"Error",sys:"System"}
                      : {face:"표정",tag:"태그",tts:"합성",err:"오류",sys:"시스템"})[kind] || kind;
-  li.innerHTML = `<span class="t">${fmtClock(Date.now())}</span><span><span class="k k-${kind}">${label}</span>${msg}</span>`;
+  li.innerHTML = `<span class="t">${fmtClock(Date.now())}</span><span><span class="k k-${esc(kind)}">${esc(label)}</span>${msgHtml}</span>`;
   const ul = $("log"); ul.prepend(li);
   while (ul.children.length > 80) ul.lastChild.remove();
 }
-function esc(s){ return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
-function chip(e){ return `<span class="chip c-${e}">${emoName(e)}</span>`; }
+function chip(e){
+  const ok = EMO_SET.has(e);
+  return `<span class="chip c-${ok ? e : "none"}">${esc(emoName(e))}</span>`;
+}
+const pct = (x) => `${Math.round(x * 100)}%`;
+const numOrNull = (x) => (x === null || x === undefined || x === "" || !Number.isFinite(Number(x))) ? null : Number(x);
 
-// ───────── 서버 상태 ─────────
+// ───────── 서버 상태(5초마다) ─────────
 async function checkServer(){
   try{
-    const r = await fetch("/get_config"); const j = await r.json();
-    $("srvDot").classList.add("on"); $("srvText").textContent = L("서버 연결됨", "Server connected");
-    const mode = j.backend === "edge" ? (String(j.mode).includes("prosody") ? "" : L(" · 프리셋만", " · presets only")) : "";
-    $("backendPill").textContent = `TTS: ${j.backend === "openai" ? "OpenAI gpt-4o-mini-tts" : L("edge (무료 온라인 TTS + 로컬 운율 후처리)", "edge (free online TTS + local prosody post-processing)")}${mode}`;
-    log("sys", L(`서버 연결 · 백엔드 <b>${j.backend}</b>${mode} · 출력 ${j.format}`, `Connected · backend <b>${j.backend}</b>${mode} · ${j.format}`));
+    const r = await fetch("/get_config", {cache: "no-store"});
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const j = await r.json();
+    const first = serverOk !== true;
+    serverOk = true; backend = String(j.backend || ""); backendMode = String(j.mode || ""); outFormat = String(j.format || "");
+    if (first){
+      log("sys", L(`서버 연결 · 백엔드 <b>${esc(backend)}</b> · ${esc(backendMode)} · 출력 ${esc(outFormat)}`,
+                   `Connected · backend <b>${esc(backend)}</b> · ${esc(backendMode)} · ${esc(outFormat)}`));
+      loadServerDefaults(); loadCameraControl();
+    }
   }catch(e){
-    $("srvDot").classList.remove("on"); $("srvText").textContent = L("서버 연결 안 됨", "Server offline");
+    if (serverOk !== false) log("err", L("서버 연결이 끊겼습니다.", "Lost connection to the server."));
+    serverOk = false;
   }
+  renderServer();
 }
+async function loadServerDefaults(){
+  try{
+    const r = await fetch("/debug/backend", {cache: "no-store"}); if (!r.ok) return;
+    const j = await r.json(); const w = numOrNull(j.w_neutral);
+    if (w !== null){ serverWn = w; updateWnUI(); }
+  }catch(e){}
+}
+function renderServer(){
+  const dot = $("srvDot");
+  dot.className = "dot" + (serverOk === true ? " on" : serverOk === false ? " off" : "");
+  $("srvText").textContent = serverOk === true ? L("서버 연결됨", "Server connected")
+                            : serverOk === false ? L("서버 연결 안 됨", "Server offline") : L("서버 확인 중…", "Checking server…");
+  if (serverOk === false){
+    $("bannerText").textContent = L("서버에 연결할 수 없어요. 터미널에서 app/tts/app.py가 실행 중인지 확인하세요. 5초마다 다시 확인합니다.",
+                                    "Cannot reach the server. Check that app/tts/app.py is running in a terminal. Retrying every 5 s.");
+    $("banner").classList.add("show");
+  } else $("banner").classList.remove("show");
+  const presetsOnly = backend === "edge" && !backendMode.includes("prosody");
+  $("backendPill").textContent = backend
+    ? `TTS: ${backend === "openai" ? "OpenAI gpt-4o-mini-tts" : L("edge (무료 온라인 TTS + 로컬 운율 후처리)", "edge (free online TTS + local prosody post-processing)")}${presetsOnly ? L(" · 프리셋만", " · presets only") : ""}`
+    : "TTS: –";
+  const note = $("backendNote");
+  if (backend === "openai"){
+    note.textContent = L("OpenAI 백엔드에서는 감정 강도 k와 표현 모드(목소리 보존·균형·감정 강하게)가 적용되지 않습니다. 감정은 지시문으로만 전달됩니다.",
+                         "With the OpenAI backend, intensity k and the expression mode (keep voice / balanced / strong) are ignored; emotion is conveyed by instructions only.");
+    note.hidden = false;
+  } else note.hidden = true;
+}
+
+// ───────── 표정 인식 프로그램 상태(1초마다, /face/status) ─────────
+async function pollFaceStatus(){
+  if (serverOk === false){ faceState = {state: "unknown"}; renderFaceState(); return; }
+  try{
+    const r = await fetch("/face/status", {cache: "no-store"});
+    if (r.status === 404 || r.status === 405){ faceState = {state: "unsupported"}; }
+    else {
+      const j = await r.json();
+      const age = numOrNull(j && j.age_s);
+      if (!j || j.connected === false || (age !== null && age > 3)) faceState = {state: "off"};
+      else if (j.camera_on === false){ faceState = {state: "paused"}; if (!cameraPaused){ cameraPaused = true; renderCamBtn(); } }
+      else if (!j.face) faceState = {state: "noface", fps: numOrNull(j.fps)};
+      else faceState = {state: "ok", fps: numOrNull(j.fps), classifier: String(j.classifier || "")};
+      if ((faceState.state === "ok" || faceState.state === "noface") && cameraPaused){ cameraPaused = false; renderCamBtn(); }
+    }
+  }catch(e){ faceState = {state: "unknown"}; }
+  renderFaceState();
+}
+function renderFaceState(){
+  const s = faceState.state, dot = $("faceDot");
+  let txt, cls = "";
+  if (s === "ok"){ txt = L(`얼굴 인식 중 · ${faceState.fps !== null ? faceState.fps.toFixed(0) : "–"} fps`, `Tracking face · ${faceState.fps !== null ? faceState.fps.toFixed(0) : "–"} fps`); cls = " on"; }
+  else if (s === "noface"){ txt = L("얼굴이 화면에 없어요", "No face in view"); cls = " warn"; }
+  else if (s === "paused"){ txt = L("카메라 일시정지됨", "Camera paused"); cls = " warn"; }
+  else if (s === "off"){ txt = L("표정 인식 프로그램 꺼짐", "Face tracker not running"); cls = " off"; }
+  else txt = L("표정 인식: –", "Face tracker: –");
+  dot.className = "dot" + cls;
+  $("faceStateText").textContent = txt;
+}
+
+// ───────── 카메라 일시정지 / 표정 기록 지우기 (/face/control, /face/clear) ─────────
+async function loadCameraControl(){
+  try{
+    const r = await fetch("/face/control", {cache: "no-store"}); if (!r.ok) return;
+    const j = await r.json(); cameraPaused = !!j.camera_paused; renderCamBtn();
+  }catch(e){}
+}
+function renderCamBtn(){
+  const b = $("btnCam");
+  b.textContent = cameraPaused ? L("카메라 다시 켜기", "Resume camera") : L("카메라 일시정지", "Pause camera");
+  b.setAttribute("aria-pressed", String(cameraPaused));
+}
+$("btnCam").onclick = async () => {
+  const want = !cameraPaused;
+  try{
+    const r = await fetch("/face/control", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({camera_paused: want})});
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const j = await r.json().catch(() => ({}));
+    cameraPaused = typeof j.camera_paused === "boolean" ? j.camera_paused : want;
+    log("sys", cameraPaused ? L("카메라 일시정지 요청(1초 안에 꺼집니다)", "Camera pause requested (stops within 1 s)")
+                            : L("카메라 다시 켜기 요청", "Camera resume requested"));
+  }catch(e){
+    log("err", L("카메라 제어를 할 수 없습니다(서버가 지원하지 않거나 연결이 끊김).", "Camera control unavailable (server does not support it or is offline)."));
+  }
+  renderCamBtn();
+};
+$("btnClear").onclick = async () => {
+  if (!confirm(L("서버에 저장된 표정 기록을 지웁니다. 이미 붙은 태그는 그대로 남지만, 표정 민감도를 바꿔도 다시 계산되지 않습니다. 계속할까요?",
+                 "This clears the expression history on the server. Existing tags stay, but they can no longer be recomputed with the sensitivity slider. Continue?"))) return;
+  try{
+    const r = await fetch("/face/clear", {method:"POST"});
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    events = []; renderFace();
+    tagMeta.forEach(m => { m.cleared = true; });
+    log("sys", L("표정 기록을 지웠습니다.", "Expression history cleared."));
+  }catch(e){
+    log("err", L("표정 기록을 지울 수 없습니다(서버가 지원하지 않거나 연결이 끊김).", "Could not clear the history (unsupported or offline)."));
+  }
+};
 
 // ───────── 수집 시작/리셋 ─────────
 $("btnStart").onclick = () => {
@@ -291,8 +543,10 @@ $("btnStart").onclick = () => {
   ta.focus();
 };
 $("btnReset").onclick = () => {
-  collecting = false; sentenceSince = null; sentenceCount = 0;
-  ta.value = ""; renderPreview(); updateCollect(); log("sys", L("초기화", "Reset"));
+  gen++; clearIdle(); wnRun++;
+  presynth.q = []; presynth.queued.clear(); if (presynth.ctrl) presynth.ctrl.abort();
+  collecting = false; sentenceSince = null; sentenceCount = 0; expectInfo = null;
+  ta.value = ""; onValueChange(); anchors.clear(); renderPreview(); renderExpect(); updateCollect(); log("sys", L("초기화", "Reset"));
 };
 function updateCollect(){
   $("collectStatus").innerHTML = collecting
@@ -300,116 +554,493 @@ function updateCollect(){
     : L("대기 중 (Start를 누르면 자동 태깅)", "Idle (press Start for auto-tagging)");
 }
 
-// ───────── 입력 처리: 문장 끝에서 태그 삽입 ─────────
-ta.addEventListener("beforeinput", (e) => {
-  if (e.inputType && e.inputType.startsWith("insert") && sentenceSince === null) {
-    sentenceSince = Date.now();
+// ───────── 텍스트 변경 추적: 태그 메타데이터와 앵커 위치를 편집에 맞춰 옮긴다 ─────────
+function tagRanges(v){
+  const out = []; let m; TAG_RE.lastIndex = 0;
+  while ((m = TAG_RE.exec(v)) !== null) out.push({start: m.index, end: m.index + m[0].length, emo: m[1]});
+  return out;
+}
+const userMeta = () => ({auto: false, user: true});
+function onValueChange(){
+  const nv = ta.value, ov = prevValue;
+  if (nv === ov) return;
+  const n = Math.min(ov.length, nv.length);
+  let p = 0; while (p < n && ov.charCodeAt(p) === nv.charCodeAt(p)) p++;
+  let s = 0; while (s < n - p && ov.charCodeAt(ov.length - 1 - s) === nv.charCodeAt(nv.length - 1 - s)) s++;
+  const oEnd = ov.length - s, nEnd = nv.length - s, delta = nv.length - ov.length;
+  for (const a of anchors){
+    if (a.pos <= p) continue;
+    if (a.pos >= oEnd) a.pos += delta; else a.dead = true;     // 바뀐 구간 안 → 무효
   }
-});
-ta.addEventListener("input", async (e) => {
-  renderPreview();
-  if (!collecting) return;
-  if (e.inputType !== "insertText" || !e.data) return;
-  const ch = e.data.slice(-1);
-  if (!".!?".includes(ch)) return;
-  const pos = ta.selectionStart;
-  if (ta.value.slice(pos).trimStart().startsWith("<")) return;   // 이미 태그가 있음
-  await insertTagAt(pos);
-});
-
-async function resolveTag(since, until){
-  const useFace = $("useFace").checked;
-  let tag = "", ms = null;
-  if (useFace){
-    const t0 = performance.now();
-    try{
-      const r = await fetch("/emotion/resolve_one", {method:"POST", headers:{"Content-Type":"application/json"},
-        body: JSON.stringify({since_ms: since, until_ms: until})});
-      tag = (await r.json()).tag || "";
-    }catch(err){ log("err", L("resolve_one 실패", "resolve_one failed")); }
-    ms = performance.now() - t0;
+  const oldTags = tagRanges(ov), newTags = tagRanges(nv);
+  const pre = [], post = [];
+  oldTags.forEach((t, i) => {
+    const m = tagMeta[i] || userMeta();
+    if (t.end <= p) pre.push(m); else if (t.start >= oEnd) post.push(m);
+    else if (!programmatic && m.auto && t.start === p){
+      const a = addAnchor(p); a.suppress = true;   // 사용자가 지운(되돌린) 자동 태그 → 같은 문장 끝에 다시 붙이지 않음
+    }
+  });
+  let ip = 0, iq = 0, metaUsed = false; const next = [];
+  for (const t of newTags){
+    if (t.end <= p) next.push(pre[ip++] || userMeta());
+    else if (t.start >= nEnd) next.push(post[iq++] || userMeta());
+    else if (programmaticMeta && !metaUsed){ next.push(programmaticMeta); metaUsed = true; }
+    else next.push(userMeta());                                  // 직접 입력·붙여넣기·되돌리기로 생긴 태그
   }
-  const fallback = !tag;
-  if (fallback) tag = `<${$("defEmo").value}>`;
-  return {tag, ms, fallback, useFace};
+  tagMeta = next; prevValue = nv;
 }
 
-async function insertTagAt(pos){
-  const until = Date.now();
+// 프로그램이 [start,end)를 text로 바꾼다. 가능하면 execCommand('insertText')로 해서 Ctrl+Z가 된다.
+// 커서는 바뀐 구간 뒤에 있었으면 길이 차이만큼만 움직인다.
+function editRange(start, end, text, meta){
+  const v0 = ta.value;
+  const selS = ta.selectionStart, selE = ta.selectionEnd, dir = ta.selectionDirection, st = ta.scrollTop;
+  const delta = text.length - (end - start);
+  const adj = (x) => x >= end ? x + delta : (x > start ? start + text.length : x);
+  const prevFocus = document.activeElement;
+  programmatic = true; programmaticMeta = meta || null;
+  let ok = false;
+  try{
+    if (prevFocus !== ta) ta.focus({preventScroll: true});
+    ta.setSelectionRange(start, end);
+    try { ok = document.execCommand("insertText", false, text); } catch(e){ ok = false; }
+    const expect = v0.slice(0, start) + text + v0.slice(end);
+    if (!ok || ta.value !== expect){
+      if (ta.value !== v0){ /* execCommand가 일부만 했으면 되돌릴 수 없으니 그대로 둔다 */ }
+      else ta.setRangeText(text, start, end);                    // 대체 경로(되돌리기 기록 없음)
+    }
+    onValueChange();          // input 이벤트에서 이미 처리됐으면 아무 일도 하지 않음
+  } finally {
+    programmatic = false; programmaticMeta = null;
+  }
+  ta.setSelectionRange(adj(selS), adj(selE), dir || "none");
+  ta.scrollTop = st;
+  if (prevFocus !== ta){
+    if (prevFocus && typeof prevFocus.focus === "function") prevFocus.focus({preventScroll: true});
+    if (document.activeElement === ta) ta.blur();
+  }
+  renderPreview();
+}
+
+// 한글 입력(IME) 조합 중에는 커서를 건드리지 않는다
+ta.addEventListener("compositionstart", () => { composing = true; });
+ta.addEventListener("compositionend", () => {
+  composing = false;
+  setTimeout(() => { const w = imeWaiters; imeWaiters = []; w.forEach(f => f()); }, 0);
+});
+async function waitIme(){ while (composing) await new Promise(r => imeWaiters.push(r)); }
+
+// ───────── 입력 처리: 문장 끝 판정 ─────────
+ta.addEventListener("beforeinput", (e) => {
+  if (programmatic || sentenceSince !== null) return;
+  const t = e.inputType || "";
+  if (!t.startsWith("insert")) return;
+  const ws = t === "insertLineBreak" || t === "insertParagraph" || (e.data != null && !/\S/.test(e.data));
+  if (!ws) sentenceSince = Date.now();
+});
+ta.addEventListener("input", (e) => {
+  onValueChange();
+  renderPreview();
+  if (programmatic) return;
+  clearIdle();
+  if (!collecting) return;
+  if (!(e.inputType || "").startsWith("insert")) return;
+  detectSentenceEnd();
+});
+function clearIdle(){
+  if (!idle) return;
+  clearTimeout(idle.timer); anchors.delete(idle.anchor); idle = null;
+}
+function addAnchor(pos){ const a = {pos, dead: false, pending: false, suppress: false}; anchors.add(a); return a; }
+// pos 바로 앞(또는 바로 뒤로 이어지는) 연속 구두점(+닫는 따옴표) 구간 [start, end)
+function runAround(v, pos){
+  let end = pos; while (end < v.length && isPC(v[end])) end++;
+  let start = end; while (start > 0 && isPC(v[start - 1])) start--;
+  if (start >= end || pos < start) return null;
+  if (![...v.slice(start, end)].some(isPunct)) return null;
+  return {start, end};
+}
+function detectSentenceEnd(){
+  const v = ta.value, c = ta.selectionStart;
+  if (c !== ta.selectionEnd || c === 0) return;
+  if (v.slice(c).trim() !== "") return;            // 대본 끝에서 쓰는 중일 때만 자동 태깅
+  const prev = v[c - 1];
+  if (/\s/.test(prev)){                            // 구두점 뒤 띄어쓰기·줄바꿈 → 바로 문장 끝
+    let w = c; while (w > 0 && /\s/.test(v[w - 1])) w--;
+    if (w > 0 && isPC(v[w - 1])){
+      const until = (lastPunctT && Date.now() - lastPunctT < 5000) ? lastPunctT : Date.now();
+      commitAt(w, until);
+    }
+    return;
+  }
+  if (!isPC(prev)) return;
+  lastPunctT = Date.now();
+  const r = runAround(v, c); if (!r) return;
+  const numeric = v.slice(r.start, r.end) === "." && /\d/.test(v[r.start - 1] || "");   // "3." 다음에 숫자가 올 수 있음
+  const anchor = addAnchor(c);
+  idle = {anchor, timer: setTimeout(() => {
+    const a = idle && idle.anchor; idle = null;
+    if (!a) return;
+    anchors.delete(a);
+    if (!a.dead) commitAt(a.pos, lastPunctT);
+  }, numeric ? IDLE_NUM_MS : IDLE_MS)};
+}
+function lastTagEndBefore(v, idx){
+  let e = 0; for (const t of tagRanges(v)){ if (t.end <= idx) e = t.end; else break; }
+  return e;
+}
+
+async function commitAt(pos, until){
+  if (!collecting) return;
+  const v = ta.value;
+  const r = runAround(v, pos); if (!r) return;
+  const body = v.slice(lastTagEndBefore(v, r.start), r.start);
+  if (!BODY_CHAR.test(body)){ sentenceSince = null; return; }           // 태그 바로 뒤 구두점 등 빈 문장
+  if (TAG_AT_START.test(v.slice(r.end))){ sentenceSince = null; return; } // 이미 태그가 있음
+  for (const a of anchors) if ((a.pending || a.suppress) && !a.dead && a.pos >= r.start && a.pos <= r.end){ sentenceSince = null; return; }  // 판정 중이거나 사용자가 태그를 지운 자리
+  const anchor = addAnchor(r.end); anchor.pending = true;
+  const myGen = gen;
   const since = sentenceSince ?? (until - 1000);
   sentenceSince = null;
-  const {tag, ms, fallback, useFace} = await resolveTag(since, until);
-  const v = ta.value;
-  ta.value = v.slice(0, pos) + tag + v.slice(pos);
-  const np = pos + tag.length;
-  ta.setSelectionRange(np, np);
-  sentenceCount++; updateCollect(); renderPreview();
-  const emo = tag.replace(/[<>]/g, "");
-  $("kvLastTag").innerHTML = chip(emo) + (fallback ? ` <span class="status">${L("(기본 감정)", "(default)")}</span>` : "");
-  $("kvResolveMs").textContent = ms === null ? "–" : `${ms.toFixed(1)} ms`;
-  const span = ((until - since)/1000).toFixed(1);
-  const why = fallback ? L(" 기본", " default") : "";
-  log("tag", L(`문장 ${sentenceCount} · ${span}초 → `, `S${sentenceCount} · ${span} s → `) + `${chip(emo)}${why}${ms!==null?` · ${ms.toFixed(1)} ms`:""}`);
+  const res = await resolveTag(since, until, wNeutral);
+  await waitIme();
+  anchors.delete(anchor);
+  if (myGen !== gen) return;
+  if (anchor.dead){ log("sys", L("판정 중에 문장 끝이 수정되어 태그를 붙이지 않았습니다.", "Sentence end was edited while resolving; tag skipped.")); return; }
+  const v2 = ta.value; const r2 = runAround(v2, anchor.pos);
+  if (!r2 || TAG_AT_START.test(v2.slice(r2.end))) return;
+  const meta = Object.assign({auto: true, user: false, since, until}, metaFromRes(res));
+  editRange(r2.end, r2.end, `<${res.emo}>`, meta);
+  sentenceCount++; updateCollect();
+  $("kvLastTag").innerHTML = chip(res.emo) + (res.fallback ? ` <span class="status">${esc(L("(기본 감정)", "(default)"))}</span>` : "");
+  $("kvResolveMs").textContent = res.ms === null ? "–" : `${res.ms.toFixed(1)} ms`;
+  const span = ((until - since) / 1000).toFixed(1);
+  const extra = res.share !== null ? ` · ${pct(res.share)}` : "";
+  log("tag", L(`문장 ${sentenceCount} · ${span}초 → `, `S${sentenceCount} · ${span} s → `) + chip(res.emo)
+      + esc(res.fallback ? L(" 기본", " default") : "") + esc(extra) + (res.ms !== null ? ` · ${res.ms.toFixed(1)} ms` : ""));
+  presynthMeta(meta);
 }
 
-// ───────── 미리보기(칩 하이라이트) ─────────
-function parseSegments(raw){
-  const s = raw.trim(); const segs = []; let pos = 0; let m;
-  TAG_RE.lastIndex = 0;
-  while ((m = TAG_RE.exec(s)) !== null){
-    const before = s.slice(pos, m.index);
-    if (before.trim()) segs.push([before.trim(), m[1]]);
-    pos = m.index + m[0].length;
+function metaFromRes(res){
+  return {share: res.share, second: res.second, face_ratio: res.face_ratio, n_frames: res.n_frames,
+          method: res.method, fallback: res.fallback, useFace: res.useFace};
+}
+async function resolveOne(since, until, wn, signal){
+  const body = {since_ms: Math.round(since), until_ms: Math.round(until)};
+  if (wn !== null && wn !== undefined) body.w_neutral = wn;
+  const r = await fetch("/emotion/resolve_one", {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify(body), signal});
+  const j = await r.json().catch(() => ({}));
+  const m = TAG_EXACT.exec(String(j.tag || "").trim());
+  return {emo: m ? m[1] : null,
+          method: (j.method === "mass" || j.method === "duration") ? j.method : null,
+          share: numOrNull(j.share), second: EMO_SET.has(j.second) ? j.second : null,
+          face_ratio: numOrNull(j.face_ratio), n_frames: numOrNull(j.n_frames)};
+}
+async function resolveTag(since, until, wn, force){
+  const useFace = force || $("useFace").checked;
+  let info = {emo: null, method: null, share: null, second: null, face_ratio: null, n_frames: null}, ms = null;
+  if (useFace){
+    const t0 = performance.now();
+    try { info = await resolveOne(since, until, wn); }
+    catch(err){ log("err", L("표정 판정(resolve_one) 실패 → 기본 감정", "resolve_one failed → default emotion")); }
+    ms = performance.now() - t0;
   }
-  const tail = s.slice(pos);
-  if (tail.trim()) segs.push([tail.trim(), null]);
+  const fallback = !info.emo;
+  return Object.assign(info, {emo: info.emo || $("defEmo").value, fallback, ms, useFace});
+}
+
+// ───────── 표정 민감도(w_neutral): 사용자가 고치지 않은 자동 태그만 다시 계산 ─────────
+// 슬라이더 오른쪽 = 민감(중립 가중치 작게). w_neutral = 1.1 − 슬라이더 값.
+const sliderToWn = (x) => Math.round((1.1 - x) * 100) / 100;
+const wnToSlider = (w) => Math.round((1.1 - w) * 100) / 100;
+function updateWnUI(){
+  if (wNeutral === null){
+    if (serverWn !== null) $("wn").value = wnToSlider(serverWn);
+    $("wnVal").textContent = L(`서버 기본${serverWn !== null ? ` (w_neutral ${serverWn})` : ""}`, `server default${serverWn !== null ? ` (w_neutral ${serverWn})` : ""}`);
+    $("wnReset").disabled = true;
+  } else {
+    $("wnVal").textContent = `w_neutral ${wNeutral.toFixed(2)}`;
+    $("wnReset").disabled = false;
+  }
+}
+$("wn").oninput = () => {
+  wNeutral = sliderToWn(Number($("wn").value)); updateWnUI();
+  clearTimeout(wnTimer); wnTimer = setTimeout(reResolveAuto, 350);
+};
+$("wnReset").onclick = () => { wNeutral = null; updateWnUI(); clearTimeout(wnTimer); reResolveAuto(); };
+async function reResolveAuto(){
+  const myGen = gen, myRun = ++wnRun;
+  const targets = tagMeta.filter(m => m.auto && !m.user && !m.cleared && m.useFace && m.since != null && m.until != null);
+  if (!targets.length) return;
+  let changed = 0;
+  for (const m of targets){
+    const res = await resolveTag(m.since, m.until, wNeutral, true);
+    await waitIme();
+    if (myGen !== gen || myRun !== wnRun) return;
+    const ti = tagMeta.indexOf(m);
+    if (ti < 0) continue;                        // 그사이 지워졌거나 사용자가 고침
+    const r = tagRanges(ta.value)[ti]; if (!r) continue;
+    const nm = Object.assign({}, m, metaFromRes(res), {auto: true, user: false});
+    if (r.emo === res.emo){ tagMeta[ti] = nm; continue; }
+    editRange(r.start, r.end, `<${res.emo}>`, nm);
+    changed++; presynthMeta(nm);
+  }
+  renderPreview();
+  const wtxt = wNeutral === null ? L("서버 기본", "server default") : `w_neutral ${wNeutral.toFixed(2)}`;
+  log("tag", esc(L(`표정 민감도 ${wtxt} → 자동 태그 ${targets.length}개 다시 계산, ${changed}개 바뀜`,
+                   `Sensitivity ${wtxt} → recomputed ${targets.length} auto tags, ${changed} changed`)));
+}
+
+// ───────── 미리보기(칩) + 태그 메뉴 ─────────
+function parseSegments(raw){   // 서버 parse_tagged_script와 같은 분할 + 태그 순번(ti)
+  const segs = []; let pos = 0, m, ti = 0;
+  TAG_RE.lastIndex = 0;
+  while ((m = TAG_RE.exec(raw)) !== null){
+    const before = raw.slice(pos, m.index);
+    if (before.trim()) segs.push({text: before.trim(), emo: m[1], ti});
+    ti++; pos = m.index + m[0].length;
+  }
+  const tail = raw.slice(pos);
+  if (tail.trim()) segs.push({text: tail.trim(), emo: null, ti: -1});
   return segs;
+}
+function chipInfo(ti){
+  const m = tagMeta[ti] || {};
+  const low = !!(m.auto && !m.fallback && m.share !== null && m.share !== undefined && m.share < LOW_SHARE);
+  let note = "", warn = false;
+  if (m.user) note = L("직접", "edited");
+  else if (m.auto && m.fallback && m.useFace && (m.face_ratio === null || m.face_ratio === undefined || m.face_ratio < LOW_FACE || m.n_frames === 0)){
+    note = L("얼굴 미검출 → 기본", "no face → default"); warn = true;
+  } else if (m.auto && m.fallback) note = L("기본", "default");
+  else if (m.auto && m.face_ratio !== null && m.face_ratio !== undefined && m.face_ratio < LOW_FACE){
+    note = L(`얼굴 ${pct(m.face_ratio)}만 보임`, `face seen ${pct(m.face_ratio)}`); warn = true;
+  }
+  const tip = [];
+  if (m.auto){
+    if (m.share !== null && m.share !== undefined) tip.push(L(`점유율 ${pct(m.share)}`, `share ${pct(m.share)}`));
+    if (m.second) tip.push(L(`2순위 ${m.second}`, `2nd ${emoName(m.second)}`));
+    if (m.face_ratio !== null && m.face_ratio !== undefined) tip.push(L(`얼굴 ${pct(m.face_ratio)}`, `face ${pct(m.face_ratio)}`));
+    if (m.method) tip.push(m.method);
+    if (m.since != null) tip.push(L(`${((m.until - m.since)/1000).toFixed(1)}초`, `${((m.until - m.since)/1000).toFixed(1)} s`));
+  }
+  tip.push(L("눌러서 바꾸기", "click to change"));
+  return {low, note, warn, tip: tip.join(" · ")};
 }
 function renderPreview(){
   const segs = parseSegments(ta.value);
   const def = $("defEmo").value;
-  if (!segs.length){ $("preview").innerHTML = `<span class="empty">${L("입력한 대본이 여기에 표시됩니다.", "Your script will appear here.")}</span>`; }
+  if (!segs.length){ $("preview").innerHTML = `<span class="empty">${esc(L("입력한 대본이 여기에 표시됩니다.", "Your script will appear here."))}</span>`; }
   else {
-    $("preview").innerHTML = segs.map(([t, e]) => e
-      ? `${esc(t)}${chip(e)}`
-      : `<span class="typing">${esc(t)}</span>${chip(def)}<span class="status" style="font-size:11.5px">${L("기본", "default")}</span>`).join(" ");
+    $("preview").innerHTML = segs.map(sg => {
+      if (!sg.emo) return `<span class="typing">${esc(sg.text)}</span>${chip(def)}<span class="chip-note">${esc(L("기본", "default"))}</span>`;
+      const ci = chipInfo(sg.ti);
+      return `${esc(sg.text)}<button type="button" class="chip c-${sg.emo}${ci.low ? " low" : ""}" data-ti="${sg.ti}" aria-haspopup="menu" title="${esc(ci.tip)}" aria-label="${esc(L(`감정 ${sg.emo}${ci.note ? ", " + ci.note : ""}. ${ci.tip}`, `Emotion ${emoName(sg.emo)}${ci.note ? ", " + ci.note : ""}. ${ci.tip}`))}">${esc(emoName(sg.emo))}</button>`
+        + (ci.note ? `<span class="chip-note${ci.warn ? " warn" : ""}">${esc(ci.note)}</span>` : "");
+    }).join(" ");
   }
-  const tagged = segs.filter(s => s[1]).length;
-  const nch = ta.value.replace(TAG_RE,"").length;
-  $("charCount").textContent = L(`${nch}자 · 태그 ${tagged}개`, `${nch} chars · ${tagged} tags`);
+  const tagged = segs.filter(s => s.emo).length;
+  const nch = ta.value.replace(TAG_RE, "").length;
+  const ps = presynthCount(segs);
+  $("charCount").textContent = L(`${nch}자 · 태그 ${tagged}개`, `${nch} chars · ${tagged} tags`)
+    + (presynth.supported && ps.total ? L(` · 미리 합성 ${ps.done}/${ps.total}`, ` · pre-synth ${ps.done}/${ps.total}`) : "");
 }
 $("defEmo").onchange = renderPreview;
-$("intensity").oninput = () => { $("intensityVal").textContent = Number($("intensity").value).toFixed(1); };
 
-// ───────── 표정 폴링 ─────────
+let menuFor = null;   // {meta, button}
+$("preview").addEventListener("click", (e) => {
+  const b = e.target.closest("button.chip"); if (!b) return;
+  openTagMenu(b, Number(b.dataset.ti));
+});
+function openTagMenu(button, ti){
+  const meta = tagMeta[ti]; if (!meta) return;
+  const def = $("defEmo").value;
+  const menu = $("tagMenu");
+  menu.innerHTML = `<div class="mh">${esc(L("감정 바꾸기", "Change emotion"))}</div>`
+    + EMOS.map(e => `<button type="button" role="menuitem" data-emo="${e}">${chip(e)}</button>`).join("")
+    + `<hr><button type="button" role="menuitem" data-emo="${def}" data-default="1">${esc(L("기본", "Default"))} ${chip(def)}</button>`;
+  menuFor = {meta, button};
+  const rc = button.getBoundingClientRect();
+  menu.style.left = `${Math.max(8, Math.min(window.scrollX + rc.left, window.scrollX + document.documentElement.clientWidth - 170))}px`;
+  menu.style.top = `${window.scrollY + rc.bottom + 4}px`;
+  menu.classList.add("open");
+  const first = menu.querySelector("button"); if (first) first.focus();
+}
+function closeTagMenu(refocus){
+  const menu = $("tagMenu"); if (!menu.classList.contains("open")) return;
+  menu.classList.remove("open");
+  const mf = menuFor; menuFor = null;
+  if (refocus && mf){
+    const ti = tagMeta.indexOf(mf.meta);
+    const b = ti >= 0 ? $("preview").querySelector(`button.chip[data-ti="${ti}"]`) : null;
+    if (b) b.focus();
+  }
+}
+$("tagMenu").addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-emo]"); if (!b || !menuFor) return;
+  const {meta} = menuFor; const emo = b.dataset.emo; closeTagMenu(false);
+  await waitIme();
+  const ti = tagMeta.indexOf(meta); if (ti < 0) return;
+  const r = tagRanges(ta.value)[ti]; if (!r) return;
+  const nm = Object.assign({}, meta, {auto: false, user: true});
+  if (r.emo === emo) tagMeta[ti] = nm;
+  else editRange(r.start, r.end, `<${emo}>`, nm);
+  renderPreview();
+  const nb = $("preview").querySelector(`button.chip[data-ti="${ti}"]`); if (nb) nb.focus();
+  log("tag", L(`태그 직접 수정 → `, `Tag edited → `) + chip(emo));
+  presynthMeta(nm);
+});
+$("tagMenu").addEventListener("keydown", (e) => {
+  const items = [...$("tagMenu").querySelectorAll("button")]; const i = items.indexOf(document.activeElement);
+  if (e.key === "Escape"){ e.preventDefault(); closeTagMenu(true); }
+  else if (e.key === "ArrowDown"){ e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  else if (e.key === "ArrowUp"){ e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  else if (e.key === "Tab"){ closeTagMenu(false); }
+});
+document.addEventListener("mousedown", (e) => {
+  if (!e.target.closest("#tagMenu") && !e.target.closest("#preview button.chip")) closeTagMenu(false);
+});
+
+// ───────── '이번 문장에 붙을 태그' 미리보기 (0.5초마다) ─────────
+async function previewTick(){
+  if (!collecting || sentenceSince === null || !$("useFace").checked || serverOk === false){
+    if (expectInfo){ expectInfo = null; renderExpect(); }
+    return;
+  }
+  if (previewBusy) return;
+  previewBusy = true; const myGen = gen;
+  try{
+    const res = await resolveOne(sentenceSince, Date.now(), wNeutral);
+    if (myGen === gen && sentenceSince !== null) expectInfo = res;
+  }catch(e){ expectInfo = null; }
+  finally { previewBusy = false; }
+  renderExpect();
+}
+function renderExpect(){
+  const el = $("expect");
+  if (!expectInfo){ el.innerHTML = ""; return; }
+  const x = expectInfo;
+  const head = `<span>${esc(L("붙을 태그", "Next tag"))}</span>`;
+  if (!x.emo){ el.innerHTML = head + chip($("defEmo").value) + `<span class="chip-note warn">${esc(L("표정 정보 없음 → 기본", "no face data → default"))}</span>`; return; }
+  const share = x.share !== null ? `<span class="mbar" aria-hidden="true"><i style="width:${Math.max(0, Math.min(100, x.share * 100)).toFixed(0)}%"></i></span><span>${esc(pct(x.share))}</span>` : "";
+  const sec = x.second ? `<span class="chip-note">${esc(L(`2순위 ${x.second}`, `2nd ${emoName(x.second)}`))}</span>` : "";
+  const face = (x.face_ratio !== null && x.face_ratio < LOW_FACE) ? `<span class="chip-note warn">${esc(L(`얼굴 ${pct(x.face_ratio)}`, `face ${pct(x.face_ratio)}`))}</span>` : "";
+  el.innerHTML = head + `<span class="chip c-${x.emo}${x.share !== null && x.share < LOW_SHARE ? " low" : ""}">${esc(emoName(x.emo))}</span>` + share + sec + face;
+}
+
+// ───────── 감정 강도 프리셋 ─────────
+function updatePresetUI(){
+  document.querySelectorAll("[data-preset]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.preset === preset)));
+  const k = Number($("intensity").value).toFixed(1);
+  $("intensityVal").textContent = `${k} · ${L("모드", "mode")} ${mode}${preset ? "" : L(" · 사용자 지정", " · custom")}`;
+}
+document.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
+  preset = b.dataset.preset; mode = PRESETS[preset].mode; $("intensity").value = PRESETS[preset].k;
+  updatePresetUI(); schedulePresynthAll();
+});
+$("intensity").oninput = () => {
+  const k = Number($("intensity").value);
+  preset = Object.keys(PRESETS).find(n => PRESETS[n].mode === mode && Math.abs(PRESETS[n].k - k) < 1e-6) || null;
+  updatePresetUI(); schedulePresynthAll();
+};
+const curK = () => Math.round(Number($("intensity").value) * 10) / 10;
+
+// ───────── 미리 합성(/tts_segment): 태그가 붙은 문장을 백그라운드에서 한 문장씩 ─────────
+const presynth = {supported: true, done: new Set(), queued: new Set(), q: [], running: false, ctrl: null, timer: null};
+const psKey = (text, emo, k, md) => JSON.stringify([text, emo, k, md]);
+function presynthCount(segs){
+  let done = 0, total = 0; const k = curK();
+  for (const s of segs){ if (!s.emo) continue; total++; if (presynth.done.has(psKey(s.text, s.emo, k, mode))) done++; }
+  return {done, total};
+}
+function presynthMeta(meta){
+  const ti = tagMeta.indexOf(meta); if (ti < 0) return;
+  const seg = parseSegments(ta.value).find(s => s.ti === ti);
+  if (seg) enqueuePresynth(seg.text, seg.emo);
+}
+function schedulePresynthAll(){
+  clearTimeout(presynth.timer);
+  presynth.timer = setTimeout(() => { parseSegments(ta.value).forEach(s => { if (s.emo) enqueuePresynth(s.text, s.emo); }); renderPreview(); }, 800);
+}
+function enqueuePresynth(text, emo){
+  if (!presynth.supported || serverOk === false) return;
+  const k = curK(), key = psKey(text, emo, k, mode);
+  if (presynth.done.has(key) || presynth.queued.has(key)) return;
+  presynth.queued.add(key); presynth.q.push({key, text, emo, k, mode, gen});
+  runPresynth();
+}
+async function runPresynth(){
+  if (presynth.running) return;
+  presynth.running = true;
+  try{
+    while (presynth.q.length){
+      if (ttsAbort){ await sleep(500); continue; }        // '음성 만들기' 중에는 쉬었다가 이어서
+      const job = presynth.q.shift();
+      if (job.gen !== gen || !presynth.supported){ presynth.queued.delete(job.key); continue; }
+      const ctrl = new AbortController(); presynth.ctrl = ctrl;
+      const to = setTimeout(() => ctrl.abort(), 60000);
+      try{
+        const r = await fetch("/tts_segment", {method:"POST", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({text: job.text, emotion: job.emo, intensity: job.k, mode: job.mode}), signal: ctrl.signal});
+        if (r.status === 404 || r.status === 405){ presynth.supported = false; presynth.q = []; presynth.queued.clear(); break; }
+        if (r.ok){ await r.arrayBuffer(); presynth.done.add(job.key); }
+      }catch(e){ /* 미리 합성은 실패해도 무시: '음성 만들기'가 다시 합성한다 */ }
+      finally { clearTimeout(to); presynth.queued.delete(job.key); presynth.ctrl = null; }
+      renderPreview();
+    }
+  } finally { presynth.running = false; }
+}
+
+// ───────── 표정 폴링(라벨 전환 이벤트) ─────────
 function renderLegend(){
-  $("legend").innerHTML = EMOS.map(e => `<span><i style="background:${EMO_COLOR[e]}"></i>${emoName(e)}</span>`).join("");
+  $("legend").innerHTML = EMOS.map(e => `<span><i style="background:${EMO_COLOR[e]}"></i>${esc(emoName(e))}</span>`).join("");
 }
 async function pollFace(){
   try{
-    const r = await fetch("/debug/emo_history?limit=200"); const j = await r.json();
-    events = j.events || [];
+    const r = await fetch("/debug/emo_history?limit=200", {cache: "no-store"}); const j = await r.json();
+    events = Array.isArray(j.events) ? j.events.filter(ev => ev && Number.isFinite(Number(ev.t))) : [];
     const fresh = events.filter(ev => ev.t > lastEventT);
     if (lastEventT && fresh.length){
-      fresh.slice(-5).forEach(ev => log("face", `${chip(ev.emo)} <span class="mono">${ev.label} ${Number(ev.confidence).toFixed(2)}</span>`));
+      fresh.slice(-5).forEach(ev => {
+        if (ev.label === "NoFace") log("face", esc(L("얼굴이 화면에서 사라짐", "Face left the frame")));
+        else log("face", `${chip(ev.emo)} <span class="mono">${esc(ev.label)} ${Number(ev.confidence).toFixed(2)}</span>`);
+      });
     }
     if (events.length) lastEventT = Math.max(lastEventT, events[events.length-1].t);
     renderFace();
   }catch(e){}
 }
+const evColor = (ev) => (!ev || ev.label === "NoFace") ? "transparent" : (EMO_COLOR[ev.emo] || "transparent");
 function renderFace(){
   const now = Date.now();
-  if (!events.length){ $("timeline").innerHTML = ""; return; }
+  if (!events.length){
+    $("timeline").innerHTML = "";
+    $("faceBadge").className = "face-badge c-none"; $("faceBadge").textContent = "–";
+    $("faceLabel").textContent = L("신호 없음", "No signal");
+    $("faceSub").textContent = L("face_emotion.py 실행 대기", "Waiting for face_emotion.py");
+    $("confBar").style.width = "0";
+    return;
+  }
   const last = events[events.length-1];
   const age = (now - last.t)/1000;
-  $("faceBadge").className = `face-badge c-${last.emo}`;
-  $("faceBadge").textContent = emoName(last.emo);
-  $("faceBadge").style.fontSize = EN ? "15px" : "";
-  $("faceLabel").textContent = EN ? `${last.label}` : `${last.emo} · ${last.label}`;
-  $("faceSub").textContent = L(`신뢰도 ${Number(last.confidence).toFixed(2)} · ${age < 1 ? "방금" : age.toFixed(1)+"초 전"} 전환`,
-                               `confidence ${Number(last.confidence).toFixed(2)} · changed ${age < 1 ? "just now" : age.toFixed(1)+" s ago"}`);
-  $("confBar").style.width = `${Math.min(100, last.confidence*100)}%`;
-  $("confBar").style.background = EMO_COLOR[last.emo];
+  const ageTxt = L(age < 1 ? "방금" : age.toFixed(1)+"초 전", age < 1 ? "just now" : age.toFixed(1)+" s ago");
+  if (last.label === "NoFace"){
+    $("faceBadge").className = "face-badge c-none"; $("faceBadge").textContent = "–"; $("faceBadge").style.fontSize = "";
+    $("faceLabel").textContent = L("얼굴 없음", "No face");
+    $("faceSub").textContent = L(`${ageTxt}부터 얼굴이 보이지 않음`, `no face since ${ageTxt}`);
+    $("confBar").style.width = "0";
+  } else {
+    const emo = EMO_SET.has(last.emo) ? last.emo : null;
+    $("faceBadge").className = `face-badge c-${emo || "none"}`;
+    $("faceBadge").textContent = emo ? emoName(emo) : "–";
+    $("faceBadge").style.fontSize = EN ? "15px" : "";
+    $("faceLabel").textContent = EN ? String(last.label ?? "") : `${emo || "–"} · ${String(last.label ?? "")}`;
+    $("faceSub").textContent = L(`신뢰도 ${Number(last.confidence).toFixed(2)} · ${ageTxt} 전환`,
+                                 `confidence ${Number(last.confidence).toFixed(2)} · changed ${ageTxt}`);
+    $("confBar").style.width = `${Math.max(0, Math.min(100, Number(last.confidence)*100))}%`;
+    $("confBar").style.background = emo ? EMO_COLOR[emo] : "transparent";
+  }
   // 20초 타임라인
   const W = 20000, t0 = now - W;
   let html = ""; let prev = null;
@@ -417,13 +1048,13 @@ function renderFace(){
   let cursor = t0, cur = prev;
   for (const ev of events){
     if (ev.t <= t0) continue;
-    const w = (ev.t - cursor)/W*100;
-    html += `<i style="width:${w}%;background:${cur ? EMO_COLOR[cur.emo] : "transparent"};opacity:${cur ? .85 : 1}"></i>`;
+    const w = Math.max(0, (ev.t - cursor)/W*100);
+    html += `<i style="width:${w}%;background:${evColor(cur)};opacity:.85"></i>`;
     cursor = ev.t; cur = ev;
   }
-  html += `<i style="width:${(now-cursor)/W*100}%;background:${cur ? EMO_COLOR[cur.emo] : "transparent"};opacity:.85"></i>`;
+  html += `<i style="width:${Math.max(0, (now-cursor)/W*100)}%;background:${evColor(cur)};opacity:.85"></i>`;
   if (sentenceSince && sentenceSince > t0){
-    html += `<span class="tl-mark" style="left:${(sentenceSince-t0)/W*100}%" title="${L("현재 문장 시작", "sentence start")}"></span>`;
+    html += `<span class="tl-mark" style="left:${(sentenceSince-t0)/W*100}%" title="${esc(L("현재 문장 시작", "sentence start"))}"></span>`;
   }
   $("timeline").innerHTML = html;
 }
@@ -448,57 +1079,127 @@ function fmtParams(p){
   for (const k of keys){ if (p[k] !== undefined && p[k] !== null) parts.push(`${k === "intensity" ? "k" : k} ${p[k]}`); }
   return parts.join(" · ");
 }
-async function loadPlan(){
+async function loadPlan(failIndex){
   const text = ta.value.trim();
   if (!text) return;
-  const r = await fetch("/debug/segments", {method:"POST", headers:{"Content-Type":"application/json"},
-    body: JSON.stringify({text, emotion: $("defEmo").value, intensity: Number($("intensity").value)})});
-  const j = await r.json();
-  const tb = $("planTable").querySelector("tbody");
-  tb.innerHTML = j.segments.map((s, i) => `<tr>
-      <td class="num">${i+1}</td>
-      <td>${esc(s.text)}${s.perf_text && s.perf_text !== s.text ? `<div class="mono">${L("연출", "rewrite")}: ${esc(s.perf_text)}</div>` : ""}</td>
-      <td>${chip(s.emotion)}${s.tagged ? "" : `<div class="status" style="font-size:11.5px">${L("기본 감정", "default")}</div>`}</td>
-      <td class="mono">${esc(fmtParams(s.params) || `speed ${s.speed}`)}</td></tr>`).join("");
-  $("planNote").textContent = L(`· 백엔드 ${j.backend} · ${j.segments.length}문장`, `· backend ${j.backend} · ${j.segments.length} sentences`);
+  try{
+    const r = await fetch("/debug/segments", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({text, emotion: $("defEmo").value, intensity: curK(), mode})});
+    const j = await r.json();
+    const segs = Array.isArray(j.segments) ? j.segments : [];
+    const tb = $("planTable").querySelector("tbody");
+    tb.innerHTML = segs.map((s, i) => `<tr${i === failIndex ? ' class="failed"' : ""}>
+        <td class="num">${i+1}</td>
+        <td>${esc(s.text)}${s.perf_text && s.perf_text !== s.text ? `<div class="mono">${esc(L("연출", "rewrite"))}: ${esc(s.perf_text)}</div>` : ""}</td>
+        <td>${chip(s.emotion)}${s.tagged ? "" : `<div class="status" style="font-size:11.5px">${esc(L("기본 감정", "default"))}</div>`}</td>
+        <td class="mono">${esc(fmtParams(s.params) || `speed ${s.speed}`)}</td></tr>`).join("");
+    $("planNote").textContent = L(`· 백엔드 ${j.backend} · ${segs.length}문장`, `· backend ${j.backend} · ${segs.length} sentences`);
+  }catch(e){ /* 계획 표는 보조 정보: 실패해도 조용히 */ }
 }
-$("btnPlan").onclick = loadPlan;
+$("btnPlan").onclick = () => { loadPlan(); schedulePresynthAll(); };
 
 // ───────── 합성 ─────────
+function showResult(kind, html){ $("result").innerHTML = `<div class="msg ${kind}">${html}</div>`; }
+function setTtsBusy(on){
+  const btn = $("btnTts"); btn.disabled = on; btn.classList.toggle("busy", on);
+  $("btnCancel").hidden = !on;
+}
+function ttsErrorHtml(e){
+  const status = e.status, idx = Number.isInteger(e.index) ? e.index : null;
+  const where = idx !== null ? L(` (${idx + 1}번째 문장에서 실패)`, ` (failed at sentence ${idx + 1})`) : "";
+  let cause, fix;
+  if (e.network){ cause = L("서버에 연결할 수 없습니다.", "Cannot reach the server."); fix = L("터미널에서 app/tts/app.py가 실행 중인지 확인하세요.", "Check that app/tts/app.py is running."); }
+  else if (status === 502){ cause = L("외부 TTS 서비스와 통신하지 못했습니다.", "Could not talk to the external TTS service."); fix = L("인터넷 연결을 확인하고 잠시 뒤 다시 시도하세요. 계속되면 edge-tts 버전(7.3.1 이상)을 확인하세요.", "Check your internet connection and retry. If it persists, check the edge-tts version (≥ 7.3.1)."); }
+  else if (status === 400){ cause = L("요청을 처리할 수 없습니다.", "The request could not be processed."); fix = L("대본과 설정을 확인하세요.", "Check the script and settings."); }
+  else { cause = L("서버 오류가 났습니다.", "Server error."); fix = L("서버 터미널의 로그를 확인하세요.", "Check the server terminal log."); }
+  const detail = e.message ? `<div class="mono" style="margin-top:4px">${esc(e.message)}</div>` : "";
+  return `<b>${esc(cause + where)}</b> ${esc(fix)}${detail}`;
+}
+$("btnCancel").onclick = () => { if (ttsAbort) ttsAbort.abort(); };
 $("btnTts").onclick = async () => {
-  if (busyTts) return;
+  if (ttsAbort) return;
   const text = ta.value.trim();
-  if (!text){ log("err", L("대본이 비어 있습니다.", "Script is empty.")); return; }
-  busyTts = true; const btn = $("btnTts"); btn.disabled = true; btn.classList.add("busy");
-  const nSeg = parseSegments(text).length;
-  log("tts", L(`/tts 요청 · ${nSeg}문장`, `/tts request · ${nSeg} sentences`));
+  if (!text){ showResult("warn", esc(L("대본이 비어 있어요. 먼저 대본을 입력하세요.", "The script is empty. Type a script first."))); return; }
+  const segs = parseSegments(text);
+  if (!segs.length){ showResult("warn", esc(L("태그만 있고 읽을 문장이 없어요. 태그 앞에 문장을 써 주세요.", "There are only tags and no sentences to read. Write sentences before the tags."))); return; }
+  const ctrl = new AbortController(); ttsAbort = ctrl;
+  let timedOut = false;
+  const to = setTimeout(() => { timedOut = true; ctrl.abort(); }, TTS_TIMEOUT_MS);
+  setTtsBusy(true);
+  const nSeg = segs.length, t0 = performance.now();
+  const ps = presynthCount(segs);
+  const body = {text, emotion: $("defEmo").value, intensity: curK(), mode, format: "wav"};
+  log("tts", esc(L(`/tts 요청 · ${nSeg}문장 · 미리 합성 ${ps.done}개`, `/tts request · ${nSeg} sentences · ${ps.done} pre-synthesized`)));
+  const progress = () => showResult("", esc(L(`합성 중… ${((performance.now() - t0)/1000).toFixed(1)}초 · ${nSeg}문장 중 ${ps.done}문장 미리 합성됨`,
+                                              `Synthesizing… ${((performance.now() - t0)/1000).toFixed(1)} s · ${ps.done} of ${nSeg} sentences pre-synthesized`)));
+  progress(); const prog = setInterval(progress, 200);
   loadPlan();
-  const t0 = performance.now();
   try{
-    const r = await fetch("/tts", {method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({text, emotion: $("defEmo").value, intensity: Number($("intensity").value)})});
-    if (!r.ok){ const j = await r.json().catch(()=>({})); throw new Error(j.error || r.statusText); }
+    let r;
+    try { r = await fetch("/tts", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body), signal: ctrl.signal}); }
+    catch(err){ if (err.name === "AbortError") throw err; throw Object.assign(new Error(""), {network: true}); }
+    if (!r.ok){
+      const j = await r.json().catch(() => ({}));
+      throw Object.assign(new Error(String(j.error || r.statusText || `HTTP ${r.status}`)), {status: r.status, index: Number.isInteger(j.index) ? j.index : null});
+    }
     const blob = await r.blob();
     const dt = (performance.now() - t0)/1000;
     let timing = {}; try { timing = JSON.parse(r.headers.get("X-STAGE-Timing") || "{}"); } catch(e){}
-    const url = URL.createObjectURL(blob);
+    const cache = r.headers.get("X-STAGE-Cache");
+    if (lastAudioUrl) URL.revokeObjectURL(lastAudioUrl);
+    const url = URL.createObjectURL(blob); lastAudioUrl = url; lastTtsBody = body;
     const p = $("player"); p.src = url; p.play().catch(()=>{});
-    const audioSec = timing.audio_sec ? L(` · 음성 ${timing.audio_sec.toFixed(1)}초`, ` · audio ${timing.audio_sec.toFixed(1)} s`) : "";
-    $("result").style.display = "block";
-    const dl = `<a href="${url}" download="facevox.${blob.type.includes("mpeg")?"mp3":"wav"}">${L("다운로드", "Download")}</a>`;
-    $("result").innerHTML = L(`완료 · 응답 ${dt.toFixed(2)}초${audioSec} · `, `Done · response ${dt.toFixed(2)} s${audioSec} · `) + dl;
-    log("tts", L(`완료 · ${dt.toFixed(2)}초 · ${(blob.size/1024).toFixed(0)} KB`, `Done · ${dt.toFixed(2)} s · ${(blob.size/1024).toFixed(0)} KB`));
+    const audioSec = Number.isFinite(timing.audio_sec) ? L(` · 음성 ${timing.audio_sec.toFixed(1)}초`, ` · audio ${timing.audio_sec.toFixed(1)} s`) : "";
+    const cacheTxt = (cache && /^\d+\/\d+$/.test(cache)) ? L(` · 캐시 ${cache}`, ` · cache ${cache}`) : "";
+    const ext = blob.type.includes("mpeg") ? "mp3" : "wav";
+    clearInterval(prog);
+    showResult("", esc(L(`완료 · 응답 ${dt.toFixed(2)}초${audioSec}${cacheTxt} · `, `Done · response ${dt.toFixed(2)} s${audioSec}${cacheTxt} · `))
+      + `<a href="${url}" download="facevox.${ext}">${esc(L(`${ext.toUpperCase()} 다운로드`, `Download ${ext.toUpperCase()}`))}</a>`
+      + (ext === "wav" ? ` · <button type="button" class="link" id="btnMp3">${esc(L("MP3로 받기", "Get MP3"))}</button>` : ""));
+    const b3 = $("btnMp3"); if (b3) b3.onclick = downloadMp3;
+    log("tts", esc(L(`완료 · ${dt.toFixed(2)}초 · ${(blob.size/1024).toFixed(0)} KB${cacheTxt}`, `Done · ${dt.toFixed(2)} s · ${(blob.size/1024).toFixed(0)} KB${cacheTxt}`)));
   }catch(e){
-    log("err", esc(String(e.message || e)));
+    clearInterval(prog);
+    if (e.name === "AbortError"){
+      showResult("warn", esc(timedOut ? L("120초 안에 합성이 끝나지 않아 멈췄습니다. 인터넷 연결을 확인하거나 대본을 나눠서 다시 시도하세요.", "Stopped: synthesis did not finish within 120 s. Check your connection or split the script.")
+                                      : L("합성을 취소했습니다.", "Synthesis cancelled.")));
+      log("tts", esc(timedOut ? L("시간 초과(120초)", "Timed out (120 s)") : L("취소", "Cancelled")));
+    } else {
+      showResult("err", ttsErrorHtml(e));
+      log("err", esc(e.network ? L("서버 연결 실패", "Server unreachable") : (e.message || String(e))));
+      if (Number.isInteger(e.index)) loadPlan(e.index);
+    }
   }finally{
-    busyTts = false; btn.disabled = false; btn.classList.remove("busy");
+    clearTimeout(to); clearInterval(prog);
+    ttsAbort = null; setTtsBusy(false);
   }
 };
+async function downloadMp3(){
+  if (!lastTtsBody) return;
+  const b = $("btnMp3"); if (b){ b.disabled = true; b.textContent = L("MP3 만드는 중…", "Making MP3…"); }
+  try{
+    const r = await fetch("/tts", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(Object.assign({}, lastTtsBody, {format: "mp3"}))});
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const blob = await r.blob();
+    const ext = blob.type.includes("mpeg") ? "mp3" : "wav";
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `facevox.${ext}`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    if (ext !== "mp3") log("sys", esc(L("서버에 ffmpeg가 없어 WAV로 받았습니다.", "Server has no ffmpeg; downloaded WAV instead.")));
+  }catch(e){ log("err", esc(L("MP3 받기 실패: ", "MP3 download failed: ") + (e.message || e))); }
+  finally { if (b){ b.disabled = false; b.textContent = L("MP3로 받기", "Get MP3"); } }
+}
 
 // ───────── 시작 ─────────
-applyI18n(); renderLegend(); renderPreview(); updateCollect(); checkServer();
-pollFace(); setInterval(pollFace, 500); setInterval(tick, 200);
-window.facevox = { insertTagAt, renderPreview, loadPlan, setCollecting(v){ collecting = v; updateCollect(); } };
+function renderAll(){
+  renderLegend(); renderPreview(); renderExpect(); updateCollect(); updatePresetUI(); updateWnUI();
+  renderServer(); renderFaceState(); renderCamBtn(); renderFace(); tick();
+}
+captureKo(); applyI18n(); renderAll(); checkServer(); pollFaceStatus();
+pollFace();
+setInterval(pollFace, 500); setInterval(tick, 200); setInterval(checkServer, 5000);
+setInterval(pollFaceStatus, 1000); setInterval(previewTick, 500);
+window.facevox = { commitAt, renderPreview, loadPlan, setCollecting(v){ collecting = v; updateCollect(); },
+                   state: () => ({tagMeta, anchors: [...anchors], sentenceSince, gen, presynth, wNeutral, mode, preset}) };
 </script>
 </body>
 </html>

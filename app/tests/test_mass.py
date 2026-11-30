@@ -76,9 +76,10 @@ def test_resolve_one_uses_mass_when_summaries_exist(client, fresh):
     # 라벨 이벤트는 행복(지속 시간 방식이면 <행복>), 확률 요약은 슬픔 → 질량 방식이 쓰인다
     client.post("/set_emotion", json={"t": 0, "label": "Happy", "confidence": 0.9})
     r = client.post("/emotion/resolve_one", json={"since_ms": 500, "until_ms": 2500})
-    assert r.get_json() == {"tag": "<행복>"}          # 요약 없음 → 폴백
+    assert r.get_json()["tag"] == "<행복>"            # 요약 없음 → 폴백
+    assert r.get_json()["method"] == "duration"
     for k in range(10):
         post_summary(client, 500 + 200 * k, 700 + 200 * k, onehotish("Sad"))
     r = client.post("/emotion/resolve_one", json={"since_ms": 500, "until_ms": 2500})
-    assert r.get_json() == {"tag": "<슬픔>"}
-    assert client.post("/emotion/resolve_one", json={"since_ms": 10, "until_ms": 5}).get_json() == {"tag": ""}
+    assert r.get_json()["tag"] == "<슬픔>" and r.get_json()["method"] == "mass"
+    assert client.post("/emotion/resolve_one", json={"since_ms": 10, "until_ms": 5}).get_json()["tag"] == ""

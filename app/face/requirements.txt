@@ -1,9 +1,10 @@
 # STAGE 표정 인식 (face_emotion.py)
 # 개발 환경: macOS(Apple M1) Python 3.11, tensorflow 2.15.1 / mediapipe 0.10.14 / opencv 4.10
-opencv-python==4.10.0.84
+# mediapipe가 opencv-contrib-python을 함께 설치하므로 opencv-python을 따로 넣지 않는다(두 패키지가 같은 cv2를 덮어씀)
+opencv-contrib-python==4.10.0.84
 mediapipe==0.10.14
 numpy>=1.24,<2
-requests>=2.31
+requests>=2.32.4,<3
 tensorflow-cpu==2.13.1 ; platform_system == "Windows"
 tensorflow==2.15.1 ; platform_system != "Windows"
 # 선택: --classifier hsemotion (HSEmotion ONNX). numpy를 올리지 않도록 함께 고정해 설치:

@@ -15,6 +15,17 @@ os.environ["FACEVOX_QUIET"] = "1"
 os.environ.pop("OPENAI_API_KEY", None)
 
 
+def pytest_sessionfinish(session, exitstatus):
+    # E5 테스트가 불러온 onnxruntime(1.31, macOS)의 텔레메트리 정적 소멸자가 프로세스 종료(exit) 때
+    # 가끔 무한 대기(CPU 100%)에 빠진다 — 테스트는 다 끝났는데 pytest가 안 끝남. 텔레메트리를 끈다.
+    ort = sys.modules.get("onnxruntime")
+    if ort is not None and hasattr(ort, "disable_telemetry_events"):
+        try:
+            ort.disable_telemetry_events()
+        except Exception:
+            pass
+
+
 @pytest.fixture(scope="session")
 def appmod():
     import app as appmod  # noqa: E402
@@ -25,6 +36,9 @@ def _reset(appmod):
     appmod.EMO_HISTORY.clear()
     appmod.PROB_HISTORY.clear()
     appmod.PROB_STATE["classifier"] = None
+    appmod.cache_clear()
+    appmod.FACE_STATE.update(status=None, recv=None)
+    appmod.FACE_CONTROL["camera_paused"] = False
 
 
 @pytest.fixture()

@@ -95,7 +95,7 @@ python app\face\face_emotion.py
 ### 테스트
 
 ```bash
-python -m pytest app/tests -q     # 63개: 태그 파서, 지속 시간·확률 질량 태깅, 백엔드 선택, Flask 엔드포인트(합성은 mock), E5 참조 구현과의 동등성
+python -m pytest app/tests -q     # 115개: 태그 파서, 지속 시간·확률 질량 태깅, 입력 검증, 동시성, 병렬 합성·캐시, 백엔드 선택·오류 분류, Flask 엔드포인트(합성은 mock), E5 참조 구현과의 동등성
 ```
 
 ## 실험

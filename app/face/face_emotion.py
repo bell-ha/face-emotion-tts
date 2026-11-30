@@ -1,9 +1,13 @@
 # face_emotion.py (label transitions + probability summaries to the STAGE server)
 # - /set_emotion       : stable label transitions (UI display / fallback tagging), LABEL ONLY
 #                        EMA + hysteresis (E5) + hold-time; 'tag' is always "" (app.py maps label -> Korean)
+#                        + "NoFace" (conf 0) once when no face has been seen for NOFACE_SEC
 # - /set_emotion_probs : every 0.2 s, mean raw 7-class probabilities of that interval (sentence tagging, E5)
+# - /face/status       : 1 s heartbeat (fps, face, classifier, camera_on) for the web UI
+# - /face/control      : polled every 1 s; camera_paused → release the camera (light off), nothing is sent
 # - Classifier: FER2013-CNN (face_emotion.h5, default) or HSEmotion ONNX (--classifier hsemotion)
 # Pure logic (stabilizer, summaries, HSEmotion pre/post-processing) lives in emotion_core.py.
+# Network I/O runs on background threads (queue + requests.Session), never in the frame loop.
 #
 # Usage:
 #   python face_emotion.py                      # webcam 0 (OS별 기본 백엔드 자동 선택)
@@ -11,11 +15,14 @@
 #   python face_emotion.py --video clip.mp4     # 웹캠 대신 영상 파일 (데모/테스트)
 #   python face_emotion.py --video clip.mp4 --realtime --headless --server http://127.0.0.1:5000
 #   python face_emotion.py --classifier hsemotion   # data/models/hsemotion/enet_b0_8_va_mtl.onnx 필요
+# Server URL: --server > FACEVOX_SERVER_URL > ORPHEUS_URL (old name) > 127.0.0.1:5000 ...
 
 import argparse
 import os
 import platform
+import queue
 import sys
+import threading
 import time
 import cv2
 import numpy as np
@@ -36,8 +43,9 @@ def parse_args(argv=None):
     ap.add_argument("--realtime", action="store_true",
                     help="with --video: throttle playback to the file's native FPS")
     ap.add_argument("--headless", action="store_true", help="no preview window (cv2.imshow off)")
-    ap.add_argument("--server", type=str, default=None, help="Flask server URL (overrides discovery)")
-    ap.add_argument("--no-send", action="store_true", help="do not POST to the server (local test)")
+    ap.add_argument("--server", type=str, default=None,
+                    help="Flask server URL (overrides FACEVOX_SERVER_URL / ORPHEUS_URL / discovery)")
+    ap.add_argument("--no-send", action="store_true", help="do not talk to the server at all (local test)")
     ap.add_argument("--classifier", choices=sorted(CLASSIFIER_PRESETS), default="cnn",
                     help="cnn = FER2013 CNN (face_emotion.h5, default); hsemotion = HSEmotion ONNX")
     ap.add_argument("--hse-model", type=str, default=DEFAULT_HSE_ONNX,
@@ -50,10 +58,11 @@ def parse_args(argv=None):
 ARGS = parse_args()
 
 # =========================
-# Server discovery & sender
+# Server discovery
 # =========================
 DEFAULT_CANDIDATES = [
-    os.getenv("ORPHEUS_URL", ""),              # highest priority if set
+    os.getenv("FACEVOX_SERVER_URL", ""),       # highest priority if set
+    os.getenv("ORPHEUS_URL", ""),              # old name, still honored
     "http://127.0.0.1:5000",
     "http://localhost:5000",
     "http://host.docker.internal:5000",
@@ -64,8 +73,8 @@ try:
     HAVE_REQ = True
 except Exception:
     HAVE_REQ = False
-    import json as _json
-    import urllib.request as _ur
+import json as _json
+import urllib.request as _ur
 
 def _try_ping(url: str, timeout=0.3) -> bool:
     try:
@@ -84,6 +93,7 @@ def choose_server_url() -> str:
     for cand in DEFAULT_CANDIDATES:
         if not cand:
             continue
+        cand = cand.rstrip("/")
         ok = _try_ping(cand, timeout=0.3)
         tried.append((cand, ok))
         if ok:
@@ -94,21 +104,133 @@ def choose_server_url() -> str:
             return cand
     return "http://127.0.0.1:5005"
 
-ORPHEUS_URL = ARGS.server.rstrip("/") if ARGS.server else choose_server_url()
+if ARGS.no_send:
+    SERVER_URL = ARGS.server.rstrip("/") if ARGS.server else "(no-send)"
+else:
+    SERVER_URL = ARGS.server.rstrip("/") if ARGS.server else choose_server_url()
+ORPHEUS_URL = SERVER_URL   # old name kept for anything importing it
 
-def post_json(url, payload, timeout=0.3):
-    if ARGS.no_send:
-        return
-    try:
+# =========================
+# Background sender (queue + session, never blocks the frame loop)
+# =========================
+class Sender:
+    """POSTs JSON payloads from a daemon thread. A full queue drops the oldest item.
+    Failures are counted and summarized in one log line every `report_every` seconds."""
+
+    def __init__(self, base_url, maxsize=64, timeout=0.5, report_every=10.0, enabled=True):
+        self.base_url, self.timeout, self.report_every = base_url, timeout, report_every
+        self.enabled = enabled
+        self.q = queue.Queue(maxsize=maxsize)
+        self.lock = threading.Lock()
+        self.fail = 0
+        self.dropped = 0
+        self.last_err = ""
+        self.last_report = time.time()
+        if enabled:
+            self.session = requests.Session() if HAVE_REQ else None
+            threading.Thread(target=self._run, name="facevox-sender", daemon=True).start()
+
+    def post(self, path, payload):
+        if not self.enabled:
+            return
+        item = (path, payload)
+        try:
+            self.q.put_nowait(item)
+        except queue.Full:
+            try:
+                self.q.get_nowait()           # drop the oldest
+                self.q.task_done()
+                with self.lock:
+                    self.dropped += 1
+            except queue.Empty:
+                pass
+            try:
+                self.q.put_nowait(item)
+            except queue.Full:
+                pass
+
+    def _send(self, path, payload):
+        url = self.base_url + path
         if HAVE_REQ:
-            requests.post(url, json=payload, timeout=timeout)
+            r = self.session.post(url, json=payload, timeout=self.timeout)
+            if r.status_code >= 400:
+                raise RuntimeError(f"HTTP {r.status_code} {path}")
         else:
             data = _json.dumps(payload).encode("utf-8")
             req = _ur.Request(url, data=data, headers={"Content-Type": "application/json"})
-            _ur.urlopen(req, timeout=timeout).read()
-    except Exception:
-        # suppress network errors (best-effort sender)
-        pass
+            _ur.urlopen(req, timeout=self.timeout).read()
+
+    def _run(self):
+        while True:
+            try:
+                path, payload = self.q.get(timeout=1.0)
+            except queue.Empty:
+                self._maybe_report()
+                continue
+            try:
+                self._send(path, payload)
+            except Exception as e:
+                with self.lock:
+                    self.fail += 1
+                    self.last_err = f"{type(e).__name__}: {e}"[:160]
+            finally:
+                self.q.task_done()
+            self._maybe_report()
+
+    def _maybe_report(self):
+        now = time.time()
+        if now - self.last_report < self.report_every:
+            return
+        with self.lock:
+            fail, dropped, err = self.fail, self.dropped, self.last_err
+            self.fail = self.dropped = 0
+        self.last_report = now
+        if fail or dropped:
+            print(f"[net] last {self.report_every:.0f} s: {fail} failed, {dropped} dropped (queue full)"
+                  + (f" · {err}" if err else ""))
+
+    def drain(self, timeout=1.0):
+        """Wait (bounded) for queued items to go out before exit."""
+        if not self.enabled:
+            return
+        t_end = time.time() + timeout
+        while self.q.unfinished_tasks and time.time() < t_end:
+            time.sleep(0.02)
+
+
+class ControlPoller:
+    """GET /face/control every `period` s on a daemon thread → self.camera_paused.
+    Any failure (old server without the endpoint, server down) leaves the camera running."""
+
+    def __init__(self, base_url, period=1.0, enabled=True):
+        self.base_url, self.period = base_url, period
+        self.camera_paused = False
+        if enabled:
+            self.session = requests.Session() if HAVE_REQ else None
+            threading.Thread(target=self._run, name="facevox-control", daemon=True).start()
+
+    def _get(self):
+        url = self.base_url + "/face/control"
+        if HAVE_REQ:
+            r = self.session.get(url, timeout=0.5)
+            if not r.ok:
+                return None
+            return r.json()
+        with _ur.urlopen(_ur.Request(url), timeout=0.5) as resp:
+            return _json.loads(resp.read().decode("utf-8"))
+
+    def _run(self):
+        while True:
+            try:
+                j = self._get()
+                self.camera_paused = bool(j.get("camera_paused")) if isinstance(j, dict) else False
+            except Exception:
+                self.camera_paused = False
+            time.sleep(self.period)
+
+
+SENDER = Sender(SERVER_URL, enabled=not ARGS.no_send)
+CONTROL = ControlPoller(SERVER_URL, enabled=not ARGS.no_send)
 
 # ================
 # Config
@@ -126,6 +248,10 @@ MIN_SEND_INTERVAL = 0.2     # 연속 전송 최소 간격(sec)
 VERBOSE_LOG = True          # 전송/연결/디버그 로그
 
 SUMMARY_SEC = 0.2           # 확률 요약 전송 주기(sec) = MIN_SEND_INTERVAL
+
+# UI-side signals (do not affect the stabilizer / summary)
+NOFACE_SEC = 1.0            # 얼굴이 이 시간 이상 없으면 "NoFace"를 한 번 보낸다
+STATUS_SEC = 1.0            # /face/status 하트비트 주기
 
 # Label rule (E5): CNN = hyst δ=0.5, HSEmotion = gate_hyst δ=0.5
 _preset = CLASSIFIER_PRESETS[ARGS.classifier]
@@ -193,140 +319,234 @@ def camera_backend():
         return cv2.CAP_AVFOUNDATION
     return cv2.CAP_ANY
 
+def open_camera(cam_index):
+    """Open the webcam (OS backend first, then OpenCV default). Returns an opened cap or None."""
+    c = cv2.VideoCapture(cam_index, camera_backend())
+    if not c.isOpened():  # 지정 백엔드 실패 시 기본 백엔드로 재시도
+        c.release()
+        c = cv2.VideoCapture(cam_index)
+    if not c.isOpened():
+        c.release()
+        return None
+    c.set(cv2.CAP_PROP_FRAME_WIDTH,  FRAME_W)
+    c.set(cv2.CAP_PROP_FRAME_HEIGHT, FRAME_H)
+    c.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+    return c
+
 if ARGS.video:
     if not os.path.exists(ARGS.video):
         raise FileNotFoundError(f"영상 파일을 찾을 수 없습니다: {ARGS.video}")
     cap = cv2.VideoCapture(ARGS.video)
     VIDEO_FPS = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    cam_index = None
 else:
     cam_index = CAM_INDEX if ARGS.camera is None else ARGS.camera
-    cap = cv2.VideoCapture(cam_index, camera_backend())
-    if not cap.isOpened():  # 지정 백엔드 실패 시 기본 백엔드로 재시도
-        cap = cv2.VideoCapture(cam_index)
-    if not cap.isOpened():
+    cap = open_camera(cam_index)
+    if cap is None:
         sys.exit(f"카메라 {cam_index}를 열 수 없습니다. (macOS: 시스템 설정 > 개인정보 보호 > 카메라 권한 확인)")
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH,  FRAME_W)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, FRAME_H)
-    cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
     VIDEO_FPS = None
 
 # =========================
 # State
 # =========================
-stab = Stabilizer(rule=RULE, delta=HYST_DELTA, ema_alpha=EMA_ALPHA, win_sec=WIN_SEC,
-                  conf_threshold=CONF_THRESHOLD, min_hold_ms=MIN_HOLD_MS, min_send_interval=MIN_SEND_INTERVAL)
-summary = ProbSummary(period=SUMMARY_SEC, classifier=ARGS.classifier)
+def new_state():
+    """Fresh stabilizer + summary (same constants). Used at start and after a camera pause."""
+    return (Stabilizer(rule=RULE, delta=HYST_DELTA, ema_alpha=EMA_ALPHA, win_sec=WIN_SEC,
+                       conf_threshold=CONF_THRESHOLD, min_hold_ms=MIN_HOLD_MS,
+                       min_send_interval=MIN_SEND_INTERVAL),
+            ProbSummary(period=SUMMARY_SEC, classifier=ARGS.classifier))
+
+stab, summary = new_state()
 
 if VERBOSE_LOG:
-    print(f"[info] Orpheus server: {ORPHEUS_URL}")
+    print(f"[info] STAGE server: {SERVER_URL}")
     print(f"[info] Source: {'video ' + ARGS.video if ARGS.video else 'camera'}")
     print(f"[info] Classifier: {ARGS.classifier}  rule: {RULE}  delta: {HYST_DELTA}")
     if not ARGS.headless:
         print("[info] Press 'e' to force-send current stable label, 'q' to quit.")
 
 def send_transition(event):
-    """event = (t_ms, label, conf) from Stabilizer → POST /set_emotion."""
+    """event = (t_ms, label, conf) from Stabilizer (or NoFace) → POST /set_emotion."""
     if event is None:
         return
     t_ms, label, conf = event
     payload = {
         "t": t_ms,              # epoch ms
-        "label": label,         # e.g., "Happy"
+        "label": label,         # e.g., "Happy" / "NoFace"
         "tag": "",              # ← always empty (no <laugh>/<gasp> etc.)
         "confidence": float(conf)
     }
-    post_json(f"{ORPHEUS_URL}/set_emotion", payload, timeout=0.3)
+    SENDER.post("/set_emotion", payload)
     if VERBOSE_LOG:
         print(f"[send] {payload}")
 
 def send_summary(payload):
     """0.2 s probability summary → POST /set_emotion_probs (sentence tagging)."""
     if payload is not None:
-        post_json(f"{ORPHEUS_URL}/set_emotion_probs", payload, timeout=0.3)
+        SENDER.post("/set_emotion_probs", payload)
 
-while True:
-    t_frame_start = time.time()
-    ok, frame = cap.read()
-    if not ok:
-        break
+def send_status(now, fps, face, camera_on):
+    SENDER.post("/face/status", {"t": int(now * 1000), "fps": round(float(fps), 1), "face": bool(face),
+                                 "classifier": ARGS.classifier, "camera_on": bool(camera_on)})
 
-    # Detect
-    rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-    results = detector.process(rgb)
+WIN_NAME = "Emotion (press e: force send, q: quit)"
 
-    probs = None                # (1, 7) raw probabilities of this frame, None = no face
-    none_label = "Neutral"      # no face → neutral candidate (never sent: conf 0)
-    box = None
+def paused_frame():
+    img = np.zeros((FRAME_H, FRAME_W, 3), np.uint8)
+    cv2.putText(img, "Camera paused from the web UI", (20, FRAME_H // 2),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.8, (200, 200, 200), 2)
+    return img
 
-    if results.detections:
-        # pick largest face
-        h, w = frame.shape[:2]
-        best = None
-        best_area = -1
-        for det in results.detections:
-            bbox = det.location_data.relative_bounding_box
-            x = int(bbox.xmin * w); y = int(bbox.ymin * h)
-            bw = int(bbox.width * w); bh = int(bbox.height * h)
-            area = max(0, bw) * max(0, bh)
-            if area > best_area:
-                best_area = area
-                best = (x, y, bw, bh)
-        x, y, bw, bh = best
-        roi = safe_crop(frame, x, y, bw, bh)
+# =========================
+# Main loop
+# =========================
+last_face_t = time.time()     # 마지막으로 얼굴(확률)이 있던 시각
+noface_sent = False           # NoFace를 보낸 뒤 아직 얼굴이 돌아오지 않음
+resend_after_noface = False   # 얼굴이 돌아오면 현재 안정 라벨을 한 번 다시 알림
+last_status_t = 0.0
+paused = False
 
-        if roi is not None:
-            x1, y1 = max(0, x), max(0, y)
-            box = (x1, y1, x1 + roi.shape[1], y1 + roi.shape[0])
-            probs = classify(roi)   # (1, 7)
-        else:
-            none_label = "no face"  # face too small to crop → never sent
+try:
+    while True:
+        t_frame_start = time.time()
 
-    # =========================
-    # Stabilization (EMA + label rule + hold-time + send interval) & probability summary
-    # =========================
-    t_now = time.time()
-    st = stab.step(t_now, probs, none_label=none_label)
-    send_transition(st["send"])
-    send_summary(summary.step(t_now, probs))
+        # ── camera pause (web UI) ─────────────────────────────
+        if CONTROL.camera_paused and not paused:
+            paused = True
+            if not ARGS.video and cap is not None:
+                cap.release()          # camera light off
+                cap = None
+            print("[info] camera paused from the web UI")
+        elif paused and not CONTROL.camera_paused:
+            if not ARGS.video:
+                cap = open_camera(cam_index)
+                if cap is None:
+                    print(f"[warn] 카메라 {cam_index}를 다시 열 수 없습니다. 1초 뒤 재시도")
+                    time.sleep(1.0)
+                    continue
+            paused = False
+            stab, summary = new_state()   # 일시정지 전후 구간이 한 요약으로 섞이지 않도록 새로 시작
+            last_face_t, noface_sent, resend_after_noface = time.time(), False, False
+            print("[info] camera resumed")
+        if paused:
+            now = time.time()
+            if now - last_status_t >= STATUS_SEC:
+                send_status(now, 0.0, False, False)
+                last_status_t = now
+            if ARGS.headless:
+                time.sleep(0.1)
+            else:
+                cv2.imshow(WIN_NAME, paused_frame())
+                if (cv2.waitKey(100) & 0xFF) == ord('q'):
+                    break
+            continue
 
-    if box is not None:
-        # draw bbox & label
-        x1, y1, x2, y2 = box
-        cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 0), 2)
-        disp = f"{st['label']} ({st['conf']:.2f})"
-        cv2.putText(frame, disp, (x1, max(20, y1 - 10)),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2)
+        ok, frame = cap.read()
+        if not ok:
+            break
 
-    # =========================
-    # HUD (debug)
-    # =========================
-    H, W = frame.shape[:2]
-    cv2.rectangle(frame, (0, 0), (W, 50), (0, 0, 0), -1)
-    cv2.putText(frame, f"FPS: {stab.fps_smooth:.1f}  [{ARGS.classifier}/{RULE}]", (10, 20),
-                cv2.FONT_HERSHEY_SIMPLEX, 0.6, (200, 255, 200), 2)
-    hud2 = f"Stable: {stab.stable_label or 'None'}  conf:{stab.stable_conf:.2f}  held:{stab.held_ms}ms"
-    cv2.putText(frame, hud2, (10, 44),
-                cv2.FONT_HERSHEY_SIMPLEX, 0.55, (200, 200, 255), 2)
+        # Detect
+        rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        results = detector.process(rgb)
 
-    if ARGS.video and ARGS.realtime and VIDEO_FPS:
-        # 영상 파일을 원래 속도로 재생 (타임스탬프가 실제 시간과 맞도록)
-        wait = (1.0 / VIDEO_FPS) - (time.time() - t_frame_start)
-        if wait > 0:
-            time.sleep(wait)
+        probs = None                # (1, 7) raw probabilities of this frame, None = no face
+        none_label = "Neutral"      # no face → neutral candidate (never sent: conf 0)
+        box = None
 
-    if ARGS.headless:
-        continue
+        if results.detections:
+            # pick largest face
+            h, w = frame.shape[:2]
+            best = None
+            best_area = -1
+            for det in results.detections:
+                bbox = det.location_data.relative_bounding_box
+                x = int(bbox.xmin * w); y = int(bbox.ymin * h)
+                bw = int(bbox.width * w); bh = int(bbox.height * h)
+                area = max(0, bw) * max(0, bh)
+                if area > best_area:
+                    best_area = area
+                    best = (x, y, bw, bh)
+            x, y, bw, bh = best
+            roi = safe_crop(frame, x, y, bw, bh)
 
-    cv2.imshow("Emotion (press e: force send, q: quit)", frame)
+            if roi is not None:
+                x1, y1 = max(0, x), max(0, y)
+                box = (x1, y1, x1 + roi.shape[1], y1 + roi.shape[0])
+                probs = classify(roi)   # (1, 7)
+            else:
+                none_label = "no face"  # face too small to crop → never sent
 
-    key = cv2.waitKey(1) & 0xFF
-    if key == ord('q'):
-        break
-    elif key == ord('e'):
-        # force send current stable state for quick end-to-end testing
-        label_to_send = stab.stable_label or st["label"]
-        send_transition(stab.maybe_send(label_to_send, max(stab.stable_conf, 0.0), time.time(), force=True))
+        # =========================
+        # Stabilization (EMA + label rule + hold-time + send interval) & probability summary
+        # =========================
+        t_now = time.time()
+        st = stab.step(t_now, probs, none_label=none_label)
+        send_transition(st["send"])
+        send_summary(summary.step(t_now, probs))
 
-cap.release()
-if not ARGS.headless:
-    cv2.destroyAllWindows()
+        # ── NoFace signal for the UI (outside the stabilizer; it never sees this) ──
+        if probs is not None:
+            last_face_t = t_now
+            if noface_sent:
+                noface_sent, resend_after_noface = False, True
+            if resend_after_noface:
+                if st["send"] is not None:
+                    resend_after_noface = False          # the stabilizer already announced a label
+                elif (st["label"] == stab.stable_label and stab.held_ms >= MIN_HOLD_MS
+                      and stab.stable_conf >= CONF_THRESHOLD):
+                    # same label as before the face left → the stabilizer will not resend it; repeat it once
+                    send_transition(stab.maybe_send(stab.stable_label, stab.stable_conf, t_now, force=True))
+                    resend_after_noface = False
+        elif not noface_sent and t_now - last_face_t >= NOFACE_SEC:
+            send_transition((int(t_now * 1000), "NoFace", 0.0))
+            noface_sent, resend_after_noface = True, False
+
+        if t_now - last_status_t >= STATUS_SEC:
+            send_status(t_now, stab.fps_smooth, t_now - last_face_t < 0.5, True)
+            last_status_t = t_now
+
+        if box is not None:
+            # draw bbox & label
+            x1, y1, x2, y2 = box
+            cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 0), 2)
+            disp = f"{st['label']} ({st['conf']:.2f})"
+            cv2.putText(frame, disp, (x1, max(20, y1 - 10)),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2)
+
+        # =========================
+        # HUD (debug)
+        # =========================
+        H, W = frame.shape[:2]
+        cv2.rectangle(frame, (0, 0), (W, 50), (0, 0, 0), -1)
+        cv2.putText(frame, f"FPS: {stab.fps_smooth:.1f}  [{ARGS.classifier}/{RULE}]", (10, 20),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, (200, 255, 200), 2)
+        hud2 = f"Stable: {stab.stable_label or 'None'}  conf:{stab.stable_conf:.2f}  held:{stab.held_ms}ms"
+        cv2.putText(frame, hud2, (10, 44),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.55, (200, 200, 255), 2)
+
+        if ARGS.video and ARGS.realtime and VIDEO_FPS:
+            # 영상 파일을 원래 속도로 재생 (타임스탬프가 실제 시간과 맞도록)
+            wait = (1.0 / VIDEO_FPS) - (time.time() - t_frame_start)
+            if wait > 0:
+                time.sleep(wait)
+
+        if ARGS.headless:
+            continue
+
+        cv2.imshow(WIN_NAME, frame)
+
+        key = cv2.waitKey(1) & 0xFF
+        if key == ord('q'):
+            break
+        elif key == ord('e'):
+            # force send current stable state for quick end-to-end testing
+            label_to_send = stab.stable_label or st["label"]
+            send_transition(stab.maybe_send(label_to_send, max(stab.stable_conf, 0.0), time.time(), force=True))
+except KeyboardInterrupt:
+    pass
+finally:
+    if cap is not None:
+        cap.release()
+    if not ARGS.headless:
+        cv2.destroyAllWindows()
+    SENDER.drain(timeout=1.0)

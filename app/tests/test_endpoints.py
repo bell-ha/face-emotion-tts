@@ -64,10 +64,10 @@ def test_set_emotion_and_history(client):
 def test_resolve_one(client):
     client.post("/set_emotion", json={"t": 0, "label": "Happy", "confidence": 0.9})
     r = client.post("/emotion/resolve_one", json={"since_ms": 500, "until_ms": 2500})
-    assert r.get_json() == {"tag": "<행복>"}
+    assert r.get_json()["tag"] == "<행복>"
     # 잘못된 입력
     assert client.post("/emotion/resolve_one", json={"since_ms": "x"}).status_code == 400
-    assert client.post("/emotion/resolve_one", json={"since_ms": 10, "until_ms": 5}).get_json() == {"tag": ""}
+    assert client.post("/emotion/resolve_one", json={"since_ms": 10, "until_ms": 5}).get_json()["tag"] == ""
 
 
 def test_debug_segments(client):
@@ -105,11 +105,20 @@ def test_tts_empty(client):
 
 
 def test_tts_backend_error_is_502(client, fresh, monkeypatch):
+    from backends import TTSNetworkError
+
     def boom(text, emotion):
-        raise RuntimeError("edge-tts 실패: network unreachable")
+        raise TTSNetworkError("edge-tts 실패: network unreachable")
     monkeypatch.setattr(fresh.BACKEND, "synthesize", boom)
     r = client.post("/tts", json={"text": "a.<행복>"})
     assert r.status_code == 502
+    j = r.get_json()
+    assert j["index"] == 0 and "network unreachable" not in j["error"]
+    # 단순 RuntimeError(메시지에 edge-tts가 있어도)는 네트워크 오류가 아니다 → 500, 내부 문자열 비노출
+    monkeypatch.setattr(fresh.BACKEND, "synthesize",
+                        lambda text, emotion: (_ for _ in ()).throw(RuntimeError("edge-tts secret detail")))
+    r = client.post("/tts", json={"text": "b.<행복>"})
+    assert r.status_code == 500 and "secret" not in r.get_data(as_text=True)
 
 
 def test_tts_intensity_passed(fresh, monkeypatch):

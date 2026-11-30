@@ -1,19 +1,21 @@
-# STAGE TTS 서버 (Python 3.10–3.11에서 확인; 개발 환경 버전 기준 하한)
-Flask>=3.0
-python-dotenv>=1.0
-pydub>=0.25.1          # 문장별 오디오 병합 (MP3 출력에는 ffmpeg 필요, 없으면 WAV)
-requests>=2.31
+# STAGE TTS 서버 — Python 3.10–3.11 (개발·테스트: macOS Python 3.11). 3.10 미만은 안 됨(bisect key=).
+# 하한은 개발 환경에서 확인한 버전, 상한은 다음 메이저(호환이 깨질 수 있음) 전까지.
+Flask>=3.0,<4
+Werkzeug>=3.0.6,<4     # 3.0.6 미만 보안 수정 누락
+python-dotenv>=1.0,<2
+pydub>=0.25.1,<1       # 문장별 오디오 병합 (MP3 출력에는 ffmpeg 필요, 없으면 WAV). Python 3.13+는 audioop 제거로 불가
+# requests: 서버(app/tts)는 쓰지 않는다. 표정 클라이언트용은 app/face/requirements.txt
 
 # edge 백엔드(키 불필요): 무료 온라인 TTS(edge-tts) + 로컬 운율 후처리(E3 prosody.py)
-edge-tts>=7.3.1        # Microsoft 온라인 음성 서비스 사용 → 인터넷 연결 필요. 7.2.8 은 2026-11 부터 인증 실패(403)
-numpy>=1.24
-scipy>=1.10
-soundfile>=0.12
-librosa>=0.10
-praat-parselmouth>=0.4.3
+edge-tts>=7.3.1,<8     # Microsoft 온라인 음성 서비스 사용 → 인터넷 연결 필요. 7.2.8 은 2026-11 부터 인증 실패(403)
+numpy>=1.24,<3
+scipy>=1.10,<2
+soundfile>=0.12,<1
+librosa>=0.10,<1
+praat-parselmouth>=0.4.3,<1
 
 # OpenAI 백엔드 (OPENAI_API_KEY가 있을 때만 사용)
-openai>=1.70           # audio.speech.create(instructions=...) 지원 버전
+openai>=1.70,<4        # audio.speech.create(instructions=...) 지원 버전
 
 # 테스트
 pytest>=7
