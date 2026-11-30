@@ -1,0 +1,48 @@
+{
+  "paired": [
+    {
+      "n_sent": 1,
+      "n": 30,
+      "P_median": 827.9743125003733,
+      "S_median": 803.337708500294,
+      "diff_median": -31.86754150010529,
+      "ratio_median": 1.0406752182786287,
+      "wilcoxon_W": NaN,
+      "p": NaN
+    },
+    {
+      "n_sent": 3,
+      "n": 30,
+      "P_median": 938.8936880004621,
+      "S_median": 2312.64393750007,
+      "diff_median": 1388.5723960001997,
+      "ratio_median": 0.4013932810743257,
+      "wilcoxon_W": 0.0,
+      "p": 1.862645149230957e-09
+    },
+    {
+      "n_sent": 5,
+      "n": 30,
+      "P_median": 1620.8925205000924,
+      "S_median": 3656.3841875004073,
+      "diff_median": 2083.5591465001926,
+      "ratio_median": 0.44875502753116325,
+      "wilcoxon_W": 0.0,
+      "p": 1.862645149230957e-09
+    }
+  ],
+  "failures": {
+    "tts_retries": 0,
+    "rerun_tts_retries": 0,
+    "rerun_fast_non200": 0
+  },
+  "cache_presynth_all": {
+    "3/3": 30,
+    "5/5": 30
+  },
+  "cache_presynth_but_last": {
+    "2/3": 30,
+    "4/5": 30
+  },
+  "non200": 0
+}

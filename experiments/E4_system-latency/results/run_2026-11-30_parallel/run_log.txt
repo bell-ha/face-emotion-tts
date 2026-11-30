@@ -1,0 +1,395 @@
+server P up: {'backend': 'edge', 'cache': {'bytes': 0, 'enabled': False, 'items': 0, 'max_items': 256}, 'classifier': None, 'ffmpeg': True, 'format': 'mp3', 'mode': 'edge+prosody(E3,D)', 'prosody_status': 'ok', 'pydub': True, 'rewrite': False, 'tagging': 'duration', 'w_neutral': 0.25, 'workers': 4} cold {'client_ms': 2012.3567909995472, 'status': 200}
+server S up: {'backend': 'edge', 'cache': {'bytes': 0, 'enabled': False, 'items': 0, 'max_items': 256}, 'classifier': None, 'ffmpeg': True, 'format': 'mp3', 'mode': 'edge+prosody(E3,D)', 'prosody_status': 'ok', 'pydub': True, 'rewrite': False, 'tagging': 'duration', 'w_neutral': 0.25, 'workers': 1} cold {'client_ms': 2258.690041000591, 'status': 200}
+server C up: {'backend': 'edge', 'cache': {'bytes': 0, 'enabled': True, 'items': 0, 'max_items': 256}, 'classifier': None, 'ffmpeg': True, 'format': 'mp3', 'mode': 'edge+prosody(E3,D)', 'prosody_status': 'ok', 'pydub': True, 'rewrite': False, 'tagging': 'duration', 'w_neutral': 0.25, 'workers': 4} cold {'client_ms': 2135.8611659998132, 'status': 200}
+fast stages done {'emo_history_size': 2000, 'tagging_before_probs': 'duration', 'tagging_after_probs': 'mass', 'w_neutral': 0.25, 'classifier': 'cnn', 'prob_history_size': 3000}
+syn short  rep00    1357 ms net=  1246 dsp=   37 att=1
+syn medium rep00    1072 ms net=   916 dsp=   78 att=1
+syn long   rep00    1111 ms net=   851 dsp=  166 att=1
+syn short  rep01     967 ms net=   827 dsp=   61 att=1
+syn medium rep01     814 ms net=   604 dsp=  119 att=1
+syn long   rep01    1596 ms net=  1250 dsp=  230 att=1
+syn short  rep02     934 ms net=   840 dsp=   23 att=1
+syn medium rep02     901 ms net=   749 dsp=   72 att=1
+syn long   rep02    1177 ms net=   966 dsp=  117 att=1
+syn short  rep03     861 ms net=   740 dsp=   41 att=1
+syn medium rep03     801 ms net=   656 dsp=   56 att=1
+syn long   rep03    1108 ms net=   912 dsp=  107 att=1
+syn short  rep04     887 ms net=   763 dsp=   47 att=1
+syn medium rep04     974 ms net=   813 dsp=   81 att=1
+syn long   rep04    1104 ms net=   816 dsp=  162 att=1
+syn short  rep05     914 ms net=   795 dsp=   37 att=1
+syn medium rep05     988 ms net=   838 dsp=   67 att=1
+syn long   rep05    1650 ms net=  1401 dsp=  149 att=1
+syn short  rep06     930 ms net=   800 dsp=   51 att=1
+syn medium rep06    1056 ms net=   895 dsp=   76 att=1
+syn long   rep06    1043 ms net=   794 dsp=  152 att=1
+syn short  rep07     817 ms net=   669 dsp=   67 att=1
+syn medium rep07    1047 ms net=   848 dsp=  106 att=1
+syn long   rep07    1191 ms net=   848 dsp=  226 att=1
+syn short  rep08    1013 ms net=   898 dsp=   34 att=1
+syn medium rep08     846 ms net=   711 dsp=   57 att=1
+syn long   rep08    1051 ms net=   859 dsp=  106 att=1
+syn short  rep09     915 ms net=   795 dsp=   38 att=1
+syn medium rep09     743 ms net=   608 dsp=   51 att=1
+syn long   rep09    1314 ms net=  1109 dsp=  116 att=1
+syn short  rep10     941 ms net=   823 dsp=   45 att=1
+syn medium rep10     972 ms net=   811 dsp=   80 att=1
+syn long   rep10    1208 ms net=   979 dsp=  135 att=1
+syn short  rep11     788 ms net=   660 dsp=   46 att=1
+syn medium rep11    1269 ms net=  1101 dsp=   88 att=1
+syn long   rep11    1301 ms net=  1074 dsp=  133 att=1
+syn short  rep12     972 ms net=   849 dsp=   47 att=1
+syn medium rep12    1218 ms net=  1049 dsp=   82 att=1
+syn long   rep12    1325 ms net=  1081 dsp=  145 att=1
+syn short  rep13    1276 ms net=  1129 dsp=   65 att=1
+syn medium rep13    1289 ms net=  1082 dsp=  117 att=1
+syn long   rep13    1245 ms net=   906 dsp=  226 att=1
+syn short  rep14    1153 ms net=  1050 dsp=   21 att=1
+syn medium rep14     878 ms net=   724 dsp=   72 att=1
+syn long   rep14    1102 ms net=   898 dsp=  117 att=1
+syn short  rep15     768 ms net=   661 dsp=   29 att=1
+syn medium rep15    1097 ms net=   946 dsp=   69 att=1
+syn long   rep15    1055 ms net=   843 dsp=  120 att=1
+syn short  rep16    1452 ms net=  1327 dsp=   46 att=1
+syn medium rep16    1162 ms net=  1009 dsp=   73 att=1
+syn long   rep16    1281 ms net=  1047 dsp=  142 att=1
+syn short  rep17    1388 ms net=  1265 dsp=   43 att=1
+syn medium rep17    1587 ms net=  1435 dsp=   71 att=1
+syn long   rep17    1400 ms net=  1154 dsp=  154 att=1
+syn short  rep18     958 ms net=   829 dsp=   50 att=1
+syn medium rep18     770 ms net=   622 dsp=   68 att=1
+syn long   rep18    1526 ms net=  1280 dsp=  146 att=1
+syn short  rep19     710 ms net=   564 dsp=   64 att=1
+syn medium rep19    1246 ms net=  1035 dsp=  119 att=1
+syn long   rep19    1456 ms net=  1129 dsp=  219 att=1
+syn short  rep20     757 ms net=   642 dsp=   37 att=1
+syn medium rep20    1115 ms net=   975 dsp=   64 att=1
+syn long   rep20    1178 ms net=   981 dsp=  111 att=1
+syn short  rep21     776 ms net=   672 dsp=   31 att=1
+syn medium rep21     934 ms net=   792 dsp=   64 att=1
+syn long   rep21    1009 ms net=   809 dsp=  112 att=1
+syn short  rep22     856 ms net=   737 dsp=   44 att=1
+syn medium rep22     781 ms net=   627 dsp=   76 att=1
+syn long   rep22    1332 ms net=  1099 dsp=  143 att=1
+syn short  rep23     755 ms net=   657 dsp=   28 att=1
+syn medium rep23     988 ms net=   826 dsp=   78 att=1
+syn long   rep23    1034 ms net=   799 dsp=  139 att=1
+syn short  rep24     752 ms net=   627 dsp=   47 att=1
+syn medium rep24    1032 ms net=   876 dsp=   72 att=1
+syn long   rep24     931 ms net=   683 dsp=  151 att=1
+syn short  rep25     871 ms net=   727 dsp=   63 att=1
+syn medium rep25     976 ms net=   761 dsp=  121 att=1
+syn long   rep25    1194 ms net=   867 dsp=  214 att=1
+syn short  rep26     812 ms net=   697 dsp=   36 att=1
+syn medium rep26     884 ms net=   744 dsp=   64 att=1
+syn long   rep26     972 ms net=   765 dsp=  118 att=1
+syn short  rep27     938 ms net=   834 dsp=   26 att=1
+syn medium rep27     878 ms net=   741 dsp=   58 att=1
+syn long   rep27    1007 ms net=   801 dsp=  115 att=1
+syn short  rep28     702 ms net=   599 dsp=   27 att=1
+syn medium rep28     851 ms net=   690 dsp=   81 att=1
+syn long   rep28    1072 ms net=   837 dsp=  144 att=1
+syn short  rep29     780 ms net=   680 dsp=   28 att=1
+syn medium rep29     853 ms net=   690 dsp=   81 att=1
+syn long   rep29     997 ms net=   756 dsp=  141 att=1
+multi P n=1 rep00     952 ms att=1
+multi S n=1 rep00     891 ms att=1
+multi P n=3 rep00    1095 ms att=1
+multi S n=3 rep00    2772 ms att=1
+multi P n=5 rep00    2209 ms att=1
+multi S n=5 rep00    4720 ms att=1
+multi S n=1 rep01    1471 ms att=1
+multi P n=1 rep01    1069 ms att=1
+multi S n=3 rep01    2987 ms att=1
+multi P n=3 rep01     963 ms att=1
+multi S n=5 rep01    4089 ms att=1
+multi P n=5 rep01    1615 ms att=1
+multi P n=1 rep02     757 ms att=1
+multi S n=1 rep02     692 ms att=1
+multi P n=3 rep02     951 ms att=1
+multi S n=3 rep02    2369 ms att=1
+multi P n=5 rep02    1740 ms att=1
+multi S n=5 rep02    3640 ms att=1
+multi S n=1 rep03     779 ms att=1
+multi P n=1 rep03     951 ms att=1
+multi S n=3 rep03    2471 ms att=1
+multi P n=3 rep03    1066 ms att=1
+multi S n=5 rep03    4431 ms att=1
+multi P n=5 rep03    1795 ms att=1
+multi P n=1 rep04     789 ms att=1
+multi S n=1 rep04     668 ms att=1
+multi P n=3 rep04     908 ms att=1
+multi S n=3 rep04    2114 ms att=1
+multi P n=5 rep04    1471 ms att=1
+multi S n=5 rep04    3873 ms att=1
+multi S n=1 rep05     819 ms att=1
+multi P n=1 rep05     987 ms att=1
+multi S n=3 rep05    2120 ms att=1
+multi P n=3 rep05    1043 ms att=1
+multi S n=5 rep05    4175 ms att=1
+multi P n=5 rep05    1954 ms att=1
+multi P n=1 rep06    1050 ms att=1
+multi S n=1 rep06    1298 ms att=1
+multi P n=3 rep06    1421 ms att=1
+multi S n=3 rep06    2927 ms att=1
+multi P n=5 rep06    1600 ms att=1
+multi S n=5 rep06    3660 ms att=1
+multi S n=1 rep07     874 ms att=1
+multi P n=1 rep07     898 ms att=1
+multi S n=3 rep07    2392 ms att=1
+multi P n=3 rep07     900 ms att=1
+multi S n=5 rep07    3619 ms att=1
+multi P n=5 rep07    1401 ms att=1
+multi P n=1 rep08     731 ms att=1
+multi S n=1 rep08     868 ms att=1
+multi P n=3 rep08     814 ms att=1
+multi S n=3 rep08    2376 ms att=1
+multi P n=5 rep08    1720 ms att=1
+multi S n=5 rep08    3651 ms att=1
+multi S n=1 rep09     648 ms att=1
+multi P n=1 rep09     765 ms att=1
+multi S n=3 rep09    2152 ms att=1
+multi P n=3 rep09    1015 ms att=1
+multi S n=5 rep09    3638 ms att=1
+multi P n=5 rep09    1473 ms att=1
+multi P n=1 rep10     893 ms att=1
+multi S n=1 rep10     918 ms att=1
+multi P n=3 rep10     939 ms att=1
+multi S n=3 rep10    2197 ms att=1
+multi P n=5 rep10    1562 ms att=1
+multi S n=5 rep10    3357 ms att=1
+multi S n=1 rep11     792 ms att=1
+multi P n=1 rep11     744 ms att=1
+multi S n=3 rep11    2299 ms att=1
+multi P n=3 rep11     906 ms att=1
+multi S n=5 rep11    3900 ms att=1
+multi P n=5 rep11    1656 ms att=1
+multi P n=1 rep12     722 ms att=1
+multi S n=1 rep12     644 ms att=1
+multi P n=3 rep12    1024 ms att=1
+multi S n=3 rep12    2167 ms att=1
+multi P n=5 rep12    1581 ms att=1
+multi S n=5 rep12    3466 ms att=1
+multi S n=1 rep13     772 ms att=1
+multi P n=1 rep13     771 ms att=1
+multi S n=3 rep13    2326 ms att=1
+multi P n=3 rep13     943 ms att=1
+multi S n=5 rep13    3463 ms att=1
+multi P n=5 rep13    1356 ms att=1
+multi P n=1 rep14     774 ms att=1
+multi S n=1 rep14     653 ms att=1
+multi P n=3 rep14     865 ms att=1
+multi S n=3 rep14    2084 ms att=1
+multi P n=5 rep14    1574 ms att=1
+multi S n=5 rep14    3724 ms att=1
+multi S n=1 rep15     871 ms att=1
+multi P n=1 rep15     805 ms att=1
+multi S n=3 rep15    1948 ms att=1
+multi P n=3 rep15     773 ms att=1
+multi S n=5 rep15    3653 ms att=1
+multi P n=5 rep15    1635 ms att=1
+multi P n=1 rep16     695 ms att=1
+multi S n=1 rep16     815 ms att=1
+multi P n=3 rep16     833 ms att=1
+multi S n=3 rep16    2163 ms att=1
+multi P n=5 rep16    1767 ms att=1
+multi S n=5 rep16    3621 ms att=1
+multi S n=1 rep17     682 ms att=1
+multi P n=1 rep17     843 ms att=1
+multi S n=3 rep17    2648 ms att=1
+multi P n=3 rep17     959 ms att=1
+multi S n=5 rep17    3535 ms att=1
+multi P n=5 rep17    1612 ms att=1
+multi P n=1 rep18     853 ms att=1
+multi S n=1 rep18     713 ms att=1
+multi P n=3 rep18     913 ms att=1
+multi S n=3 rep18    2162 ms att=1
+multi P n=5 rep18    1496 ms att=1
+multi S n=5 rep18    4015 ms att=1
+multi S n=1 rep19     971 ms att=1
+multi P n=1 rep19     941 ms att=1
+multi S n=3 rep19    2079 ms att=1
+multi P n=3 rep19     910 ms att=1
+multi S n=5 rep19    3398 ms att=1
+multi P n=5 rep19    1449 ms att=1
+multi P n=1 rep20     776 ms att=1
+multi S n=1 rep20     737 ms att=1
+multi P n=3 rep20     792 ms att=1
+multi S n=3 rep20    2189 ms att=1
+multi P n=5 rep20    1679 ms att=1
+multi S n=5 rep20    3564 ms att=1
+multi S n=1 rep21     744 ms att=1
+multi P n=1 rep21     888 ms att=1
+multi S n=3 rep21    2170 ms att=1
+multi P n=3 rep21     835 ms att=1
+multi S n=5 rep21    3536 ms att=1
+multi P n=5 rep21    1627 ms att=1
+multi P n=1 rep22     784 ms att=1
+multi S n=1 rep22     781 ms att=1
+multi P n=3 rep22    1060 ms att=1
+multi S n=3 rep22    2385 ms att=1
+multi P n=5 rep22    1784 ms att=1
+multi S n=5 rep22    3924 ms att=1
+multi S n=1 rep23     713 ms att=1
+multi P n=1 rep23     813 ms att=1
+multi S n=3 rep23    2331 ms att=1
+multi P n=3 rep23     935 ms att=1
+multi S n=5 rep23    3362 ms att=1
+multi P n=5 rep23    1539 ms att=1
+multi P n=1 rep24     656 ms att=1
+multi S n=1 rep24     704 ms att=1
+multi P n=3 rep24     910 ms att=1
+multi S n=3 rep24    2204 ms att=1
+multi P n=5 rep24    1437 ms att=1
+multi S n=5 rep24    5456 ms att=1
+multi S n=1 rep25     961 ms att=1
+multi P n=1 rep25    2237 ms att=1
+multi S n=3 rep25    6523 ms att=1
+multi P n=3 rep25    1537 ms att=1
+multi S n=5 rep25    8441 ms att=1
+multi P n=5 rep25    2719 ms att=1
+multi P n=1 rep26    1442 ms att=1
+multi S n=1 rep26    1552 ms att=1
+multi P n=3 rep26    1619 ms att=1
+multi S n=3 rep26    5748 ms att=1
+multi P n=5 rep26    3642 ms att=1
+multi S n=5 rep26    8449 ms att=1
+multi S n=1 rep27    1390 ms att=1
+multi P n=1 rep27    1600 ms att=1
+multi S n=3 rep27    7739 ms att=1
+multi P n=3 rep27    1611 ms att=1
+multi S n=5 rep27    6220 ms att=1
+multi P n=5 rep27    5232 ms att=1
+multi P n=1 rep28     899 ms att=1
+multi S n=1 rep28     961 ms att=1
+multi P n=3 rep28     939 ms att=1
+multi S n=3 rep28    2547 ms att=1
+multi P n=5 rep28    1842 ms att=1
+multi S n=5 rep28    3849 ms att=1
+multi S n=1 rep29     868 ms att=1
+multi P n=1 rep29     788 ms att=1
+multi S n=3 rep29    2122 ms att=1
+multi P n=3 rep29     938 ms att=1
+multi S n=5 rep29    3463 ms att=1
+multi P n=5 rep29    1558 ms att=1
+presynth all      n=3 rep00     114 ms cache=3/3
+presynth all      n=5 rep00     137 ms cache=5/5
+presynth but_last n=3 rep00     809 ms cache=2/3
+presynth but_last n=5 rep00     824 ms cache=4/5
+presynth all      n=3 rep01     112 ms cache=3/3
+presynth all      n=5 rep01     141 ms cache=5/5
+presynth but_last n=3 rep01    1499 ms cache=2/3
+presynth but_last n=5 rep01    1429 ms cache=4/5
+presynth all      n=3 rep02     101 ms cache=3/3
+presynth all      n=5 rep02     130 ms cache=5/5
+presynth but_last n=3 rep02    1096 ms cache=2/3
+presynth but_last n=5 rep02    2423 ms cache=4/5
+presynth all      n=3 rep03     103 ms cache=3/3
+presynth all      n=5 rep03     140 ms cache=5/5
+presynth but_last n=3 rep03    1100 ms cache=2/3
+presynth but_last n=5 rep03    1954 ms cache=4/5
+presynth all      n=3 rep04     107 ms cache=3/3
+presynth all      n=5 rep04     140 ms cache=5/5
+presynth but_last n=3 rep04    1607 ms cache=2/3
+presynth but_last n=5 rep04    1907 ms cache=4/5
+presynth all      n=3 rep05     129 ms cache=3/3
+presynth all      n=5 rep05     150 ms cache=5/5
+presynth but_last n=3 rep05    2124 ms cache=2/3
+presynth but_last n=5 rep05    2106 ms cache=4/5
+presynth all      n=3 rep06     114 ms cache=3/3
+presynth all      n=5 rep06     133 ms cache=5/5
+presynth but_last n=3 rep06    1333 ms cache=2/3
+presynth but_last n=5 rep06    1741 ms cache=4/5
+presynth all      n=3 rep07     115 ms cache=3/3
+presynth all      n=5 rep07     139 ms cache=5/5
+presynth but_last n=3 rep07    1079 ms cache=2/3
+presynth but_last n=5 rep07    1968 ms cache=4/5
+presynth all      n=3 rep08     104 ms cache=3/3
+presynth all      n=5 rep08     148 ms cache=5/5
+presynth but_last n=3 rep08    1394 ms cache=2/3
+presynth but_last n=5 rep08    1738 ms cache=4/5
+presynth all      n=3 rep09     113 ms cache=3/3
+presynth all      n=5 rep09     144 ms cache=5/5
+presynth but_last n=3 rep09    1207 ms cache=2/3
+presynth but_last n=5 rep09    2034 ms cache=4/5
+presynth all      n=3 rep10     108 ms cache=3/3
+presynth all      n=5 rep10     147 ms cache=5/5
+presynth but_last n=3 rep10    2096 ms cache=2/3
+presynth but_last n=5 rep10    1258 ms cache=4/5
+presynth all      n=3 rep11     121 ms cache=3/3
+presynth all      n=5 rep11     144 ms cache=5/5
+presynth but_last n=3 rep11    1413 ms cache=2/3
+presynth but_last n=5 rep11    1080 ms cache=4/5
+presynth all      n=3 rep12     117 ms cache=3/3
+presynth all      n=5 rep12     138 ms cache=5/5
+presynth but_last n=3 rep12    1093 ms cache=2/3
+presynth but_last n=5 rep12    1369 ms cache=4/5
+presynth all      n=3 rep13     111 ms cache=3/3
+presynth all      n=5 rep13     152 ms cache=5/5
+presynth but_last n=3 rep13    1467 ms cache=2/3
+presynth but_last n=5 rep13    1503 ms cache=4/5
+presynth all      n=3 rep14     102 ms cache=3/3
+presynth all      n=5 rep14     138 ms cache=5/5
+presynth but_last n=3 rep14    2300 ms cache=2/3
+presynth but_last n=5 rep14    1483 ms cache=4/5
+presynth all      n=3 rep15     106 ms cache=3/3
+presynth all      n=5 rep15     153 ms cache=5/5
+presynth but_last n=3 rep15    1580 ms cache=2/3
+presynth but_last n=5 rep15    1762 ms cache=4/5
+presynth all      n=3 rep16     114 ms cache=3/3
+presynth all      n=5 rep16     145 ms cache=5/5
+presynth but_last n=3 rep16    1024 ms cache=2/3
+presynth but_last n=5 rep16    2169 ms cache=4/5
+presynth all      n=3 rep17     127 ms cache=3/3
+presynth all      n=5 rep17     152 ms cache=5/5
+presynth but_last n=3 rep17    1077 ms cache=2/3
+presynth but_last n=5 rep17    2277 ms cache=4/5
+presynth all      n=3 rep18     118 ms cache=3/3
+presynth all      n=5 rep18     141 ms cache=5/5
+presynth but_last n=3 rep18    1855 ms cache=2/3
+presynth but_last n=5 rep18    1339 ms cache=4/5
+presynth all      n=3 rep19     121 ms cache=3/3
+presynth all      n=5 rep19     147 ms cache=5/5
+presynth but_last n=3 rep19    1860 ms cache=2/3
+presynth but_last n=5 rep19    1341 ms cache=4/5
+presynth all      n=3 rep20     103 ms cache=3/3
+presynth all      n=5 rep20     135 ms cache=5/5
+presynth but_last n=3 rep20    1488 ms cache=2/3
+presynth but_last n=5 rep20    2170 ms cache=4/5
+presynth all      n=3 rep21     112 ms cache=3/3
+presynth all      n=5 rep21     156 ms cache=5/5
+presynth but_last n=3 rep21    2049 ms cache=2/3
+presynth but_last n=5 rep21    1396 ms cache=4/5
+presynth all      n=3 rep22     114 ms cache=3/3
+presynth all      n=5 rep22     150 ms cache=5/5
+presynth but_last n=3 rep22    1417 ms cache=2/3
+presynth but_last n=5 rep22    1087 ms cache=4/5
+presynth all      n=3 rep23     126 ms cache=3/3
+presynth all      n=5 rep23     155 ms cache=5/5
+presynth but_last n=3 rep23    1789 ms cache=2/3
+presynth but_last n=5 rep23    1919 ms cache=4/5
+presynth all      n=3 rep24     120 ms cache=3/3
+presynth all      n=5 rep24     147 ms cache=5/5
+presynth but_last n=3 rep24    1350 ms cache=2/3
+presynth but_last n=5 rep24    2002 ms cache=4/5
+presynth all      n=3 rep25     114 ms cache=3/3
+presynth all      n=5 rep25     142 ms cache=5/5
+presynth but_last n=3 rep25    1269 ms cache=2/3
+presynth but_last n=5 rep25    1614 ms cache=4/5
+presynth all      n=3 rep26     110 ms cache=3/3
+presynth all      n=5 rep26     145 ms cache=5/5
+presynth but_last n=3 rep26    1523 ms cache=2/3
+presynth but_last n=5 rep26    1147 ms cache=4/5
+presynth all      n=3 rep27     114 ms cache=3/3
+presynth all      n=5 rep27     150 ms cache=5/5
+presynth but_last n=3 rep27    2300 ms cache=2/3
+presynth but_last n=5 rep27    1357 ms cache=4/5
+presynth all      n=3 rep28     130 ms cache=3/3
+presynth all      n=5 rep28     152 ms cache=5/5
+presynth but_last n=3 rep28    3187 ms cache=2/3
+presynth but_last n=5 rep28    1384 ms cache=4/5
+presynth all      n=3 rep29     129 ms cache=3/3
+presynth all      n=5 rep29     152 ms cache=5/5
+presynth but_last n=3 rep29    1767 ms cache=2/3
+presynth but_last n=5 rep29    1262 ms cache=4/5
+saved. {'tts_retries': 0, 'rerun_tts_retries': 0, 'rerun_fast_non200': 0}

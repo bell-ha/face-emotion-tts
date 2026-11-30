@@ -1,6 +1,6 @@
 # E4. 시스템 구현과 단계별 지연 측정
 
-> **측정 2회.** 지연은 2026-10-12(초기 코드)와 2026-11-19(현재 코드, E5 개선안 반영 후) 두 번 쟀다. "측정 환경과 절차"부터 "해석"까지는 2026-10-12 값이고, 현재 코드 값은 "2026-11-19 재측정(현재 코드)" 절에 있다. 현재 코드의 안정화는 히스테리시스(δ=0.5, HSEmotion 선택 시 합의 게이트 추가), 문장 태깅은 `/set_emotion_probs` 확률 요약 기반 질량 태깅(중립 가중치 CNN 0.25, HSEmotion 0.90), CNN 호출은 `model(x, training=False)`이다. 질량 태깅의 판정 계산은 버퍼 3,000개(10분)에서 중앙값 0.46 ms, p95 0.90 ms였다(300회, 2026-11-19).
+> **측정 3회.** 지연은 2026-10-12(초기 코드), 2026-11-19(E5 개선안 반영 후), 2026-11-30(문장 병렬 합성·합성 캐시·미리 합성 도입 후) 세 번 쟀다. 11-30 결과는 "2026-11-30 재측정(병렬 합성·미리 합성)" 절에 있다. "측정 환경과 절차"부터 "해석"까지는 2026-10-12 값이고, 현재 코드 값은 "2026-11-19 재측정(현재 코드)" 절에 있다. 현재 코드의 안정화는 히스테리시스(δ=0.5, HSEmotion 선택 시 합의 게이트 추가), 문장 태깅은 `/set_emotion_probs` 확률 요약 기반 질량 태깅(중립 가중치 CNN 0.25, HSEmotion 0.90), CNN 호출은 `model(x, training=False)`이다. 질량 태깅의 판정 계산은 버퍼 3,000개(10분)에서 중앙값 0.46 ms, p95 0.90 ms였다(300회, 2026-11-19).
 
 ## 목적
 
@@ -140,6 +140,42 @@ WAV 인코딩(D)은 0.4–1.1 ms로 기존과 같았다. 왕복 중 edge-tts 네
 
 재측정 파일: `results/run_2026-11-19/`의 `raw_fast.csv`(4단계, `stage` 열), `raw_synth_sentence.csv`, `raw_multi_sentence.csv`(`attempts` 열 = 시도 횟수), `dp_single/`, `env.json`(시각·환경·MD5·실패 수·콜드 스타트), `summary.csv`, `comparison.csv`(기존 대비 평균·중앙값·p95 차이, Mann–Whitney p), `summary.json`(네트워크 비중, 판정 태그 분포, 재시도 수), `run_log.txt`, `run_log_dp.txt`, `server_log.txt`.
 
+## 2026-11-30 재측정(병렬 합성·미리 합성)
+
+`app/`에 문장 병렬 합성(`FACEVOX_TTS_WORKERS`, 기본 4), 합성 캐시, `/tts_segment`(편집기가 태그가 붙는 순간 그 문장을 미리 합성)가 들어간 뒤 다시 쟀다(git `062681b`, edge-tts 7.3.1, D 모드, k = 1.0). 측정 시각(KST)은 2026-11-30 12:57:44–13:17:49, 원자료는 `results/run_2026-11-30_parallel/`에 있다. 스크립트는 `scripts/latency_parallel.py`(측정), `scripts/analyze_parallel.py`(요약)다.
+
+edge-tts 구간은 날짜마다 수백 ms씩 달라지므로(위 11-19 절), 병렬과 순차를 다른 날 결과와 비교하지 않았다. 서버 세 개를 함께 띄웠다.
+
+| 서버 | 병렬 수 | 캐시 | 용도 |
+|---|---|---|---|
+| P | 4 | 끔(`FACEVOX_TTS_CACHE=0`) | HTTP 왕복, 문장 하나 합성, 다문장 합성(병렬) |
+| S | 1 | 끔 | 다문장 합성(순차, 이전 구현과 같은 처리 순서) |
+| C | 4 | 켬 | 미리 합성 시나리오 |
+
+- 다문장(1·3·5문장 × 30회)은 같은 대본을 P와 S에 번갈아 보냈다(반복마다 순서를 바꿈).
+- 미리 합성(3·5문장 × 30회)은 편집기처럼 문장마다 `/tts_segment`를 차례로 부른 뒤 `/tts`를 불렀다. `all`은 모든 문장을, `but_last`는 마지막 문장만 빼고 미리 합성했다(문장을 끝내자마자 '음성 만들기'를 누른 경우). 반복 사이에 캐시가 섞이지 않도록 문장 앞에 반복마다 다른 장면 번호("12번 장면, ")를 붙였으므로 음성이 다른 조건보다 약 1.3배 길다.
+- 콜드 스타트 1회와 예열 3회(서버별)는 뺐다. 실패·재시도는 0건이었다.
+
+### 표 P1. 결과 (중앙값, 각 n = 30; HTTP는 n = 300)
+
+| 항목 | 중앙값 | p95 |
+|---|---|---|
+| `/set_emotion` 왕복 | 0.95 ms | 1.28 ms |
+| `/emotion/resolve_one` 왕복(질량 방식, 확률 요약 3,000개) | 1.11 ms | 1.21 ms |
+| 문장 하나 `/tts`(11자 / 28자 / 59자) | 0.90 / 0.98 / 1.18 s | 1.37 / 1.28 / 1.56 s |
+| 3문장 `/tts` 순차(S) → 병렬(P) | 2.31 → 0.94 s | 6.17 → 1.58 s |
+| 5문장 `/tts` 순차(S) → 병렬(P) | 3.66 → 1.62 s | 7.44 → 3.23 s |
+| 3·5문장, 모두 미리 합성한 뒤 `/tts` | 0.11 / 0.14 s | 0.13 / 0.15 s |
+| 3·5문장, 마지막 문장만 남은 채 `/tts` | 1.48 / 1.56 s | 2.30 / 2.23 s |
+| `/tts_segment` 한 문장(캐시 미스, n = 420) | 1.46 s | 2.32 s |
+
+- **병렬 합성:** 짝 비교에서 3·5문장 모두 30쌍 전부 병렬이 빨랐다(Wilcoxon 부호순위 W = 0, p < 0.001, `results/run_2026-11-30_parallel/paired.csv`). 중앙값 비율은 3문장 0.40, 5문장 0.45다. 1문장은 두 방식이 같다(차이 중앙값 −32 ms).
+- **미리 합성:** 모든 문장이 캐시에 있으면 `/tts`는 이어 붙이고 MP3로 내보내는 시간만 걸린다. 마지막 문장 하나가 남으면 그 문장 합성 시간이 더해진다.
+- **네트워크 변동:** 문장 하나의 edge-tts 구간 평균은 0.81–0.95 s로 11-19(0.69–0.93 s)와 비슷하거나 조금 길었다. 로컬 DSP(PSOLA)는 문장당 평균 42–149 ms로 이전과 같았다.
+- `/tts_segment`(1.46 s)가 `/tts` 문장 하나(0.98 s)보다 긴 것은 장면 번호를 붙여 문장이 길고, 측정 후반(13:05 이후)의 네트워크 상태 때문으로 보인다. 원인을 나누지는 않았다.
+
+재측정 파일: `raw_fast.csv`, `raw_synth_sentence.csv`, `raw_multi_sentence.csv`(`cond` 열: P, S, presynth_all, presynth_but_last), `raw_presynth_segments.csv`, `summary.csv`, `paired.csv`, `summary.json`, `env.json`, `run_log.txt`, `server_log_{P,S,C}.txt`.
+
 ## 그림
 
 그림 안 글자는 모두 영문이고 그림 안에 제목은 없다(패널 기호 (a)(b)만). 글꼴은 Arial, 인쇄 크기 7–9 pt, 흑백에서도 구분되도록 명도·해칭·마커를 썼다.
@@ -166,12 +202,14 @@ WAV 인코딩(D)은 0.4–1.1 ms로 기존과 같았다. 왕복 중 edge-tts 네
 - `scripts/analyze.py`: 2026-10-12 요약표(`results/summary.csv`, `summary.json`)와 그림 생성
 - `scripts/latency_rerun.py`: 2026-11-19 재측정(확률 요약 경로 추가, 실패 시 재시도)
 - `scripts/analyze_rerun.py`: 재측정 요약과 기존 값 비교(`results/run_2026-11-19/summary.csv`, `comparison.csv`, `summary.json`)
+- `scripts/latency_parallel.py`, `scripts/analyze_parallel.py`: 2026-11-30 병렬 합성·미리 합성 측정과 요약
 - `scripts/screenshot_ui.py`: 웹 UI 캡처(playwright 필요)
 - `scripts/fig_architecture.py`: 시스템 구조도
 - `results/raw_fast.csv`, `raw_synth_sentence.csv`, `raw_multi_sentence.csv`: 원자료(D 모드)
 - `results/dp_single/`: Dp 모드 문장 하나 합성 원자료·환경
 - `results/run_2026-10-12_0120/`: E3 프리셋 고정 전 측정(기록용)
-- `results/run_2026-11-19/`: 현재 코드 재측정 원자료·요약·비교(`dp_single/` 포함)
+- `results/run_2026-11-19/`: E5 반영 후 재측정 원자료·요약·비교(`dp_single/` 포함)
+- `results/run_2026-11-30_parallel/`: 병렬 합성·미리 합성 측정 원자료·요약
 - `results/env.json`: 환경·콜드 스타트·문장 목록, `results/run_log.txt`, `run_log_dp.txt`, `server_log.txt`: 실행 로그
 
 ## 재현
@@ -186,6 +224,10 @@ E4_SUBDIR=run_2026-11-19/dp_single E4_MODE=DP E4_ONLY_SINGLE=1 \
 # 요약과 2026-10-12 값 비교 (results/run_2026-11-19/를 읽는다)
 .venv/bin/python experiments/E4_system-latency/scripts/analyze_rerun.py
 
+# 병렬 합성·미리 합성 측정과 요약 (results/run_2026-11-30_parallel/, 이미 있으면 멈춘다)
+.venv/bin/python experiments/E4_system-latency/scripts/latency_parallel.py
+.venv/bin/python experiments/E4_system-latency/scripts/analyze_parallel.py
+
 # 그림
 .venv/bin/python experiments/E4_system-latency/scripts/analyze.py            # latency_breakdown, latency_http (results/의 2026-10-12 원자료)
 .venv/bin/python experiments/E4_system-latency/scripts/fig_architecture.py   # fig_architecture
@@ -199,8 +241,8 @@ UI_LANG=ko .venv/bin/python experiments/E4_system-latency/scripts/screenshot_ui.
 
 ## 한계
 
-- **edge-tts는 Microsoft의 온라인 서비스다.** "edge-tts 네트워크" 시간에는 인터넷 왕복과 원격 합성이 함께 들어 있어 둘을 나눌 수 없고, 측정 시점·회선·서버 부하에 따라 달라진다. 측정은 2회(2026-10-12 02:35–02:39, 2026-11-19 16:36–16:43)뿐이고, 회차마다 한 회선에서만 쟀다. 같은 프로토콜의 이전 측정(01:20, 프리셋 고정 전)에서는 5문장 왕복 평균이 3.0초로, 회차 간 변동이 수백 ms 수준임을 보여 준다. 2026-11-19 재측정에서도 edge-tts 구간이 문장당 +243 ~ +429 ms 늘었다. 로컬에서 도는 부분은 parselmouth DSP와 디코딩·인코딩·병합뿐이다.
+- **edge-tts는 Microsoft의 온라인 서비스다.** "edge-tts 네트워크" 시간에는 인터넷 왕복과 원격 합성이 함께 들어 있어 둘을 나눌 수 없고, 측정 시점·회선·서버 부하에 따라 달라진다. 측정은 3회(2026-10-12 02:35–02:39, 2026-11-19 16:36–16:43, 2026-11-30 12:57–13:17)뿐이고, 회차마다 한 회선에서만 쟀다. 같은 프로토콜의 이전 측정(01:20, 프리셋 고정 전)에서는 5문장 왕복 평균이 3.0초로, 회차 간 변동이 수백 ms 수준임을 보여 준다. 2026-11-19 재측정에서도 edge-tts 구간이 문장당 +243 ~ +429 ms 늘었다. 로컬에서 도는 부분은 parselmouth DSP와 디코딩·인코딩·병합뿐이다.
 - OpenAI 백엔드(gpt-4o-mini-tts + instructions)는 API 키가 없어 지연을 재지 못했다. 코드 경로는 mock 테스트로만 확인했다.
 - 클라이언트와 서버가 같은 컴퓨터에 있어 HTTP 왕복에는 실제 네트워크가 없다. 표정 인식(MediaPipe + CNN) 프레임 지연은 E1에서 따로 잰다.
-- 문장은 하나씩 순서대로 합성한다. 병렬 요청이나 스트리밍 재생을 쓰면 체감 대기 시간을 더 줄일 수 있지만 이번에는 구현·측정하지 않았다.
+- 2026-11-19까지는 문장을 하나씩 순서대로 합성했다. 병렬 합성과 미리 합성은 2026-11-30에 구현·측정했다. 스트리밍 재생은 구현하지 않았다.
 - Flask 개발 서버, 한 명의 사용자 기준이다. 동시 사용자 부하는 재지 않았다.
