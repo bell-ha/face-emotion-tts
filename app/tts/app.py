@@ -484,6 +484,7 @@ PAUSE_MS = 250                           # 문장 사이 쉼
 TTS_WORKERS = _env_int("FACEVOX_TTS_WORKERS", 4, 1, 16)
 TTS_CACHE_MAX = 256
 TTS_CACHE_MAX_BYTES = _env_int("FACEVOX_TTS_CACHE_MB", 256, 1, 4096) * 1024 * 1024
+TTS_CACHE_ON = os.getenv("FACEVOX_TTS_CACHE", "1") != "0"   # 0: 캐시 끔(지연 측정용)
 INFLIGHT_WAIT_S = 120.0
 _EXECUTOR = ThreadPoolExecutor(max_workers=TTS_WORKERS, thread_name_prefix="facevox-tts")
 
@@ -683,6 +684,8 @@ def _from_cache(res: SynthResult) -> SynthResult:
 
 def synth_cached(text: str, emotion: str, intensity=None, mode=None):
     """캐시를 거쳐 합성 → (SynthResult, hit). 같은 키를 다른 스레드가 합성 중이면 끝날 때까지 기다린다."""
+    if not TTS_CACHE_ON:
+        return tts_one(text, emotion, intensity, mode), False
     key = _cache_key(text, emotion, intensity, mode)
     owner, ev = False, None
     while True:
@@ -1064,7 +1067,8 @@ def tts_segment():
 @app.get("/debug/backend")
 def debug_backend():
     with _CACHE_LOCK:
-        cache = {"items": len(_CACHE), "bytes": _CACHE_BYTES[0], "max_items": TTS_CACHE_MAX}
+        cache = {"enabled": TTS_CACHE_ON, "items": len(_CACHE), "bytes": _CACHE_BYTES[0],
+                 "max_items": TTS_CACHE_MAX}
     return jsonify({"backend": BACKEND.name, "mode": getattr(BACKEND, "mode", BACKEND.name),
                     "prosody_status": getattr(BACKEND, "prosody_status", None),
                     "rewrite": USE_REWRITE, "format": OUTPUT_FORMAT,

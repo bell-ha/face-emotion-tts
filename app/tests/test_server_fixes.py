@@ -548,6 +548,14 @@ def test_cache_lru_eviction(client, fresh, synth, monkeypatch):
     assert len(fresh._CACHE) == 2
 
 
+def test_cache_disabled_by_env(client, fresh, synth, monkeypatch):
+    monkeypatch.setattr(fresh, "TTS_CACHE_ON", False)
+    for _ in range(2):
+        assert client.post("/tts", json={"text": "가"}).headers["X-STAGE-Cache"] == "0/1"
+    assert len(synth.calls) == 2 and len(fresh._CACHE) == 0
+    assert client.get("/debug/backend").get_json()["cache"]["enabled"] is False
+
+
 def test_cache_key_includes_backend_mode_voice(fresh):
     k = fresh._cache_key("문장.", "행복", 0.504, None)
     assert k == (fresh.BACKEND.name, fresh.BACKEND.resolve_mode(None), fresh.BACKEND.voice, "문장.", "행복", 0.5)
