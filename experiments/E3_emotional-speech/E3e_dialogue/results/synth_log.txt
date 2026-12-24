@@ -1,0 +1,9 @@
+2026-12-23T11:54:24 → 2026-12-23T11:55:13 edge: runs=3, test=['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08'], practice=['P01', 'P02'], openai new requests=0, edge-tts=7.3.1, voice=ko-KR-SunHiNeural
+2026-12-23T11:55:19 → 2026-12-23T11:58:29 openai: runs=3, test=['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08'], practice=['P01', 'P02'], openai new requests=182, edge-tts=7.3.1, voice=ko-KR-SunHiNeural
+2026-12-23T11:58:29 → 2026-12-23T11:58:52 dsp: runs=3, test=['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08'], practice=['P01', 'P02'], openai new requests=0, edge-tts=7.3.1, voice=ko-KR-SunHiNeural
+2026-12-23T13:41:27 → 2026-12-23T13:42:38 all: runs=3, test=['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T09', 'T10'], practice=['P01', 'P02'], openai new requests=42, edge-tts=7.3.1, voice=ko-KR-SunHiNeural
+2026-12-24T10:08:05 → 2026-12-24T10:08:11 dsp: runs=3, test=['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T09', 'T10'], practice=['P01', 'P02'], openai new requests=0, edge-tts=7.3.1, voice=ko-KR-SunHiNeural
+2026-12-24T11:11:55 → 2026-12-24T11:12:00 dsp: runs=3, test=['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T09', 'T10'], practice=['P01', 'P02'], openai new requests=0, edge-tts=7.3.1, voice=ko-KR-SunHiNeural
+2026-12-24T11:18:15 → 2026-12-24T11:18:18 dsp: runs=3, test=['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T09', 'T10'], practice=['P01', 'P02'], openai new requests=0, edge-tts=7.3.1, voice=ko-KR-SunHiNeural
+2026-12-24T11:33:13 → 2026-12-24T11:33:16 dsp: runs=3, test=['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T09', 'T10'], practice=['P01', 'P02'], openai new requests=0, edge-tts=7.3.1, voice=ko-KR-SunHiNeural
+2026-12-24T11:44:13 → 2026-12-24T11:44:13 dsp: runs=3, test=['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T09', 'T10'], practice=['P01', 'P02'], openai new requests=0, edge-tts=7.3.1, voice=ko-KR-SunHiNeural

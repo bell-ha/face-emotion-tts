@@ -1,0 +1,7 @@
+target,face,text
+angry,0.456,0.0
+fear,0.494,0.0
+happy,0.969,0.0
+neutral,0.612,1.0
+sad,0.744,0.0
+surprise,0.231,0.0

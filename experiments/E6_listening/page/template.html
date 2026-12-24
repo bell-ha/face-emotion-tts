@@ -1,0 +1,505 @@
+<title>감정 음성 청취 평가</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --bg:#f7f6f3; --surface:#ffffff; --ink:#1d1c1a; --muted:#5f5b55; --line:#dcd8d0;
+  --accent:#2f5d8a; --accent-ink:#ffffff; --sel:#d6e5f3; --sel-line:#2f5d8a;
+  --warn:#8a4b12; --bar:#2f5d8a; --bar-bg:#e7e3dc;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161616; --surface:#202020; --ink:#ecebe8; --muted:#a8a49c; --line:#3a3936;
+    --accent:#8ab4dd; --accent-ink:#0f1a26; --sel:#23364a; --sel-line:#8ab4dd;
+    --warn:#e3a96b; --bar:#8ab4dd; --bar-bg:#33322f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161616; --surface:#202020; --ink:#ecebe8; --muted:#a8a49c; --line:#3a3936;
+  --accent:#8ab4dd; --accent-ink:#0f1a26; --sel:#23364a; --sel-line:#8ab4dd;
+  --warn:#e3a96b; --bar:#8ab4dd; --bar-bg:#33322f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  word-break:keep-all;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding-block:24px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:1.35rem;line-height:1.35;margin:8px 0 12px;text-wrap:balance}
+h2{font-size:1.1rem;margin:4px 0 10px}
+p{margin:0 0 12px}
+.muted{color:var(--muted);font-size:.92rem}
+.warn{color:var(--warn);font-size:.92rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+ul.plain{margin:0;padding-left:1.2em}
+ul.plain li{margin:4px 0}
+label.field{display:block;font-size:.92rem;color:var(--muted);margin:12px 0 4px}
+input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:.95rem}
+.check input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--accent)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  padding:12px 14px;min-height:48px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--sel-line);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600;width:100%}
+button:disabled{opacity:.45;cursor:not-allowed}
+.progress{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+.track{flex:1;height:6px;background:var(--bar-bg);border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--bar);width:0;transition:width .2s}
+.play{width:100%;font-size:1.05rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px}
+.play svg{width:20px;height:20px;fill:currentColor;flex:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt[aria-pressed="true"]{background:var(--sel);border-color:var(--sel-line);box-shadow:inset 0 0 0 2px var(--sel-line);font-weight:700}
+.q{font-weight:600;margin:18px 0 8px}
+.status{font-size:.88rem;color:var(--muted);min-height:1.4em;margin-top:8px}
+textarea{width:100%;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;
+  background:var(--bg);color:var(--ink);resize:vertical;min-height:120px;-webkit-user-select:all;user-select:all}
+.pill{display:inline-block;font-size:.8rem;padding:2px 8px;border-radius:999px;background:var(--bar-bg);color:var(--muted)}
+.hidden{display:none !important}
+@media (prefers-reduced-motion: reduce){ .fill{transition:none} }
+</style>
+
+<main>
+  <!-- 1. 안내와 동의 -->
+  <section id="s-intro">
+    <h1>감정 음성 청취 평가</h1>
+    <p>합성한 음성을 듣고 어떤 감정으로 들리는지 고르는 평가입니다. 음성합성의 감정 표현을 연구하는 데 쓰입니다.</p>
+    <div class="card">
+      <ul class="plain">
+        <li id="li-time">약 15분 걸립니다. 이어폰이나 헤드폰을 끼고, 조용한 곳에서 해 주세요.</li>
+        <li>문장 내용으로는 감정을 알 수 없게 만들었습니다. <b>목소리의 느낌</b>만 듣고 골라 주세요.</li>
+        <li>정답이 따로 있는 시험이 아닙니다. 들리는 대로 골라 주세요.</li>
+        <li>이름, 연락처는 받지 않습니다. 답은 이 기기에만 있고, 끝에 나오는 결과 코드를 보내 주셔야 전달됩니다.</li>
+        <li>언제든 그만둘 수 있고, 그만두면 아무것도 전달되지 않습니다.</li>
+      </ul>
+    </div>
+    <label class="check"><input type="checkbox" id="chk-consent"><span>위 내용을 읽었고, 평가에 참여하는 데 동의합니다.</span></label>
+    <label class="check" id="row-native"><input type="checkbox" id="chk-native"><span>한국어가 모국어입니다.</span></label>
+    <label class="check" id="row-hearing"><input type="checkbox" id="chk-hearing"><span>듣는 데 불편함이 없습니다.</span></label>
+    <div id="intro-cal" class="hidden" style="margin-top:12px">
+      <p class="muted">아래 목소리가 편안한 크기로 들리도록 볼륨을 맞춰 주세요.</p>
+      <button type="button" id="btn-cal2">목소리 재생</button>
+    </div>
+    <label class="field" for="nick">별명 (선택, 결과를 구분하는 용도)</label>
+    <input type="text" id="nick" maxlength="20" autocomplete="off" placeholder="아무 별명이나">
+    <p class="warn hidden" id="store-warn">이 브라우저는 진행 상황을 저장하지 못합니다. 끝날 때까지 창을 닫거나 새로고침하지 말아 주세요.</p>
+    <div style="margin-top:16px;display:grid;gap:8px">
+      <button type="button" class="primary" id="btn-start" disabled>시작하기</button>
+      <button type="button" id="btn-new" class="hidden">새로 하기 (하던 기록 지우기)</button>
+    </div>
+    <p class="status" id="resume-note">세 확인란에 체크하면 시작할 수 있습니다.</p>
+  </section>
+
+  <!-- 2. 소리 준비: 볼륨, 이어폰 확인 -->
+  <section id="s-setup" class="hidden">
+    <h2>1. 볼륨 맞추기</h2>
+    <p class="muted">아래 목소리가 편안한 크기로 들리도록 볼륨을 맞춰 주세요. 아이폰은 무음 모드를 꺼 주세요. 맞춘 뒤에는 끝까지 볼륨을 바꾸지 말아 주세요.</p>
+    <button type="button" id="btn-cal">목소리 재생</button>
+    <p class="status" id="cal-status" aria-live="polite"></p>
+    <h2 style="margin-top:24px">2. 이어폰 확인 <span class="pill" id="hp-prog">1 / 6</span></h2>
+    <p class="muted">낮은 '삐' 소리가 세 번 나옵니다. <b>가장 작은 소리</b>가 몇 번째인지 골라 주세요.</p>
+    <button type="button" class="play" id="btn-hp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>소리 듣기</span></button>
+    <div class="row3" style="margin-top:10px" id="hp-group" role="group" aria-label="가장 작은 소리">
+      <button type="button" class="opt" data-v="1" disabled>첫 번째</button>
+      <button type="button" class="opt" data-v="2" disabled>두 번째</button>
+      <button type="button" class="opt" data-v="3" disabled>세 번째</button>
+    </div>
+    <p class="status" id="hp-status" aria-live="polite"></p>
+  </section>
+
+  <!-- 3. 안내 화면(연습 전, 짝 비교 전) -->
+  <section id="s-note" class="hidden">
+    <h2 id="note-title"></h2>
+    <div class="card" id="note-body"></div>
+    <button type="button" class="primary" id="btn-note">계속</button>
+  </section>
+
+  <!-- 4. 감정 고르기 -->
+  <section id="s-trial" class="hidden">
+    <div class="progress"><span id="prog-text"></span><div class="track"><div class="fill" id="prog-fill"></div></div></div>
+    <button type="button" class="play" id="btn-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span id="play-label">음성 듣기</span></button>
+    <p class="status" id="play-status" aria-live="polite">음성을 재생하면 바로 고를 수 있습니다.</p>
+    <p class="q" id="q-emo">어떤 감정으로 들리나요?</p>
+    <div class="grid6" role="group" aria-labelledby="q-emo" id="emo-group"></div>
+    <div style="margin-top:20px"><button type="button" class="primary" id="btn-next" disabled>다음</button></div>
+  </section>
+
+  <!-- 5. 짝 비교 -->
+  <section id="s-pair" class="hidden">
+    <div class="progress"><span id="pair-prog"></span><div class="track"><div class="fill" id="pair-fill"></div></div></div>
+    <p class="muted" style="margin-bottom:8px">같은 문장을 두 가지로 읽었습니다. 둘 다 들어 주세요.</p>
+    <div class="row2">
+      <button type="button" class="play" id="btn-pa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>A 듣기</span></button>
+      <button type="button" class="play" id="btn-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>B 듣기</span></button>
+    </div>
+    <p class="status" id="pair-status" aria-live="polite">A와 B를 모두 재생하면 고를 수 있습니다.</p>
+    <p class="q" id="q-p1"></p>
+    <div class="row2" role="group" aria-labelledby="q-p1" id="p1-group">
+      <button type="button" class="opt" data-v="a" disabled>A</button>
+      <button type="button" class="opt" data-v="b" disabled>B</button>
+    </div>
+    <p class="q" id="q-p2">어느 쪽이 더 자연스러운 목소리인가요?</p>
+    <div class="row2" role="group" aria-labelledby="q-p2" id="p2-group">
+      <button type="button" class="opt" data-v="a" disabled>A</button>
+      <button type="button" class="opt" data-v="b" disabled>B</button>
+    </div>
+    <div style="margin-top:20px"><button type="button" class="primary" id="btn-pnext" disabled>다음</button></div>
+  </section>
+
+  <!-- 6. 간단한 질문 -->
+  <section id="s-survey" class="hidden">
+    <h2>마지막으로 간단한 질문입니다</h2>
+    <p class="q" id="q-age">나이대</p>
+    <div class="row3" role="group" aria-labelledby="q-age" id="age-group">
+      <button type="button" class="opt" data-v="1">10대</button>
+      <button type="button" class="opt" data-v="2">20대</button>
+      <button type="button" class="opt" data-v="3">30대 이상</button>
+    </div>
+    <p class="q" id="q-major">음악이나 음향 관련 전공·경력이 있나요?</p>
+    <div class="row2" role="group" aria-labelledby="q-major" id="major-group">
+      <button type="button" class="opt" data-v="y">있음</button>
+      <button type="button" class="opt" data-v="n">없음</button>
+    </div>
+    <p class="q" id="q-phone">무엇으로 들으셨나요?</p>
+    <div class="row3" role="group" aria-labelledby="q-phone" id="phone-group">
+      <button type="button" class="opt" data-v="i">이어폰</button>
+      <button type="button" class="opt" data-v="h">헤드폰</button>
+      <button type="button" class="opt" data-v="s">스피커</button>
+    </div>
+    <div style="margin-top:20px"><button type="button" class="primary" id="btn-survey" disabled>제출하고 결과 코드 받기</button></div>
+  </section>
+
+  <!-- 7. 끝 -->
+  <section id="s-done" class="hidden">
+    <h1>끝났습니다. 고맙습니다!</h1>
+    <div class="card">
+      <p class="q" style="margin-top:0">결과 코드</p>
+      <p class="muted">아래 코드를 복사해서 평가 링크를 보내 준 사람에게 보내 주세요. 고른 답과 재생 기록만 들어 있습니다.</p>
+      <textarea id="code" readonly aria-label="결과 코드"></textarea>
+      <div style="margin-top:8px"><button type="button" id="btn-copy">코드 복사</button></div>
+      <p class="status" id="copy-status" aria-live="polite"></p>
+    </div>
+    <p class="muted">어떤 방식으로 만든 음성인지는 평가가 모두 끝난 뒤에 알려 드립니다. 다른 사람에게 문항이나 답을 미리 말하지 말아 주세요.</p>
+    <div style="margin-top:32px"><button type="button" id="btn-reset" class="muted">이 기기 기록 지우기 (진행자용)</button></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var D = {{DESIGN}};
+  var STORE = "stage-main-" + D.version;
+  var KO = {happy:"행복", sad:"슬픔", angry:"분노", surprise:"놀람", fear:"두려움", neutral:"중립"};
+  var Q1 = {happy:"어느 쪽이 더 행복하게 들리나요?", sad:"어느 쪽이 더 슬프게 들리나요?", angry:"어느 쪽이 더 화나게 들리나요?",
+            surprise:"어느 쪽이 더 놀란 것처럼 들리나요?", fear:"어느 쪽이 더 두려워하는 것처럼 들리나요?",
+            neutral:"어느 쪽이 더 감정 없이 담담하게 들리나요?"};
+  var Q1N = {happy:"어느 쪽이 더 자연스럽게 행복하게 들리나요?", sad:"어느 쪽이 더 자연스럽게 슬프게 들리나요?", angry:"어느 쪽이 더 자연스럽게 화나게 들리나요?",
+             surprise:"어느 쪽이 더 자연스럽게 놀란 것처럼 들리나요?", fear:"어느 쪽이 더 자연스럽게 두려워하는 것처럼 들리나요?", neutral:"어느 쪽이 더 자연스럽고 담담하게 들리나요?"};
+  var SHORT = {happy:"h", sad:"s", angry:"a", surprise:"u", fear:"f", neutral:"n"};
+
+  function $(id){ return document.getElementById(id); }
+  var SECTIONS = ["s-intro","s-setup","s-note","s-trial","s-pair","s-survey","s-done"];
+  function show(id){ SECTIONS.forEach(function(s){ $(s).classList.toggle("hidden", s !== id); }); window.scrollTo(0,0); }
+  function shuffle(a){ for (var j = a.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[r]; a[r] = t; } return a; }
+  var canStore = (function(){ try { localStorage.setItem(STORE + "-t", "1"); localStorage.removeItem(STORE + "-t"); return true; } catch(e){ return false; } })();
+  function load(){ try { var v = localStorage.getItem(STORE); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+  function save(){ try { localStorage.setItem(STORE, JSON.stringify(st)); } catch(e){} }
+  if (!canStore) $("store-warn").classList.remove("hidden");
+
+  function device(){
+    var u = navigator.userAgent || "", os = /iPhone|iPad|iPod/.test(u) ? "ios" : /Android/.test(u) ? "and" : /Mac/.test(u) ? "mac" : /Win/.test(u) ? "win" : "etc";
+    var br = /KAKAOTALK/i.test(u) ? "kakao" : /NAVER/.test(u) ? "naver" : /SamsungBrowser/.test(u) ? "samsung" : /CriOS|Chrome/.test(u) ? "chrome" : /Firefox|FxiOS/.test(u) ? "firefox" : /Safari/.test(u) ? "safari" : "etc";
+    return os + "-" + br;
+  }
+  function attempts(){ try { var n = (+localStorage.getItem(STORE + "-n") || 0) + 1; localStorage.setItem(STORE + "-n", String(n)); return n; } catch(e){ return 0; } }
+  function pickList(){
+    var m = /^#l([1-4])$/.exec(location.hash || "");
+    return m ? +m[1] - 1 : Math.floor(Math.random() * 4);
+  }
+
+  // 블록 1 순서: 목록을 섞고, 주의 확인 2개를 6번째 이후 무작위 위치에 넣는다
+  // s2: 칸마다 두 버전(지시문·STAGE)을 모두 듣되, 같은 칸의 두 버전은 10문항 이상 떨어뜨린다.
+  // 앞 절반에서 칸마다 한 버전(무작위), 뒤 절반에서 나머지 버전을 듣는다.
+  function makePaired(){
+    var byCell = {};
+    Object.keys(D.paired_cells).forEach(function(n){ (byCell[D.paired_cells[n]] = byCell[D.paired_cells[n]] || []).push(n); });
+    var cells = Object.keys(byCell);
+    for (var t = 0; t < 2000; t++) {
+      var o1 = shuffle(cells.slice()), o2 = shuffle(cells.slice()), first = {}, pos = {}, ok = true;
+      o1.forEach(function(c, i){ first[c] = Math.random() < 0.5 ? 0 : 1; pos[c] = i; });
+      for (var j = 0; j < o2.length && ok; j++) if (o1.length + j - pos[o2[j]] < 10) ok = false;
+      if (ok) return o1.map(function(c){ return byCell[c][first[c]]; }).concat(o2.map(function(c){ return byCell[c][1 - first[c]]; }));
+    }
+    return shuffle(Object.keys(D.paired_cells));
+  }
+  function makeBlock1(list){
+    if (D.b1_items) return shuffle(D.b1_items.slice());
+    if (D.paired_cells) return makePaired();
+    var a = shuffle(D.lists[list].slice());
+    D.attention.forEach(function(x){ var pos = 6 + Math.floor(Math.random() * (a.length - 6)); a.splice(pos, 0, x); });
+    return a;
+  }
+  function makePairs(){
+    return shuffle(D.pairs.map(function(p, i){ return {i: i, swap: Math.random() < 0.5}; }));
+  }
+  function freshState(){
+    var list = pickList();
+    return {v: D.version, nick: ($("nick").value || "").replace(/[|\s]+/g, " ").trim().slice(0, 20),
+            native: SIMPLE ? "" : ($("chk-native").checked ? 1 : 0), start: new Date().toISOString(), list: list, hashList: /^#l[1-4]$/.test(location.hash || "") ? 1 : 0,
+            dev: device(), att: attempts(), eo: shuffle(["h","s","a","u","f","n"]),
+            hp: [], prac: 0, b1: makeBlock1(list), ans: [], pairs: makePairs(), pans: [], survey: null, phase: "setup"};
+  }
+
+  var st = null;
+
+  // ── 공통: 오디오 ──
+  function makeAudio(src, onStart, onEnd){
+    var a = new Audio(src), fired = false, backup = null;
+    a.preload = "auto";
+    function end(how){ if (fired) return; fired = true; onEnd && onEnd(how); }
+    a.addEventListener("ended", function(){ end("e"); });
+    a.addEventListener("timeupdate", function(){
+      if (!backup && !fired && a.duration && isFinite(a.duration) && a.currentTime >= a.duration - 0.25)
+        backup = setTimeout(function(){ backup = null; end("t"); }, 1000);
+    });
+    a.addEventListener("play", function(){ fired = false; if (backup) { clearTimeout(backup); backup = null; } });
+    a.addEventListener("playing", function(){ onStart && onStart(); });
+    return a;
+  }
+  function playFrom(a, statusEl){
+    try { a.currentTime = 0; } catch(e){}
+    var p = a.play();
+    if (p && p.catch) p.catch(function(){ if (statusEl) statusEl.textContent = "재생하지 못했습니다. 한 번 더 눌러 주세요."; });
+  }
+  function setGroup(el, val, enabled){
+    Array.prototype.forEach.call(el.children, function(b){
+      b.setAttribute("aria-pressed", String(b.dataset.v === String(val)));
+      if (enabled !== undefined) b.disabled = !enabled;
+    });
+  }
+
+  // ── 1. 시작 ──
+  var SIMPLE = !!D.simple;
+  if (SIMPLE) {
+    $("row-native").classList.add("hidden"); $("row-hearing").classList.add("hidden"); $("intro-cal").classList.remove("hidden");
+    $("li-time").textContent = (D.b1_items ? (D.pairs.length <= 12 ? "약 5분" : "약 7분") : D.paired_cells ? "약 10분" : "약 7분") + " 걸립니다. 가능하면 이어폰을 끼고 들어 주세요.";
+    $("resume-note").textContent = "확인란에 체크하면 시작할 수 있습니다.";
+  }
+  function updateStart(){ $("btn-start").disabled = !($("chk-consent").checked && (SIMPLE || ($("chk-native").checked && $("chk-hearing").checked))) && !$("btn-new").offsetParent; }
+  ["chk-consent","chk-native","chk-hearing"].forEach(function(id){ $(id).addEventListener("change", updateStart); });
+  $("btn-start").addEventListener("click", function(){
+    var prev = load();
+    st = (prev && prev.v === D.version && prev.phase !== "done") ? prev : freshState();
+    save(); resume();
+  });
+  $("btn-new").addEventListener("click", function(){
+    try { localStorage.removeItem(STORE); } catch(e){}
+    $("btn-new").classList.add("hidden"); $("btn-start").textContent = "시작하기";
+    $("resume-note").textContent = "하던 기록을 지웠습니다. 확인란에 체크한 뒤 시작하기를 눌러 주세요.";
+    ["chk-consent","chk-native","chk-hearing"].forEach(function(id){ $(id).checked = false; });
+    $("btn-start").disabled = true;
+  });
+
+  function resume(){
+    if (st.phase === "setup") { if (!D.headphone_answers.length) { st.phase = D.practice.length ? "practice-note" : "main-note"; save(); return resume(); } return startSetup(); }
+    if (st.phase === "practice-note") return note("연습", "<p>본 평가 전에 연습 문항 2개를 풉니다. 연습은 결과에 들어가지 않으며, 정답은 알려 드리지 않습니다.</p><p>재생이 시작되면 바로 고를 수 있고, 몇 번이든 다시 들을 수 있습니다.</p>", function(){ st.phase = "trial"; save(); startTrial(); });
+    if (st.phase === "main-note") return note(D.pairs.length ? "1부: 감정 고르기" : SIMPLE ? "감정 고르기" : "본 평가 1부: 감정 고르기", "<p>음성 " + st.b1.length + "개를 하나씩 듣고 어떤 감정으로 들리는지 골라 주세요.</p><p>" + (D.pair_q1_natural ? "" : "목소리가 몇 가지 섞여 나옵니다. ") + "어떤 음성은 감정이 약하게 들릴 수 있습니다. 그럴 때도 가장 가깝게 들리는 감정을 골라 주세요.</p>", function(){ st.phase = "trial"; st.mainNoted = 1; save(); startTrial(); });
+    if (st.phase === "trial") return startTrial();
+    if (st.phase === "pair-note" && !st.pairs.length) { st.phase = SIMPLE ? "done" : "survey"; st.end = new Date().toISOString(); save(); return resume(); }
+    if (st.phase === "pair-note") return note("2부: 두 음성 비교", "<p>이번에는 같은 문장을 두 가지로 읽은 음성을 비교합니다. " + st.pairs.length + "쌍입니다.</p><p>A와 B를 모두 듣고, " + (D.pair_q1_natural ? "질문의 감정이 더 자연스럽게 느껴지는 쪽을" : "질문의 감정에 더 가깝게 들리는 쪽을") + " 골라 주세요. 비슷하게 들려도 조금이라도 더 가까운 쪽을 골라 주세요.</p>", function(){ st.phase = "pair"; save(); startPair(); });
+    if (st.phase === "pair") return startPair();
+    if (st.phase === "survey") return show("s-survey");
+    if (st.phase === "done") return finish();
+  }
+  function note(title, html, next){
+    $("note-title").textContent = title; $("note-body").innerHTML = html;
+    $("btn-note").onclick = next; show("s-note");
+  }
+
+  // ── 2. 볼륨·이어폰 확인 ──
+  var cal = null, hpAudio = null, hpHeard = false;
+  $("btn-cal2").addEventListener("click", function(){
+    if (!cal || cal.error) cal = makeAudio("cal.mp3", null);
+    playFrom(cal, $("resume-note"));
+  });
+  $("btn-cal").addEventListener("click", function(){
+    if (!cal || cal.error) cal = makeAudio("cal.mp3", function(){ $("cal-status").textContent = ""; });
+    playFrom(cal, $("cal-status"));
+  });
+  function startSetup(){ show("s-setup"); loadHp(); }
+  function loadHp(){
+    var k = st.hp.length;
+    if (k >= D.headphone_answers.length) { st.phase = "practice-note"; save(); return resume(); }
+    $("hp-prog").textContent = (k + 1) + " / " + D.headphone_answers.length;
+    hpHeard = false; setGroup($("hp-group"), null, false);
+    $("hp-status").textContent = "세 소리를 끝까지 들은 뒤 고를 수 있습니다.";
+    hpAudio = makeAudio("hp/h" + (k + 1) + ".wav", null, function(){ hpHeard = true; setGroup($("hp-group"), null, true); $("hp-status").textContent = "가장 작은 소리를 골라 주세요."; });
+  }
+  $("btn-hp").addEventListener("click", function(){ if (hpAudio) playFrom(hpAudio, $("hp-status")); });
+  Array.prototype.forEach.call($("hp-group").children, function(b){
+    b.addEventListener("click", function(){
+      if (!hpHeard) return;
+      st.hp.push(+b.dataset.v); save(); loadHp();
+    });
+  });
+
+  // ── 4. 감정 고르기(연습, 본 평가 1부) ──
+  var audio = null, preload = null, cur = null, started = false, tStart = 0;
+  function buildEmo(){
+    var g = $("emo-group"); g.textContent = "";
+    var E = {h:"happy", s:"sad", a:"angry", u:"surprise", f:"fear", n:"neutral"};
+    st.eo.forEach(function(c){
+      var e = E[c], b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = KO[e]; b.dataset.v = e; b.setAttribute("aria-pressed","false"); b.disabled = true;
+      b.addEventListener("click", function(){ pickEmo(e); });
+      g.appendChild(b);
+    });
+  }
+  function trialSeq(){ return D.practice.slice(st.prac).concat(st.b1.slice(st.ans.length)); }
+  function startTrial(){
+    var s = trialSeq();
+    if (!s.length) { st.phase = "pair-note"; save(); return resume(); }
+    if (!$("emo-group").children.length) buildEmo();
+    var practice = st.prac < D.practice.length;
+    if (!practice && st.ans.length === 0 && st.phase === "trial" && !st.mainNoted) { st.mainNoted = 1; st.phase = "main-note"; save(); return resume(); }
+    cur = {id: s[0], emo: null, plays: 0, how: "", practice: practice, midPlay: 0, picked: false};
+    started = false;
+    if (audio) { try { audio.pause(); } catch(e){} }
+    audio = (preload && preload._id === cur.id) ? preload : newTrialAudio(cur.id);
+    preload = s[1] ? newTrialAudio(s[1]) : null;
+    var idx = st.ans.length, n = st.b1.length;
+    $("prog-text").textContent = practice ? "연습 " + (st.prac + 1) + " / " + D.practice.length : (idx + 1) + " / " + n;
+    $("prog-fill").style.width = (practice ? 0 : idx / n * 100) + "%";
+    $("play-label").textContent = "음성 듣기";
+    $("play-status").textContent = "음성을 재생하면 바로 고를 수 있습니다.";
+    setGroup($("emo-group"), null, false);
+    $("btn-next").disabled = true;
+    show("s-trial");
+    try { $("btn-play").focus({preventScroll:true}); } catch(e){}
+  }
+  function newTrialAudio(id){
+    var a = makeAudio("a/" + id + ".mp3",
+      function(){ if (cur && cur.id === id) { $("play-status").textContent = "재생 중… 바로 골라도 됩니다."; if (!started) { started = true; tStart = Date.now(); setGroup($("emo-group"), cur.emo, true); } } },
+      function(how){ if (cur && cur.id === id) { if (!cur.how) cur.how = how; $("play-label").textContent = "다시 듣기"; $("play-status").textContent = cur.emo ? "다시 들어도 됩니다." : "답을 골라 주세요. 다시 들어도 됩니다."; } });
+    a._id = id;
+    a.addEventListener("error", function(){ $("play-status").textContent = "음성을 불러오지 못했습니다. 다시 눌러 주세요. 계속 안 되면 새로고침 후 '이어서 하기'를 눌러 주세요."; if (cur && cur.id === id) cur.err = (cur.err || 0) + 1; });
+    return a;
+  }
+  $("btn-play").addEventListener("click", function(){
+    if (!cur) return;
+    if (!audio || audio.error || audio.networkState === 3) audio = newTrialAudio(cur.id);
+    cur.plays++; playFrom(audio, $("play-status"));
+  });
+  function pickEmo(e){
+    if (!cur || !started) return;
+    if (!cur.picked) { cur.picked = true; cur.midPlay = cur.how ? 0 : 1; }
+    cur.emo = e; setGroup($("emo-group"), e, true); $("btn-next").disabled = false;
+  }
+  $("btn-next").addEventListener("click", function(){
+    if (!cur || !cur.emo) return;
+    if (audio) { try { audio.pause(); } catch(e){} }
+    if (cur.practice) st.prac++;
+    else st.ans.push({id: cur.id, r: cur.emo, p: cur.plays, ms: Date.now() - tStart, h: cur.how || "x", m: cur.midPlay, x: cur.err || 0});
+    cur = null; save(); startTrial();
+  });
+
+  // ── 5. 짝 비교 ──
+  var pa = null, pb = null, pc = null, heardA = false, heardB = false;
+  function startPair(){
+    var k = st.pans.length;
+    if (k >= st.pairs.length) { st.phase = SIMPLE ? "done" : "survey"; if (SIMPLE) st.end = new Date().toISOString(); save(); return resume(); }
+    var item = st.pairs[k], p = D.pairs[item.i];
+    var first = item.swap ? p.b : p.a, second = item.swap ? p.a : p.b;
+    pc = {k: k, first: first, second: second, q1: null, q2: null, pa: 0, pb: 0, t0: Date.now()};
+    heardA = heardB = false;
+    [pa, pb].forEach(function(x){ if (x) { try { x.pause(); } catch(e){} } });
+    pa = makeAudio("a/" + first + ".mp3", function(){ heardA = true; enablePair(); });
+    pb = makeAudio("a/" + second + ".mp3", function(){ heardB = true; enablePair(); });
+    $("pair-prog").textContent = (k + 1) + " / " + st.pairs.length;
+    $("pair-fill").style.width = (k / st.pairs.length * 100) + "%";
+    $("q-p1").textContent = D.pair_q1_natural ? Q1N[p.emo] : Q1[p.emo];
+    var noQ2 = D.pair_q2 === false;
+    $("q-p2").classList.toggle("hidden", noQ2); $("p2-group").classList.toggle("hidden", noQ2);
+    if (noQ2) pc.q2 = "x";
+    setGroup($("p1-group"), null, false); setGroup($("p2-group"), null, false);
+    $("btn-pnext").disabled = true;
+    $("pair-status").textContent = "A와 B를 모두 재생하면 고를 수 있습니다.";
+    show("s-pair");
+  }
+  function enablePair(){
+    if (heardA && heardB) { setGroup($("p1-group"), pc.q1, true); setGroup($("p2-group"), pc.q2, true); $("pair-status").textContent = "더 가까운 쪽을 골라 주세요. 비슷해도 조금이라도 더 가까운 쪽을 골라 주세요."; }
+  }
+  $("btn-pa").addEventListener("click", function(){ if (pb) { try { pb.pause(); } catch(e){} } pc.pa++; playFrom(pa, $("pair-status")); });
+  $("btn-pb").addEventListener("click", function(){ if (pa) { try { pa.pause(); } catch(e){} } pc.pb++; playFrom(pb, $("pair-status")); });
+  [["p1-group","q1"],["p2-group","q2"]].forEach(function(g){
+    Array.prototype.forEach.call($(g[0]).children, function(b){
+      b.addEventListener("click", function(){
+        if (!(heardA && heardB)) return;
+        pc[g[1]] = b.dataset.v; setGroup($(g[0]), b.dataset.v, true);
+        $("btn-pnext").disabled = !(pc.q1 && pc.q2);
+      });
+    });
+  });
+  $("btn-pnext").addEventListener("click", function(){
+    if (!pc || !pc.q1 || !pc.q2) return;
+    [pa, pb].forEach(function(x){ if (x) { try { x.pause(); } catch(e){} } });
+    st.pans.push({f: pc.first, s: pc.second, q1: pc.q1, q2: pc.q2, pa: pc.pa, pb: pc.pb, ms: Date.now() - pc.t0});
+    save(); startPair();
+  });
+
+  // ── 6. 설문 ──
+  st = null;
+  var survey = {age: null, major: null, phone: null};
+  [["age-group","age"],["major-group","major"],["phone-group","phone"]].forEach(function(g){
+    Array.prototype.forEach.call($(g[0]).children, function(b){
+      b.addEventListener("click", function(){
+        survey[g[1]] = b.dataset.v; setGroup($(g[0]), b.dataset.v);
+        $("btn-survey").disabled = !(survey.age && survey.major && survey.phone);
+      });
+    });
+  });
+  $("btn-survey").addEventListener("click", function(){
+    st.survey = survey.age + survey.major + survey.phone; st.phase = "done"; st.end = new Date().toISOString(); save(); finish();
+  });
+
+  // ── 7. 결과 코드 ──
+  function b64(str){ var bytes = new TextEncoder().encode(str), s = ""; bytes.forEach(function(b){ s += String.fromCharCode(b); }); return btoa(s); }
+  function finish(){
+    var hpOk = 0; st.hp.forEach(function(v, i){ if (v === D.headphone_answers[i]) hpOk++; });
+    var payload = [st.v, st.nick, st.native, st.start, st.end || "", st.list + 1, st.hashList, st.dev, st.att, st.eo.join(""),
+      st.hp.join("") + "-" + hpOk, st.survey || "",
+      st.ans.map(function(a){ return a.id + SHORT[a.r] + "." + a.p + "." + Math.round(a.ms / 100) + "." + a.h + a.m + a.x; }).join(","),
+      st.pans.map(function(p){ return p.f + p.s + "." + p.q1 + p.q2 + "." + p.pa + "-" + p.pb + "." + Math.round(p.ms / 100); }).join(",")].join("|");
+    $("code").value = "STAGE2-" + b64(payload);
+    show("s-done");
+  }
+  $("btn-copy").addEventListener("click", function(){
+    var ta = $("code"), txt = ta.value, done = false;
+    try { ta.focus(); ta.select(); ta.setSelectionRange(0, 100000); done = document.execCommand("copy"); } catch(e){}
+    if (done) { $("copy-status").textContent = "복사했습니다."; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function(){ $("copy-status").textContent = "복사했습니다."; },
+        function(){ $("copy-status").textContent = "자동 복사가 막혀 있습니다. 코드 칸을 눌러 전체 선택한 뒤 복사해 주세요."; });
+    } else $("copy-status").textContent = "자동 복사가 막혀 있습니다. 코드 칸을 눌러 전체 선택한 뒤 복사해 주세요.";
+  });
+  var resetArmed = false;
+  $("btn-reset").addEventListener("click", function(){
+    if (!resetArmed) { resetArmed = true; $("btn-reset").textContent = "한 번 더 누르면 지워집니다"; return; }
+    try { localStorage.removeItem(STORE); } catch(e){}
+    st = null; resetArmed = false; $("btn-reset").textContent = "이 기기 기록 지우기 (진행자용)";
+    $("btn-start").textContent = "시작하기"; $("btn-new").classList.add("hidden");
+    $("resume-note").textContent = "기록을 지웠습니다."; updateStart(); show("s-intro");
+  });
+
+  // ── 이어하기 / 완료 복원 ──
+  var prev = load();
+  if (prev && prev.v === D.version) {
+    if (prev.phase === "done") { st = prev; finish(); }
+    else {
+      $("resume-note").textContent = "이 기기에 하던 기록이 있습니다(1부 " + prev.ans.length + " / " + prev.b1.length + ", 2부 " + prev.pans.length + " / " + prev.pairs.length + "). 이어서 하거나 새로 할 수 있습니다.";
+      $("btn-start").textContent = "이어서 하기"; $("btn-start").disabled = false;
+      $("btn-new").classList.remove("hidden");
+    }
+  }
+})();
+</script>

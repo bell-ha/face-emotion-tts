@@ -1,0 +1,5 @@
+face_model,voice,judge,face_to_voice,text_to_voice,ceiling_correct_tag,share_of_ceiling
+CNN,Qwen + STAGE 운율,human,0.3231,0.0769,0.5577,0.5793
+CNN,Qwen 학습형 지시,human,0.3270,0.0769,0.5192,0.6299
+HSEmotion,Qwen + STAGE 운율,human,0.3651,0.0769,0.5577,0.6547
+HSEmotion,Qwen 학습형 지시,human,0.3554,0.0769,0.5192,0.6845

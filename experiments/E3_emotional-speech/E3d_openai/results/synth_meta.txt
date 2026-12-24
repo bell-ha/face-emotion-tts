@@ -1,0 +1,4 @@
+finished 2026-12-22T13:29:52
+model_tts=gpt-4o-mini-tts model_rewrite=gpt-4o-mini
+runs=3 sentences=['S01', 'S02', 'S07', 'S08', 'S09', 'S10', 'S11', 'S12']
+voice=shimmer, presets=app/tts/app.py EMOTION_PRESETS

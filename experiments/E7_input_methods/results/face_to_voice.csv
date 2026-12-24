@@ -1,0 +1,15 @@
+face_model,voice,judge,face_to_voice,text_to_voice,ceiling_correct_tag,share_of_ceiling
+CNN,edge-tts D,SER,0.4732,0.0962,0.7564,0.6256
+CNN,OpenAI + STAGE 운율,SER,0.2452,0.0897,0.4167,0.5884
+CNN,OpenAI 지시문,SER,0.1711,0.0962,0.2308,0.7413
+CNN,Qwen 학습형 지시,SER,0.2854,0.1667,0.4551,0.6270
+CNN,Qwen + STAGE 운율,SER,0.2765,0.1314,0.4519,0.6119
+CNN,Qwen 지시 v2,SER,0.3164,0.1474,0.4936,0.6411
+CNN,최종 STAGE(Qwen v2 + 감정별 강도),SER,0.3524,0.1474,0.5897,0.5976
+HSEmotion,edge-tts D,SER,0.5448,0.0962,0.7564,0.7203
+HSEmotion,OpenAI + STAGE 운율,SER,0.3003,0.0897,0.4167,0.7208
+HSEmotion,OpenAI 지시문,SER,0.1897,0.0962,0.2308,0.8222
+HSEmotion,Qwen 학습형 지시,SER,0.3254,0.1667,0.4551,0.7149
+HSEmotion,Qwen + STAGE 운율,SER,0.3476,0.1314,0.4519,0.7691
+HSEmotion,Qwen 지시 v2,SER,0.3614,0.1474,0.4936,0.7322
+HSEmotion,최종 STAGE(Qwen v2 + 감정별 강도),SER,0.4217,0.1474,0.5897,0.7151

@@ -16,7 +16,7 @@ plt.rcParams.update({"font.family": "Arial", "font.size": 8, "axes.labelsize": 8
                      "ytick.labelsize": 7, "legend.fontsize": 7, "axes.titlesize": 8,
                      "savefig.dpi": 300, "axes.linewidth": 0.6})
 FULL, COL = 160 / 25.4, 76 / 25.4
-STY = {"D": dict(color="#C77D2E", ls="--", marker="s", mfc="white", label="D: Preset+DSP"),
+STY = {"D": dict(color="#C77D2E", ls="--", marker="s", mfc="white", label="D: Preset+PSOLA"),
        "DP": dict(color="#2F5D8A", ls="-", marker="o", mfc="#2F5D8A", label="D-psola: Neutral+PSOLA")}
 # 점 라벨 위치(겹침 방지용 오프셋, pt)
 OFF = {"spk_cos": {"D": (-5, -11), "DP": (6, 3)}, "mos": {"D": (6, 3), "DP": (-6, -11)}}

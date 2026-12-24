@@ -58,17 +58,23 @@ for a, b in [(b1, b2), (b2, b3), (b3, b4)]:
 XR, WR = 5.76, 0.94
 b5 = box(XR, Y1, WR, h1, "Event buffer\n(labels and\nprob. summaries)", C_SRV)
 arrow(b4[2], Y1, b5[0], Y1)
-label((b4[2] + b5[0]) / 2, Y1 + h1 / 2 + 0.16, "HTTP POST\n/set_emotion(_probs)", fs=FS_S)
+label((b4[2] + b5[0]) / 2, Y1 + 0.17, "stabilized\nlabels\n(display)", fs=FS_S - 0.5, bg=False)
+# 원시 확률 요약은 안정화를 거치지 않고 서버로 간다(문장 태깅용)
+yb = Y1 + h1 / 2 + 0.2
+xs, xe = b3[0] + (b3[2] - b3[0]) * 0.5, b5[0] + 0.25
+ax.plot([xs, xs, xe], [Y1 + h1 / 2, yb, yb], color=EDGE, lw=0.9, solid_capstyle="butt")
+arrow(xe, yb, xe, Y1 + h1 / 2)
+label((xs + xe) / 2, yb + 0.1, "raw frame probabilities, 0.2 s averages (for tagging, not stabilized)", fs=FS_S)
 b6 = box(XR, Y2, WR, 0.54, "Sentence-level tag\n(probability mass,\nneutral-weighted)", C_SRV)
 arrow(XR, b5[1], XR, b6[3])
-label(XR - WR / 2 - 0.06, (b5[1] + b6[3]) / 2, "span of the sentence being typed\n(since, until) at . ! ?", ha="right", fs=FS_S)
+label(XR - WR / 2 - 0.06, (b5[1] + b6[3]) / 2, "span of the sentence being typed\n(start, end) at . ! ?", ha="right", fs=FS_S)
 b7 = box(XR, Y3, WR, 0.66, "Web editor\nemotion tag\n<Happy> inserted", C_WEB, bold_first=True)
 arrow(XR, b6[1], XR, b7[3])
-label(XR - WR / 2 - 0.06, (b6[1] + b7[3]) / 2, "POST /emotion/resolve_one → tag", ha="right", fs=FS_S)
+label(XR - WR / 2 - 0.06, (b6[1] + b7[3]) / 2, "tag request at sentence end", ha="right", fs=FS_S)
 
 # ── 아랫줄 (오른쪽 → 왼쪽): 합성
 h3 = 0.80
-b8 = box(4.78, Y3, 0.62, h3, "POST /tts\nper-sentence\nsynthesis", C_SRV)
+b8 = box(4.78, Y3, 0.62, h3, "Per-sentence\nsynthesis\n(parallel,\ncached)", C_SRV)
 arrow(b7[0], Y3, b8[2], Y3)
 # TTS backend: 바깥 상자 + 두 선택지(점선 = 외부 온라인 서비스)
 bx, bw = 3.68, 1.18
@@ -78,7 +84,7 @@ box(bx, Y3 + 0.08, bw - 0.12, 0.22, "OpenAI gpt-4o-mini-tts\n+ instructions", "w
 ax.text(bx, Y3 - 0.09, "or", ha="center", va="center", fontsize=6, style="italic")
 box(bx, Y3 - 0.26, bw - 0.12, 0.22, "edge-tts\n+ prosody preset", "white", ls=(0, (3, 1.5)), fs=6)
 arrow(b8[0], Y3, outer[2], Y3)
-b10 = box(2.39, Y3, 1.0, h3, "PSOLA prosody\npost-processing:\nF0 mean, range,\ncontour, tempo,\nintensity (scaled by k)", C_SRV)
+b10 = box(2.39, Y3, 1.0, h3, "PSOLA prosody\npost-processing\n(edge-tts path):\nF0, contour, tempo,\nintensity (scaled by k)", C_SRV)
 arrow(outer[0], Y3, b10[2], Y3)
 b11 = box(1.36, Y3, 0.66, h3, "Merged\naudio\n(0.25 s\npauses)", C_SRV)
 arrow(b10[0], Y3, b11[2], Y3)
