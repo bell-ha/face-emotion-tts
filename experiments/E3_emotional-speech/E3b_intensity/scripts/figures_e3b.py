@@ -16,8 +16,8 @@ plt.rcParams.update({"font.family": "Arial", "font.size": 8, "axes.labelsize": 8
                      "ytick.labelsize": 7, "legend.fontsize": 7, "axes.titlesize": 8,
                      "savefig.dpi": 300, "axes.linewidth": 0.6})
 FULL, COL = 160 / 25.4, 76 / 25.4
-STY = {"D": dict(color="#C77D2E", ls="--", marker="s", mfc="white", label="D: Preset+PSOLA"),
-       "DP": dict(color="#2F5D8A", ls="-", marker="o", mfc="#2F5D8A", label="D-psola: Neutral+PSOLA")}
+STY = {"D": dict(color="black", ls="--", marker="s", mfc="white", label="SSML+PSOLA (D)"),
+       "DP": dict(color="0.35", ls="-", marker="o", mfc="0.35", label="Voice-preserving (D-psola)")}
 # 점 라벨 위치(겹침 방지용 오프셋, pt)
 OFF = {"spk_cos": {"D": (-5, -11), "DP": (6, 3)}, "mos": {"D": (6, 3), "DP": (-6, -11)}}
 OVR = {("spk_cos", "D", 1.0): (-6, -9), ("spk_cos", "D", 0.75): (7, 3), ("spk_cos", "D", 0.25): (-6, -8),
@@ -56,19 +56,15 @@ def main():
                             ha="center" if o[0] == 0 else ("left" if o[0] > 0 else "right"),
                             color=STY[v]["color"],
                             bbox=dict(boxstyle="square,pad=0.05", fc="white", ec="none", alpha=0.85))
-        if op is not None:
-            r = t[(t.variant == op["variant"]) & (t.k == op["k"])].iloc[0]
-            ax.scatter([r[x]], [r.acc9 * 100], s=110, facecolors="none", edgecolors="black", lw=1.0,
-                       zorder=5, label="Recommended (dev rule)")
         ax.axhline(100 / 6, color="black", lw=0.6, ls=":", label="Chance (1/6)")
         ax.set_xlabel(xlab)
-    axes[0].set_ylabel("SER accuracy (%)")
+    axes[0].set_ylabel("SER recognition rate (%)")
     axes[0].set_title("(a)", loc="left")
     axes[1].set_title("(b)", loc="left")
     axes[0].set_ylim(0, 100)
     axes[0].set_xlim(0.14, 1.02)
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.04))
+    fig.legend(h, l, loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.04))
     fig.tight_layout(rect=(0, 0.07, 1, 1))
     save(fig, "fig_e3b_tradeoff")
 

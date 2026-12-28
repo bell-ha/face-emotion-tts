@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="453.6pt" height="252pt" viewBox="0 0 453.6 252" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="453.6pt" height="218.88pt" viewBox="0 0 453.6 218.88" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-22T11:45:12.013526</dc:date>
+    <dc:date>2026-12-28T15:25:53.021958</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,8 +21,8 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 252 
-L 453.6 252 
+   <path d="M 0 218.88 
+L 453.6 218.88 
 L 453.6 0 
 L 0 0 
 z
@@ -30,539 +30,604 @@ z
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 95.04 85.68 
-L 128.16 85.68 
-Q 132.48 85.68 132.48 81.36 
-L 132.48 45.36 
-Q 132.48 41.04 128.16 41.04 
-L 95.04 41.04 
-Q 90.72 41.04 90.72 45.36 
-L 90.72 81.36 
-Q 90.72 85.68 95.04 85.68 
+    <path d="M 77.76 77.76 
+L 334.08 77.76 
+Q 339.84 77.76 339.84 72 
+L 339.84 28.08 
+Q 339.84 22.32 334.08 22.32 
+L 77.76 22.32 
+Q 72 22.32 72 28.08 
+L 72 72 
+Q 72 77.76 77.76 77.76 
 z
-" clip-path="url(#pb5d5abd64d)" style="fill: #cddbea; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #f4f4f4; stroke-dasharray: 3.2,1.6; stroke-dashoffset: 0; stroke: #8a8a8a; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
-    <path d="M 143.28 85.68 
-L 196.56 85.68 
-Q 200.88 85.68 200.88 81.36 
-L 200.88 45.36 
-Q 200.88 41.04 196.56 41.04 
-L 143.28 41.04 
-Q 138.96 41.04 138.96 45.36 
-L 138.96 81.36 
-Q 138.96 85.68 143.28 85.68 
+    <path d="M 371.52 204.48 
+L 440.64 204.48 
+Q 446.4 204.48 446.4 198.72 
+L 446.4 28.08 
+Q 446.4 22.32 440.64 22.32 
+L 371.52 22.32 
+Q 365.76 22.32 365.76 28.08 
+L 365.76 198.72 
+Q 365.76 204.48 371.52 204.48 
 z
-" clip-path="url(#pb5d5abd64d)" style="fill: #cddbea; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #f4f4f4; stroke-dasharray: 3.2,1.6; stroke-dashoffset: 0; stroke: #8a8a8a; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
-    <path d="M 211.68 85.68 
-L 266.4 85.68 
-Q 270.72 85.68 270.72 81.36 
-L 270.72 45.36 
-Q 270.72 41.04 266.4 41.04 
-L 211.68 41.04 
-Q 207.36 41.04 207.36 45.36 
-L 207.36 81.36 
-Q 207.36 85.68 211.68 85.68 
+    <path d="M 66.24 204.48 
+L 354.24 204.48 
+Q 360 204.48 360 198.72 
+L 360 116.64 
+Q 360 110.88 354.24 110.88 
+L 66.24 110.88 
+Q 60.48 110.88 60.48 116.64 
+L 60.48 198.72 
+Q 60.48 204.48 66.24 204.48 
 z
-" clip-path="url(#pb5d5abd64d)" style="fill: #cddbea; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #f4f4f4; stroke-dasharray: 3.2,1.6; stroke-dashoffset: 0; stroke: #8a8a8a; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
-    <path d="M 281.52 85.68 
-L 339.12 85.68 
-Q 343.44 85.68 343.44 81.36 
-L 343.44 45.36 
-Q 343.44 41.04 339.12 41.04 
-L 281.52 41.04 
-Q 277.2 41.04 277.2 45.36 
-L 277.2 81.36 
-Q 277.2 85.68 281.52 85.68 
+    <path d="M 83.52 70.56 
+L 120.96 70.56 
+Q 124.56 70.56 124.56 66.96 
+L 124.56 42.48 
+Q 124.56 38.88 120.96 38.88 
+L 83.52 38.88 
+Q 79.92 38.88 79.92 42.48 
+L 79.92 66.96 
+Q 79.92 70.56 83.52 70.56 
 z
-" clip-path="url(#pb5d5abd64d)" style="fill: #cddbea; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #cddbea; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
-    <path d="M 385.2 85.68 
-L 444.24 85.68 
-Q 448.56 85.68 448.56 81.36 
-L 448.56 45.36 
-Q 448.56 41.04 444.24 41.04 
-L 385.2 41.04 
-Q 380.88 41.04 380.88 45.36 
-L 380.88 81.36 
-Q 380.88 85.68 385.2 85.68 
+    <path d="M 138.24 70.56 
+L 188.64 70.56 
+Q 192.24 70.56 192.24 66.96 
+L 192.24 42.48 
+Q 192.24 38.88 188.64 38.88 
+L 138.24 38.88 
+Q 134.64 38.88 134.64 42.48 
+L 134.64 66.96 
+Q 134.64 70.56 138.24 70.56 
 z
-" clip-path="url(#pb5d5abd64d)" style="fill: #f6efe3; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #cddbea; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
-    <path d="M 385.2 145.44 
-L 444.24 145.44 
-Q 448.56 145.44 448.56 141.12 
-L 448.56 110.88 
-Q 448.56 106.56 444.24 106.56 
-L 385.2 106.56 
-Q 380.88 106.56 380.88 110.88 
-L 380.88 141.12 
-Q 380.88 145.44 385.2 145.44 
+    <path d="M 203.04 70.56 
+L 257.76 70.56 
+Q 261.36 70.56 261.36 66.96 
+L 261.36 42.48 
+Q 261.36 38.88 257.76 38.88 
+L 203.04 38.88 
+Q 199.44 38.88 199.44 42.48 
+L 199.44 66.96 
+Q 199.44 70.56 203.04 70.56 
 z
-" clip-path="url(#pb5d5abd64d)" style="fill: #f6efe3; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #cddbea; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
-    <path d="M 385.2 216.72 
-L 444.24 216.72 
-Q 448.56 216.72 448.56 212.4 
-L 448.56 173.52 
-Q 448.56 169.2 444.24 169.2 
-L 385.2 169.2 
-Q 380.88 169.2 380.88 173.52 
-L 380.88 212.4 
-Q 380.88 216.72 385.2 216.72 
+    <path d="M 273.6 70.56 
+L 328.32 70.56 
+Q 331.92 70.56 331.92 66.96 
+L 331.92 42.48 
+Q 331.92 38.88 328.32 38.88 
+L 273.6 38.88 
+Q 270 38.88 270 42.48 
+L 270 66.96 
+Q 270 70.56 273.6 70.56 
 z
-" clip-path="url(#pb5d5abd64d)" style="fill: #b9d9c3; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #cddbea; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
-    <path d="M 326.16 221.76 
-L 362.16 221.76 
-Q 366.48 221.76 366.48 217.44 
-L 366.48 168.48 
-Q 366.48 164.16 362.16 164.16 
-L 326.16 164.16 
-Q 321.84 164.16 321.84 168.48 
-L 321.84 217.44 
-Q 321.84 221.76 326.16 221.76 
+    <path d="M 372.96 70.56 
+L 436.32 70.56 
+Q 439.92 70.56 439.92 66.96 
+L 439.92 42.48 
+Q 439.92 38.88 436.32 38.88 
+L 372.96 38.88 
+Q 369.36 38.88 369.36 42.48 
+L 369.36 66.96 
+Q 369.36 70.56 372.96 70.56 
 z
-" clip-path="url(#pb5d5abd64d)" style="fill: #f6efe3; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #f6efe3; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
-    <path d="M 226.8 221.76 
-L 303.12 221.76 
-Q 307.44 221.76 307.44 217.44 
-L 307.44 168.48 
-Q 307.44 164.16 303.12 164.16 
-L 226.8 164.16 
-Q 222.48 164.16 222.48 168.48 
-L 222.48 217.44 
-Q 222.48 221.76 226.8 221.76 
+    <path d="M 372.96 115.2 
+L 436.32 115.2 
+Q 439.92 115.2 439.92 111.6 
+L 439.92 90 
+Q 439.92 86.4 436.32 86.4 
+L 372.96 86.4 
+Q 369.36 86.4 369.36 90 
+L 369.36 111.6 
+Q 369.36 115.2 372.96 115.2 
 z
-" clip-path="url(#pb5d5abd64d)" style="fill: #f6efe3; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #f6efe3; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
-    <path d="M 231.12 195.12 
-L 298.8 195.12 
-Q 303.12 195.12 303.12 190.8 
-L 303.12 183.6 
-Q 303.12 179.28 298.8 179.28 
-L 231.12 179.28 
-Q 226.8 179.28 226.8 183.6 
-L 226.8 190.8 
-Q 226.8 195.12 231.12 195.12 
+    <path d="M 372.96 184.32 
+L 436.32 184.32 
+Q 439.92 184.32 439.92 180.72 
+L 439.92 144.72 
+Q 439.92 141.12 436.32 141.12 
+L 372.96 141.12 
+Q 369.36 141.12 369.36 144.72 
+L 369.36 180.72 
+Q 369.36 184.32 372.96 184.32 
 z
-" clip-path="url(#pb5d5abd64d)" style="fill: #ffffff; stroke-dasharray: 2.1,1.05; stroke-dashoffset: 0; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #b9d9c3; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_12">
-    <path d="M 231.12 219.6 
-L 298.8 219.6 
-Q 303.12 219.6 303.12 215.28 
-L 303.12 208.08 
-Q 303.12 203.76 298.8 203.76 
-L 231.12 203.76 
-Q 226.8 203.76 226.8 208.08 
-L 226.8 215.28 
-Q 226.8 219.6 231.12 219.6 
+    <path d="M 255.6 154.8 
+L 337.68 154.8 
+Q 341.28 154.8 341.28 151.2 
+L 341.28 133.92 
+Q 341.28 130.32 337.68 130.32 
+L 255.6 130.32 
+Q 252 130.32 252 133.92 
+L 252 151.2 
+Q 252 154.8 255.6 154.8 
 z
-" clip-path="url(#pb5d5abd64d)" style="fill: #ffffff; stroke-dasharray: 2.1,1.05; stroke-dashoffset: 0; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #ffffff; stroke-dasharray: 2.1,1.05; stroke-dashoffset: 0; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_13">
-    <path d="M 140.4 221.76 
-L 203.76 221.76 
-Q 208.08 221.76 208.08 217.44 
-L 208.08 168.48 
-Q 208.08 164.16 203.76 164.16 
-L 140.4 164.16 
-Q 136.08 164.16 136.08 168.48 
-L 136.08 217.44 
-Q 136.08 221.76 140.4 221.76 
+    <path d="M 165.96 154.8 
+L 234.36 154.8 
+Q 237.96 154.8 237.96 151.2 
+L 237.96 133.92 
+Q 237.96 130.32 234.36 130.32 
+L 165.96 130.32 
+Q 162.36 130.32 162.36 133.92 
+L 162.36 151.2 
+Q 162.36 154.8 165.96 154.8 
 z
-" clip-path="url(#pb5d5abd64d)" style="fill: #f6efe3; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #f6efe3; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_14">
-    <path d="M 78.48 221.76 
-L 117.36 221.76 
-Q 121.68 221.76 121.68 217.44 
-L 121.68 168.48 
-Q 121.68 164.16 117.36 164.16 
-L 78.48 164.16 
-Q 74.16 164.16 74.16 168.48 
-L 74.16 217.44 
-Q 74.16 221.76 78.48 221.76 
+    <path d="M 82.08 154.8 
+L 128.16 154.8 
+Q 131.76 154.8 131.76 151.2 
+L 131.76 133.92 
+Q 131.76 130.32 128.16 130.32 
+L 82.08 130.32 
+Q 78.48 130.32 78.48 133.92 
+L 78.48 151.2 
+Q 78.48 154.8 82.08 154.8 
 z
-" clip-path="url(#pb5d5abd64d)" style="fill: #f6efe3; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #f6efe3; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_15">
-    <path d="M 32.4 123.84 
-C 34.309462 123.84 36.140975 123.081363 37.491169 121.731169 
-C 38.841363 120.380975 39.6 118.549462 39.6 116.64 
-C 39.6 114.730538 38.841363 112.899025 37.491169 111.548831 
-C 36.140975 110.198637 34.309462 109.44 32.4 109.44 
-C 30.490538 109.44 28.659025 110.198637 27.308831 111.548831 
-C 25.958637 112.899025 25.2 114.730538 25.2 116.64 
-C 25.2 118.549462 25.958637 120.380975 27.308831 121.731169 
-C 28.659025 123.081363 30.490538 123.84 32.4 123.84 
+    <path d="M 255.6 195.12 
+L 337.68 195.12 
+Q 341.28 195.12 341.28 191.52 
+L 341.28 174.24 
+Q 341.28 170.64 337.68 170.64 
+L 255.6 170.64 
+Q 252 170.64 252 174.24 
+L 252 191.52 
+Q 252 195.12 255.6 195.12 
 z
-" clip-path="url(#pb5d5abd64d)" style="fill: #666666"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #ffffff; stroke-dasharray: 0.7,0.84; stroke-dashoffset: 0; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_16">
-    <path d="M 28.08 144 
-L 36.72 144 
-Q 44.64 144 44.64 136.08 
-L 44.64 134.64 
-Q 44.64 126.72 36.72 126.72 
-L 28.08 126.72 
-Q 20.16 126.72 20.16 134.64 
-L 20.16 136.08 
-Q 20.16 144 28.08 144 
+    <path d="M 165.96 195.12 
+L 234.36 195.12 
+Q 237.96 195.12 237.96 191.52 
+L 237.96 174.24 
+Q 237.96 170.64 234.36 170.64 
+L 165.96 170.64 
+Q 162.36 170.64 162.36 174.24 
+L 162.36 191.52 
+Q 162.36 195.12 165.96 195.12 
 z
-" clip-path="url(#pb5d5abd64d)" style="fill: #666666"/>
-   </g>
-   <g id="line2d_1">
-    <path d="M 239.04 41.04 
-L 239.04 26.64 
-L 398.88 26.64 
-" clip-path="url(#pb5d5abd64d)" style="fill: none; stroke: #333333; stroke-width: 0.9"/>
-   </g>
-   <g id="line2d_2">
-    <path d="M 14.4 142.56 
-L 14.4 239.76 
-L 414.72 239.76 
-" clip-path="url(#pb5d5abd64d)" style="fill: none; stroke: #333333; stroke-width: 0.9"/>
-   </g>
-   <g id="line2d_3">
-    <path d="M 14.4 142.56 
-L 28.8 142.56 
-" clip-path="url(#pb5d5abd64d)" style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linecap: square"/>
-   </g>
-   <g id="text_1">
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(97.855391 62.046851)">Webcam</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(91.372187 68.948618)">(or video file)</text>
-   </g>
-   <g id="text_2">
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(153.383047 61.392241)">MediaPipe</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(148.128672 69.644243)">face detection</text>
-   </g>
-   <g id="text_3">
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(216.871328 58.310498)">CNN classifier</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(221.923906 65.17125)">(FER2013)</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(217.254687 73.419971)">or HSEmotion</text>
-   </g>
-   <g id="text_4">
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(295.92625 53.837505)">Temporal</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(292.033047 62.046851)">stabilization</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(282.019766 68.948618)">(EMA + hysteresis</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(291.744297 76.503354)">+ hold-time)</text>
+" clip-path="url(#p0ca45ddf17)" style="fill: #f6efe3; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_17">
-    <path d="M 132.48 63.36 
-Q 135.72 63.36 137.976067 63.36 
-" style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-    <path d="M 135.526067 62.1 
-L 137.976067 63.36 
-L 135.526067 64.62 
+    <path d="M 82.08 195.12 
+L 128.16 195.12 
+Q 131.76 195.12 131.76 191.52 
+L 131.76 174.24 
+Q 131.76 170.64 128.16 170.64 
+L 82.08 170.64 
+Q 78.48 170.64 78.48 174.24 
+L 78.48 191.52 
+Q 78.48 195.12 82.08 195.12 
 z
-" style="fill: #333333; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #f6efe3; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_18">
-    <path d="M 200.88 63.36 
-Q 204.12 63.36 206.376067 63.36 
-" style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-    <path d="M 203.926067 62.1 
-L 206.376067 63.36 
-L 203.926067 64.62 
+    <path d="M 30.24 86.76 
+C 31.863043 86.76 33.419829 86.115158 34.567494 84.967494 
+C 35.715158 83.819829 36.36 82.263043 36.36 80.64 
+C 36.36 79.016957 35.715158 77.460171 34.567494 76.312506 
+C 33.419829 75.164842 31.863043 74.52 30.24 74.52 
+C 28.616957 74.52 27.060171 75.164842 25.912506 76.312506 
+C 24.764842 77.460171 24.12 79.016957 24.12 80.64 
+C 24.12 82.263043 24.764842 83.819829 25.912506 84.967494 
+C 27.060171 86.115158 28.616957 86.76 30.24 86.76 
 z
-" style="fill: #333333; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #666666"/>
    </g>
    <g id="patch_19">
-    <path d="M 270.72 63.36 
-Q 273.96 63.36 276.216067 63.36 
-" style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-    <path d="M 273.766067 62.1 
-L 276.216067 63.36 
-L 273.766067 64.62 
+    <path d="M 25.92 103.68 
+L 34.56 103.68 
+Q 41.04 103.68 41.04 97.2 
+L 41.04 95.76 
+Q 41.04 89.28 34.56 89.28 
+L 25.92 89.28 
+Q 19.44 89.28 19.44 95.76 
+L 19.44 97.2 
+Q 19.44 103.68 25.92 103.68 
 z
-" style="fill: #333333; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
+" clip-path="url(#p0ca45ddf17)" style="fill: #666666"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Arial'; text-anchor: start; fill: #555555" x="73.44" y="19.448813" transform="rotate(-0 73.44 19.448813)">Stage 1  Expression recognition</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Arial'; text-anchor: end; fill: #555555" x="446.4" y="19.448813" transform="rotate(-0 446.4 19.448813)">Stage 2  Tagging &amp; editing</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Arial'; text-anchor: start; fill: #555555" x="61.92" y="108.008813" transform="rotate(-0 61.92 108.008813)">Stage 3  Voicing</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 230.4 38.88 
+L 230.4 28.8 
+L 387.36 28.8 
+" clip-path="url(#p0ca45ddf17)" style="fill: none; stroke: #333333; stroke-width: 1.1"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 369.36 162.72 
+L 357.84 162.72 
+" clip-path="url(#p0ca45ddf17)" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 357.84 182.88 
+L 357.84 142.56 
+" clip-path="url(#p0ca45ddf17)" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 12.96 100.08 
+L 12.96 211.68 
+L 404.64 211.68 
+" clip-path="url(#p0ca45ddf17)" style="fill: none; stroke: #333333; stroke-width: 1.1"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 12.96 100.08 
+L 25.92 100.08 
+" clip-path="url(#p0ca45ddf17)" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: middle" x="102.24" y="57.360234" transform="rotate(-0 102.24 57.360234)">Webcam</text>
    </g>
    <g id="text_5">
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(395.912422 58.312139)">Event buffer</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(397.598984 65.17125)">(labels and</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(387.492734 72.725986)">prob. summaries)</text>
-   </g>
-   <g id="patch_20">
-    <path d="M 343.44 63.36 
-Q 362.16 63.36 379.896067 63.36 
-" style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-    <path d="M 377.446067 62.1 
-L 379.896067 63.36 
-L 377.446067 64.62 
-z
-" style="fill: #333333; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
+    <text style="font-size: 7.5px; font-family: 'Arial'" transform="translate(145.721836 52.611687)">MediaPipe</text>
+    <text style="font-size: 7.5px; font-family: 'Arial'" transform="translate(140.092148 61.453118)">face detection</text>
    </g>
    <g id="text_6">
-    <text style="font-style: italic; font-size: 6px; font-family: 'Arial'; fill: #222222" transform="translate(349.65375 47.057578)">stabilized</text>
-    <text style="font-style: italic; font-size: 6px; font-family: 'Arial'; fill: #222222" transform="translate(354.322031 53.232188)">labels</text>
-    <text style="font-style: italic; font-size: 6px; font-family: 'Arial'; fill: #222222" transform="translate(350.824219 58.847109)">(display)</text>
-   </g>
-   <g id="patch_21">
-    <path d="M 398.88 26.64 
-Q 398.88 33.84 398.88 40.056067 
-" style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-    <path d="M 400.14 37.606067 
-L 398.88 40.056067 
-L 397.62 37.606067 
-z
-" style="fill: #333333; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
+    <text style="font-size: 7.5px; font-family: 'Arial'" transform="translate(202.894922 52.613445)">CNN (FER2013)</text>
+    <text style="font-size: 7.5px; font-family: 'Arial'" transform="translate(207.058594 61.45136)">or HSEmotion</text>
    </g>
    <g id="text_7">
-    <g id="patch_22">
-     <path d="M 223.362266 23.36958 
-L 414.557734 23.36958 
-L 414.557734 15.51042 
-L 223.362266 15.51042 
+    <text style="font-size: 7.5px; font-family: 'Arial'" transform="translate(280.740469 53.357)">Stabilization</text>
+    <text style="font-size: 7.5px; font-family: 'Arial'" transform="translate(278.86957 60.707805)">(display only)</text>
+   </g>
+   <g id="patch_20">
+    <path d="M 124.56 54.72 
+Q 129.6 54.72 133.437415 54.72 
+" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 130.987415 53.46 
+L 133.437415 54.72 
+L 130.987415 55.98 
 z
-" style="fill: #ffffff"/>
-    </g>
-    <text style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; text-anchor: middle; fill: #222222" x="318.96" y="21.121875" transform="rotate(-0 318.96 21.121875)">raw frame probabilities, 0.2 s averages (for tagging, not stabilized)</text>
+" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 192.24 54.72 
+Q 195.84 54.72 198.237415 54.72 
+" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 195.787415 53.46 
+L 198.237415 54.72 
+L 195.787415 55.98 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 261.36 54.72 
+Q 265.68 54.72 268.797415 54.72 
+" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 266.347415 53.46 
+L 268.797415 54.72 
+L 266.347415 55.98 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="text_8">
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(385.730703 120.256514)">Sentence-level tag</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(387.295859 127.81125)">(probability mass,</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(387.679219 135.365986)">neutral-weighted)</text>
+    <text style="font-size: 7.5px; font-family: 'Arial'; text-anchor: middle" x="404.64" y="57.405937" transform="rotate(-0 404.64 57.405937)">Event buffer</text>
    </g>
    <g id="patch_23">
-    <path d="M 414.72 85.68 
-Q 414.72 96.12 414.72 105.576067 
-" style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-    <path d="M 415.98 103.126067 
-L 414.72 105.576067 
-L 413.46 103.126067 
+    <path d="M 331.92 54.72 
+Q 350.64 54.72 368.157415 54.72 
+" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 365.707415 53.46 
+L 368.157415 54.72 
+L 365.707415 55.98 
 z
-" style="fill: #333333; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
+" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 387.36 28.8 
+Q 387.36 33.84 387.36 37.677415 
+" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 388.62 35.227415 
+L 387.36 37.677415 
+L 386.1 35.227415 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="text_9">
-    <g id="patch_24">
-     <path d="M 280.215781 103.39416 
-L 377.145 103.39416 
-L 377.145 88.84584 
-L 280.215781 88.84584 
+    <g id="patch_25">
+     <path d="M 238.414062 33.031855 
+L 379.345937 33.031855 
+L 379.345937 24.568145 
+L 238.414062 24.568145 
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222" transform="translate(280.800781 94.457295)">span of the sentence being typed</text>
-    <text style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222" transform="translate(325.265859 101.146455)">(start, end) at . ! ?</text>
+    <text style="font-style: italic; font-size: 7px; font-family: 'Arial'; text-anchor: middle; fill: #222222" x="308.88" y="30.61125" transform="rotate(-0 308.88 30.61125)">frame probabilities (not stabilized) for tagging</text>
    </g>
    <g id="text_10">
-    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial'; text-anchor: middle" x="414.72" y="179.336191" transform="rotate(-0 414.72 179.336191)">Web editor</text>
+    <text style="font-size: 7.5px; font-family: 'Arial'" transform="translate(382.540781 98.693445)">Sentence tag</text>
+    <text style="font-size: 7.5px; font-family: 'Arial'" transform="translate(375.050156 106.787805)">(probability mass)</text>
+   </g>
+   <g id="patch_26">
+    <path d="M 404.64 70.56 
+Q 404.64 78.48 404.64 85.197415 
+" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 405.9 82.747415 
+L 404.64 85.197415 
+L 403.38 82.747415 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="text_11">
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(396.431953 195.991226)">emotion tag</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(387.091875 203.545962)">&lt;Happy&gt; inserted</text>
-   </g>
-   <g id="patch_25">
-    <path d="M 414.72 145.44 
-Q 414.72 157.32 414.72 168.216067 
-" style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-    <path d="M 415.98 165.766067 
-L 414.72 168.216067 
-L 413.46 165.766067 
+    <g id="patch_27">
+     <path d="M 298.20125 82.711855 
+L 366.39 82.711855 
+L 366.39 74.248145 
+L 298.20125 74.248145 
 z
-" style="fill: #333333; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-style: italic; font-size: 7px; font-family: 'Arial'; text-anchor: end; fill: #222222" x="365.76" y="80.332266" transform="rotate(-0 365.76 80.332266)">sentence span at . ! ?</text>
    </g>
    <g id="text_12">
-    <g id="patch_26">
-     <path d="M 295.395312 161.24958 
-L 377.145 161.24958 
-L 377.145 153.39042 
-L 295.395312 153.39042 
-z
-" style="fill: #ffffff"/>
-    </g>
-    <text style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; text-anchor: end; fill: #222222" x="376.56" y="158.971914" transform="rotate(-0 376.56 158.971914)">tag request at sentence end</text>
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Arial'; text-anchor: middle" x="404.64" y="150.180205" transform="rotate(-0 404.64 150.180205)">Web editor</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(323.344297 184.092114)">Per-sentence</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(329.571016 190.951226)">synthesis</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(330.738594 198.548618)">(parallel,</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(331.709297 206.103354)">cached)</text>
-   </g>
-   <g id="patch_27">
-    <path d="M 380.88 192.96 
-Q 373.68 192.96 367.463933 192.96 
-" style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-    <path d="M 369.913933 194.22 
-L 367.463933 192.96 
-L 369.913933 191.7 
-z
-" style="fill: #333333; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-   </g>
-   <g id="text_14">
-    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial'; text-anchor: middle" x="264.96" y="173.576191" transform="rotate(-0 264.96 173.576191)">TTS backend</text>
-   </g>
-   <g id="text_15">
-    <text style="font-size: 6px; font-family: 'Arial'" transform="translate(234.783281 185.516631)">OpenAI gpt-4o-mini-tts</text>
-    <text style="font-size: 6px; font-family: 'Arial'" transform="translate(247.202344 192.549932)">+ instructions</text>
-   </g>
-   <g id="text_16">
-    <text style="font-style: italic; font-size: 6px; font-family: 'Arial'; text-anchor: middle" x="264.96" y="201.001523" transform="rotate(-0 264.96 201.001523)">or</text>
-   </g>
-   <g id="text_17">
-    <text style="font-size: 6px; font-family: 'Arial'" transform="translate(254.121094 209.958193)">edge-tts</text>
-    <text style="font-size: 6px; font-family: 'Arial'" transform="translate(242.531719 216.433682)">+ prosody preset</text>
+    <text style="font-size: 7.5px; font-family: 'Arial'" transform="translate(383.165977 164.887742)">&lt;Happy&gt; tag</text>
+    <text style="font-size: 7.5px; font-family: 'Arial'" transform="translate(389.007773 173.027805)">(editable)</text>
    </g>
    <g id="patch_28">
-    <path d="M 321.84 192.96 
-Q 314.64 192.96 308.423933 192.96 
-" style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-    <path d="M 310.873933 194.22 
-L 308.423933 192.96 
-L 310.873933 191.7 
+    <path d="M 404.64 115.2 
+Q 404.64 128.16 404.64 139.917415 
+" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 405.9 137.467415 
+L 404.64 139.917415 
+L 403.38 137.467415 
 z
-" style="fill: #333333; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
+" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
-   <g id="text_18">
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(147.1775 179.663965)">PSOLA prosody</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(147.374922 187.173857)">post-processing</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(148.347812 194.77125)">(edge-tts path):</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(141.9275 202.334736)">F0, contour, tempo,</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(138.430234 209.880723)">intensity (scaled by k)</text>
+   <g id="text_14">
+    <text style="font-style: italic; font-size: 6.3px; font-family: 'Arial'; text-anchor: middle; fill: #222222" x="353.52" y="126.881086" transform="rotate(-0 353.52 126.881086)">per sentence</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(278.547734 140.593882)">1 Synthesis</text>
+    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(270.474766 148.148618)">edge-tts + SSML</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(169.426719 140.596069)">2 Prosody (PSOLA)</text>
+    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(188.582109 148.810337)">k = 0–1</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(93.253906 140.551226)">Merged</text>
+    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(96.557031 148.801587)">audio</text>
    </g>
    <g id="patch_29">
-    <path d="M 222.48 192.96 
-Q 215.28 192.96 209.063933 192.96 
-" style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-    <path d="M 211.513933 194.22 
-L 209.063933 192.96 
-L 211.513933 191.7 
+    <path d="M 357.84 142.56 
+Q 349.56 142.56 342.482585 142.56 
+" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 344.932585 143.82 
+L 342.482585 142.56 
+L 344.932585 141.3 
 z
-" style="fill: #333333; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-   </g>
-   <g id="text_19">
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(86.053906 183.396489)">Merged</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(89.357031 191.646851)">audio</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(87.220937 198.548618)">(0.25 s</text>
-    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(85.469297 206.103354)">pauses)</text>
+" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="patch_30">
-    <path d="M 136.08 192.96 
-Q 128.88 192.96 122.663933 192.96 
-" style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-    <path d="M 125.113933 194.22 
-L 122.663933 192.96 
-L 125.113933 191.7 
+    <path d="M 252 142.56 
+Q 244.98 142.56 239.162585 142.56 
+" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 241.612585 143.82 
+L 239.162585 142.56 
+L 241.612585 141.3 
 z
-" style="fill: #333333; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-   </g>
-   <g id="text_20">
-    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Arial'; text-anchor: middle" x="32.4" y="157.380205" transform="rotate(-0 32.4 157.380205)">Creator</text>
+" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="patch_31">
-    <path d="M 32.4 105.12 
-L 32.4 63.36 
-L 89.736067 63.36 
-" style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-    <path d="M 87.286067 62.1 
-L 89.736067 63.36 
-L 87.286067 64.62 
+    <path d="M 162.36 142.56 
+Q 147.06 142.56 132.962585 142.56 
+" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 135.412585 143.82 
+L 132.962585 142.56 
+L 135.412585 141.3 
 z
-" style="fill: #333333; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
+" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Arial'; text-anchor: start" x="66.24" y="125.288813" transform="rotate(-0 66.24 125.288813)">A  Editor preview (real time)</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(278.547734 180.913882)">1 Synthesis</text>
+    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(257.835937 189.012759)">Qwen3-TTS + instruction</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(169.426719 180.916069)">2 Prosody (PSOLA)</text>
+    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(163.976016 188.468618)">weak, sad &amp; angry only</text>
    </g>
    <g id="text_21">
-    <text style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222" transform="translate(33.84 50.063623)">makes</text>
-    <text style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; fill: #222222" transform="translate(33.84 56.144932)">expressions</text>
+    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(87.998984 181.566851)">Final audio</text>
+    <text style="font-size: 7px; font-family: 'Arial'" transform="translate(83.335234 188.468618)">(listening test)</text>
    </g>
    <g id="patch_32">
-    <path d="M 74.16 192.96 
-L 32.4 192.96 
-L 32.4 168.743933 
-" style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-    <path d="M 31.14 171.193933 
-L 32.4 168.743933 
-L 33.66 171.193933 
+    <path d="M 357.84 182.88 
+Q 349.56 182.88 342.482585 182.88 
+" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 344.932585 184.14 
+L 342.482585 182.88 
+L 344.932585 181.62 
 z
-" style="fill: #333333; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-   </g>
-   <g id="text_22">
-    <text style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; text-anchor: start; fill: #222222" x="33.84" y="209.648203" transform="rotate(-0 33.84 209.648203)">listens</text>
+" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="patch_33">
-    <path d="M 414.72 239.76 
-Q 414.72 228.24 414.72 217.703933 
-" style="fill: none; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
-    <path d="M 413.46 220.153933 
-L 414.72 217.703933 
-L 415.98 220.153933 
+    <path d="M 252 182.88 
+Q 244.98 182.88 239.162585 182.88 
+" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 241.612585 184.14 
+L 239.162585 182.88 
+L 241.612585 181.62 
 z
-" style="fill: #333333; stroke: #333333; stroke-width: 0.9; stroke-linecap: round"/>
+" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 162.36 182.88 
+Q 147.06 182.88 132.962585 182.88 
+" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 135.412585 184.14 
+L 132.962585 182.88 
+L 135.412585 181.62 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Arial'; text-anchor: start" x="66.24" y="165.608812" transform="rotate(-0 66.24 165.608812)">B  Final voice (offline)</text>
    </g>
    <g id="text_23">
-    <g id="patch_34">
-     <path d="M 112.615703 243.68958 
-L 333.784297 243.68958 
-L 333.784297 235.83042 
-L 112.615703 235.83042 
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="30.24" y="114.544219" transform="rotate(-0 30.24 114.544219)">Creator</text>
+   </g>
+   <g id="patch_35">
+    <path d="M 30.24 70.56 
+L 30.24 54.72 
+L 78.717415 54.72 
+" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 76.267415 53.46 
+L 78.717415 54.72 
+L 76.267415 55.98 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_24">
+    <text style="font-style: italic; font-size: 7px; font-family: 'Arial'; fill: #222222" transform="translate(32.4 42.782363)">makes</text>
+    <text style="font-style: italic; font-size: 7px; font-family: 'Arial'; fill: #222222" transform="translate(32.4 49.331465)">expressions</text>
+   </g>
+   <g id="patch_36">
+    <path d="M 78.48 142.56 
+L 30.24 142.56 
+L 30.24 123.602585 
+" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 28.98 126.052585 
+L 30.24 123.602585 
+L 31.5 126.052585 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_25">
+    <text style="font-style: italic; font-size: 7px; font-family: 'Arial'; text-anchor: start; fill: #222222" x="32.4" y="153.664219" transform="rotate(-0 32.4 153.664219)">listens</text>
+   </g>
+   <g id="patch_37">
+    <path d="M 404.64 211.68 
+Q 404.64 198 404.64 185.522585 
+" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 403.38 187.972585 
+L 404.64 185.522585 
+L 405.9 187.972585 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_26">
+    <g id="patch_38">
+     <path d="M 144.567187 215.911855 
+L 287.432812 215.911855 
+L 287.432812 207.448145 
+L 144.567187 207.448145 
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-style: italic; font-size: 6.5px; font-family: 'Arial'; text-anchor: middle; fill: #222222" x="223.2" y="241.441875" transform="rotate(-0 223.2 241.441875)">writes the script (. ! ? triggers tagging), adjusts emotion intensity k, edits tags</text>
+    <text style="font-style: italic; font-size: 7px; font-family: 'Arial'; text-anchor: middle; fill: #222222" x="216" y="213.448594" transform="rotate(-0 216 213.448594)">writes the script, edits tags, adjusts intensity k</text>
    </g>
    <g id="legend_1">
-    <g id="patch_35">
-     <path d="M 92.6 9.435 
-L 101.7 9.435 
-L 101.7 4.04 
-L 92.6 4.04 
+    <g id="patch_39">
+     <path d="M 41.178281 9.0894 
+L 49.628281 9.0894 
+L 49.628281 3.6944 
+L 41.178281 3.6944 
 z
 " style="fill: #cddbea; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
     </g>
-    <g id="text_24">
-     <text style="font-size: 6.5px; font-family: 'Arial'; text-anchor: start" x="106.9" y="8.98" transform="rotate(-0 106.9 8.98)">Face client (local)</text>
+    <g id="text_27">
+     <text style="font-size: 6.5px; font-family: 'Arial'; text-anchor: start" x="54.828281" y="8.6344" transform="rotate(-0 54.828281 8.6344)">Face client (local)</text>
     </g>
-    <g id="patch_36">
-     <path d="M 165.630547 9.435 
-L 174.730547 9.435 
-L 174.730547 4.04 
-L 165.630547 4.04 
+    <g id="patch_40">
+     <path d="M 111.608828 9.0894 
+L 120.058828 9.0894 
+L 120.058828 3.6944 
+L 111.608828 3.6944 
 z
 " style="fill: #f6efe3; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
     </g>
-    <g id="text_25">
-     <text style="font-size: 6.5px; font-family: 'Arial'; text-anchor: start" x="179.930547" y="8.98" transform="rotate(-0 179.930547 8.98)">Flask server (local)</text>
+    <g id="text_28">
+     <text style="font-size: 6.5px; font-family: 'Arial'; text-anchor: start" x="125.258828" y="8.6344" transform="rotate(-0 125.258828 8.6344)">Server (local)</text>
     </g>
-    <g id="patch_37">
-     <path d="M 242.625078 9.435 
-L 251.725078 9.435 
-L 251.725078 4.04 
-L 242.625078 4.04 
+    <g id="patch_41">
+     <path d="M 169.754375 9.0894 
+L 178.204375 9.0894 
+L 178.204375 3.6944 
+L 169.754375 3.6944 
 z
 " style="fill: #b9d9c3; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
     </g>
-    <g id="text_26">
-     <text style="font-size: 6.5px; font-family: 'Arial'; text-anchor: start" x="256.925078" y="8.98" transform="rotate(-0 256.925078 8.98)">Web editor (browser)</text>
+    <g id="text_29">
+     <text style="font-size: 6.5px; font-family: 'Arial'; text-anchor: start" x="183.404375" y="8.6344" transform="rotate(-0 183.404375 8.6344)">Web editor (browser)</text>
     </g>
-    <g id="patch_38">
-     <path d="M 325.286797 9.435 
-L 334.386797 9.435 
-L 334.386797 4.04 
-L 325.286797 4.04 
+    <g id="patch_42">
+     <path d="M 249.816094 9.0894 
+L 258.266094 9.0894 
+L 258.266094 3.6944 
+L 249.816094 3.6944 
 z
 " style="fill: #ffffff; stroke-dasharray: 2.1,1.05; stroke-dashoffset: 0; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
     </g>
-    <g id="text_27">
-     <text style="font-size: 6.5px; font-family: 'Arial'; text-anchor: start" x="339.586797" y="8.98" transform="rotate(-0 339.586797 8.98)">External online TTS service</text>
+    <g id="text_30">
+     <text style="font-size: 6.5px; font-family: 'Arial'; text-anchor: start" x="263.466094" y="8.6344" transform="rotate(-0 263.466094 8.6344)">Online TTS</text>
+    </g>
+    <g id="patch_43">
+     <path d="M 302.067969 9.0894 
+L 310.517969 9.0894 
+L 310.517969 3.6944 
+L 302.067969 3.6944 
+z
+" style="fill: #ffffff; stroke-dasharray: 0.7,0.84; stroke-dashoffset: 0; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_31">
+     <text style="font-size: 6.5px; font-family: 'Arial'; text-anchor: start" x="315.717969" y="8.6344" transform="rotate(-0 315.717969 8.6344)">Synthesized offline (listening test)</text>
     </g>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="pb5d5abd64d">
-   <rect x="0" y="0" width="453.6" height="252"/>
+  <clipPath id="p0ca45ddf17">
+   <rect x="0" y="0" width="453.6" height="218.88"/>
   </clipPath>
  </defs>
 </svg>

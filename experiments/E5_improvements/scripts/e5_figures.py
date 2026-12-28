@@ -26,7 +26,7 @@ def panel(ax, s, x=-0.28):
     ax.text(x, 1.03, s, transform=ax.transAxes, fontsize=8, va="bottom")
 
 
-def bars(ax, vals, los, his, yl, ylim=None, fmt="{:.2f}"):
+def bars(ax, vals, los, his, yl, ylim=None, fmt="{:.2f}", ticks=True):
     x = np.arange(4)
     b = ax.bar(x, vals, color=GR, edgecolor="black", linewidth=0.6, width=0.7)
     for bb, h in zip(b, HA):
@@ -35,14 +35,17 @@ def bars(ax, vals, los, his, yl, ylim=None, fmt="{:.2f}"):
     ax.errorbar(x, vals, yerr=err, fmt="none", ecolor="black", elinewidth=0.7, capsize=2)
     for i, v in enumerate(vals):
         ax.text(i, his[i] + (ylim[1] if ylim else max(his)) * 0.02, fmt.format(v), ha="center", va="bottom", fontsize=6)
-    ax.set_xticks(x); ax.set_xticklabels(LAB, fontsize=5.5, rotation=45, ha="right", rotation_mode="anchor")
+    if ticks:
+        ax.set_xticks(x); ax.set_xticklabels(LAB, fontsize=5.5, rotation=45, ha="right", rotation_mode="anchor")
+    else:
+        ax.set_xticks([])
     ax.set_ylabel(yl, fontsize=7); ax.spines[["top", "right"]].set_visible(False)
     if ylim:
         ax.set_ylim(*ylim)
 
 
 # ---------------- Fig 1: 2x2 (classifier x method) on test actors
-fig, axes = plt.subplots(1, 4, figsize=(6.3, 2.35))
+fig, axes = plt.subplots(1, 4, figsize=(6.3, 2.2))
 items = []
 for clf in ["cnn", HSE]:
     T = S[clf]["test"]
@@ -57,9 +60,15 @@ for ax, (k, yl, yl_, kind), pl in zip(axes, specs, "abcd"):
     for T, tagname, stab in items:
         m = T["tagging"][tagname][k] if kind == "tag" else T["stabilizer"][stab][k]
         v.append(m[0]); lo.append(m[1]); hi.append(m[2])
-    bars(ax, v, lo, hi, yl, yl_)
+    bars(ax, v, lo, hi, yl, yl_, ticks=False)
+    ax.set_xlabel("improved = probability mass" if kind == "tag" else "improved = hysteresis", fontsize=6.5)
     panel(ax, f"({pl})", -0.36)
-fig.tight_layout(w_pad=0.6)
+from matplotlib.patches import Patch
+hd = [Patch(facecolor=GR[i], edgecolor="black", hatch=HA[i], linewidth=0.6, label=lab)
+      for i, lab in enumerate(["CNN, baseline", "CNN, improved", "HSEmotion, baseline", "HSEmotion, improved"])]
+fig.legend(handles=hd, loc="lower center", ncol=4, frameon=False, fontsize=6.5, bbox_to_anchor=(0.5, -0.01),
+           handlelength=1.6, columnspacing=1.5)
+fig.tight_layout(w_pad=0.6, rect=(0, 0.09, 1, 1))
 savefig(fig, os.path.join(FIG, "fig_e5_2x2")); plt.close(fig)
 
 # ---------------- Fig 2: tag accuracy vs empty-tag rate (test sweeps; selected points from dev)
