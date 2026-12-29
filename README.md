@@ -2,9 +2,16 @@
 
 **S**entence-wise **T**one **A**daptation **G**uided by facial **E**xpressions — 웹캠 표정으로 문장마다 감정을 연출하는 실시간 감정 음성 합성
 
-Real-time facial expression-driven emotional TTS (MediaPipe + CNN/HSEmotion + OpenAI TTS / edge-tts)
+Real-time facial expression-driven emotional TTS (MediaPipe + CNN/HSEmotion + edge-tts / OpenAI TTS, offline final voice with Qwen3-TTS)
 
-웹캠으로 사용자의 표정을 실시간으로 인식하고, 그 감정을 문장 단위 태그로 바꿔 감정이 담긴 음성으로 합성하는 시스템입니다.
+창작자가 대본을 쓰며 짓는 표정을 문장마다 감정 태그로 제안하고, 창작자가 확인·수정한 감정으로 음성을 들려주는 도구입니다. 핵심 생각은 **표정이 대본 음성의 문장 감정 입력이 될 수 있다**는 것입니다. 같은 대사를 장면에 따라 다른 감정으로 연출하려는 의도는 글에 드러나지 않지만 표정에는 드러납니다.
+
+음성은 두 갈래로 만듭니다.
+
+| 갈래 | 용도 | 엔진과 방식 |
+|---|---|---|
+| A. 편집기 미리 듣기 | 쓰면서 바로 듣기(실시간) | edge-tts(SSML) 또는 OpenAI + PSOLA 운율 처리. `app/`에 들어 있음 |
+| B. 최종 음성 | 청취 평가용(오프라인) | Qwen3-TTS 감정 지시문 + 슬픔·분노만 약한 PSOLA. 문장당 1–7초가 걸려 아직 편집기에 넣지 않음([E6](experiments/E6_listening/README.md)) |
 
 ## 폴더 안내
 
@@ -27,8 +34,10 @@ face-emotion-tts/
 │   ├── E1_face-recognition/       # 표정 인식 정확도·속도
 │   ├── E2_emotion-stabilization/  # 감정이 흔들리지 않게 잡는 안정화
 │   ├── E3_emotional-speech/       # 감정 음성 표현력 (E3b: 감정 강도 조절, E3c: 재합성 변동·남성 화자)
-│   ├── E4_system-latency/         # 전체 시스템 지연 시간, 웹 UI 캡처
-│   └── E5_improvements/           # 개선한 안정화·문장 태깅, 다른 FER 모델 비교
+│   ├── E4_system-latency/         # 전체 시스템 지연 시간(병렬·미리 합성), 웹 UI 캡처, 구조도
+│   ├── E5_improvements/           # 개선한 안정화·문장 태깅, 다른 FER 모델 비교
+│   ├── E6_listening/              # 청취 평가 설계와 도구, 최종 음성(Qwen3-TTS) 합성
+│   └── E7_input_methods/          # 감정 입력 방식 비교(글 기반 추정 대 표정), 표정→청취자 전달률
 ├── paper/
 │   ├── 1_thesis/        # 학사 졸업논문 최종본 PDF
 │   └── README.md        # 논문 상태 안내
@@ -45,7 +54,7 @@ face-emotion-tts/
 1. `app/face/face_emotion.py`가 웹캠(또는 영상 파일) 프레임에서 얼굴을 찾고 7개 감정을 분류
 2. 감정이 안정적으로 바뀌면(EMA + 히스테리시스 δ=0.5 + Hold-time) `POST /set_emotion`으로 서버에 전송(화면 표시용), 0.2초마다 원시 확률 평균을 `POST /set_emotion_probs`로 전송
 3. 웹 UI에서 문장 끝(`.` `!` `?`)을 입력하면, 그 문장 구간의 확률 질량(중립 억제 가중치 적용)이 가장 큰 감정 태그(`<행복>` 등)가 붙음(`/emotion/resolve_one`). 확률 요약이 없으면 `/set_emotion` 이벤트의 지속 시간으로 정하는 졸업논문 규칙으로 폴백한다. 근거: `experiments/E5_improvements`
-4. `POST /tts`가 문장마다 감정 프리셋을 적용해 합성하고, pydub으로 이어 붙임
+4. 태그가 붙는 순간 그 문장을 `POST /tts_segment`로 미리 합성해 캐시에 넣는다. **음성 만들기**(`POST /tts`)는 남은 문장만 동시에 합성하고(기본 4개, `FACEVOX_TTS_WORKERS`) pydub으로 이어 붙인다. 모든 문장이 미리 합성돼 있으면 재생까지 약 0.1초, 마지막 문장을 막 쓴 직후에는 약 1.5초가 걸린다(edge-tts, `experiments/E4_system-latency`)
 
 ## TTS 백엔드
 
@@ -100,7 +109,19 @@ python -m pytest app/tests -q     # 115개: 태그 파서, 지속 시간·확률
 
 ## 실험
 
-`experiments/` 아래 E1(FER 평가), E2(시간적 안정화), E3(감정 음성 렌더링, E3b 감정 강도, E3c 재합성 변동·남성 화자), E4(시스템 지연·웹 UI), E5(개선안·FER 모델 교체). 각 폴더의 README에 목적, 절차, 실제 수치, 한계, 재현 명령이 있다. 사람 청취 평가는 후속으로 진행할 예정이다.
+`experiments/` 아래 폴더마다 README에 목적, 절차, 실제 수치, 한계, 재현 명령이 있다.
+
+| 실험 | 내용 |
+|---|---|
+| E1 | FER 평가(정확도·속도) |
+| E2 | 시간적 안정화 |
+| E3 | 감정 음성 렌더링(E3b 감정 강도, E3c 재합성 변동·남성 화자, E3d OpenAI, E3e 대사형 문장, E3f 운율 처리 개발) |
+| E4 | 시스템 지연(병렬·미리 합성), 웹 UI 캡처, 구조도 |
+| E5 | 개선한 안정화·확률 질량 문장 태깅, FER 모델 교체(HSEmotion) |
+| E6 | 청취 평가 설계와 도구, 최종 음성 합성 |
+| E7 | 글 기반 추정과 표정 태그 비교, 표정에서 청취자까지의 전달률 |
+
+연기 영상(RAVDESS)으로 평가했으며, 대본을 쓰는 창작자를 대상으로 한 사용성 평가는 아직 하지 않았다.
 
 ## 데이터와 모델의 이용 조건
 
@@ -110,6 +131,7 @@ python -m pytest app/tests -q     # 115개: 태그 파서, 지속 시간·확률
 | RAVDESS | CC BY-NC-SA 4.0. 원 영상과 프레임은 저장소에 싣지 않고 수치만 쓴다 |
 | HSEmotion 가중치 | 코드는 Apache-2.0, 학습 데이터 AffectNet은 연구용 라이선스 |
 | edge-tts | LGPL-3.0 오픈소스 도구. Microsoft 온라인 음성 서비스를 호출한다 |
+| Qwen3-TTS | 공개 가중치(Apache-2.0). 개인 컴퓨터에서 오프라인으로 실행하며 저장소에 싣지 않는다(`data/third_party/`, git 제외) |
 | 표정 사진(`assets/figures`) | 제1저자 본인 사진 |
 
 상업적으로 쓰려면 이용 약관이 허용하는 TTS와 데이터로 바꿔야 한다.
