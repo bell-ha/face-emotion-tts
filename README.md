@@ -19,7 +19,7 @@ Real-time facial expression-driven emotional TTS (MediaPipe + CNN/HSEmotion + ed
 |---|---|
 | `app/` | **실제 프로그램.** 표정 인식(`face/`), 음성 합성 서버와 웹 화면(`tts/`), 자동 테스트(`tests/`) |
 | `experiments/` | **논문 실험.** 폴더마다 README에 방법과 결과 수치가 있음 |
-| `paper/` | **논문 파일.** 학사 졸업논문 최종본 PDF. 이를 확장한 학술지 원고는 투고 준비 중이라 올리지 않음([paper/README.md](paper/README.md)) |
+| `paper/` | **논문 파일.** 학사학위논문 최종본 PDF. 이를 확장한 학술지 원고는 투고 준비 중이라 올리지 않음([paper/README.md](paper/README.md)) |
 | `docs/` | **메모.** 졸업논문 검토와 인용 수정안 |
 | `assets/` | 졸업논문 때 만든 그림과 감정별 음성 샘플 |
 | `data/` | 데이터셋, 모델, 캐시 같은 큰 파일 (git 제외, 다시 받거나 만들 수 있음) |
@@ -39,7 +39,7 @@ face-emotion-tts/
 │   ├── E6_listening/              # 청취 평가 설계와 도구, 최종 음성(Qwen3-TTS) 합성
 │   └── E7_input_methods/          # 감정 입력 방식 비교(글 기반 추정 대 표정), 표정→청취자 전달률
 ├── paper/
-│   ├── 1_thesis/        # 학사 졸업논문 최종본 PDF
+│   ├── 1_thesis/        # 학사학위논문 최종본 PDF
 │   └── README.md        # 논문 상태 안내
 ├── docs/
 │   └── research/    # 졸업논문 검토, 인용 수정안
